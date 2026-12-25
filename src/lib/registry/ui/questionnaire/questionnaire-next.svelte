@@ -10,7 +10,7 @@
 	let {
 		ref = $bindable(null),
 		class: className,
-		size = "default",
+		size = "cell",
 		variant = "default",
 		...restProps
 	}: QuestionnairePrimitive.NextProps & {
@@ -24,10 +24,6 @@
 	data-slot="questionnaire-next"
 	data-size={size}
 	data-variant={variant}
-	class={cn(
-		buttonVariants({ size, variant }),
-		"col-start-3 row-start-1 min-h-11 justify-self-end sm:min-h-0",
-		className
-	)}
+	class={cn(buttonVariants({ size, variant }), className)}
 	{...restProps}
 />

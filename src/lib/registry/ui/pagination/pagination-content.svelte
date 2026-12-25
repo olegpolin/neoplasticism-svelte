@@ -13,7 +13,7 @@
 <ul
 	bind:this={ref}
 	data-slot="pagination-content"
-	class={cn("gap-0.5 flex items-center", className)}
+	class={cn("flex w-fit gap-0.5 border-2 border-input bg-input *:*:h-8", className)}
 	{...restProps}
 >
 	{@render children?.()}

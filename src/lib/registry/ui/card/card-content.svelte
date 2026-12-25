@@ -13,7 +13,7 @@
 <div
 	bind:this={ref}
 	data-slot="card-content"
-	class={cn("px-(--card-spacing)", className)}
+	class={cn("grow p-(--card-spacing)", className)}
 	{...restProps}
 >
 	{@render children?.()}

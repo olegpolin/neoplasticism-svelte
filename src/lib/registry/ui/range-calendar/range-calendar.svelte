@@ -59,7 +59,7 @@
 	{weekdayFormat}
 	{disableDaysOutsideMonth}
 	class={cn(
-		"p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] group/calendar bg-background p-3 [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent",
+		"group/calendar bg-card text-card-foreground [--cell-size:--spacing(9)] in-data-[slot=popover-content]:[--border:var(--input)] in-data-[slot=popover-content]:[--card:var(--popover)]",
 		className
 	)}
 	{locale}
@@ -101,7 +101,7 @@
 						</RangeCalendarGridHead>
 						<RangeCalendarGridBody>
 							{#each month.weeks as weekDates (weekDates)}
-								<RangeCalendarGridRow class="mt-2 w-full">
+								<RangeCalendarGridRow>
 									{#each weekDates as date (date)}
 										<RangeCalendarCell {date} month={month.value}>
 											{#if day}

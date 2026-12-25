@@ -15,7 +15,7 @@
 	data-slot="trace-icon"
 	aria-hidden="true"
 	class={cn(
-		"size-4 [&_svg:not([class*='size-'])]:size-4 [[data-slot=trace-title]~&]:-ml-1 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none",
+		"flex size-4 shrink-0 items-center justify-center first:size-6 first:border-2 first:border-input first:bg-card in-data-[status=error]:first:tone-destructive in-data-[status=running]:first:tone-accent [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 first:[&_svg:not([class*='size-'])]:size-3.5",
 		className
 	)}
 	{...restProps}

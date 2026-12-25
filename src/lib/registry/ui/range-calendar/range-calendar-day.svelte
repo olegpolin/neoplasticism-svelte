@@ -12,24 +12,14 @@
 <RangeCalendarPrimitive.Day
 	bind:ref
 	class={cn(
-		"flex size-(--cell-size) flex-col items-center justify-center gap-1 rounded-(--cell-radius) p-0 leading-none font-normal whitespace-nowrap select-none",
-		"not-data-selected:hover:bg-accent/50 not-data-selected:hover:text-accent-foreground",
-		"data-[range-middle]:rounded-none [&[data-today]:not([data-selected])]:bg-accent [&[data-today]:not([data-selected])]:text-accent-foreground [&[data-today][data-disabled]]:text-muted-foreground",
-		// range Start
-		"data-[range-start]:bg-primary data-[range-start]:text-primary-foreground data-[range-start]:hover:text-foreground",
-		// range End
-		"data-[range-end]:bg-primary data-[range-end]:text-primary-foreground data-[range-end]:hover:text-foreground",
-		// Outside months
-		"[&[data-outside-month]:not([data-selected])]:text-muted-foreground [&[data-outside-month]:not([data-selected])]:hover:text-accent-foreground",
-		// Disabled
-		"data-[disabled]:pointer-events-none data-[disabled]:text-muted-foreground data-[disabled]:opacity-50",
-		// Unavailable
-		"data-[unavailable]:line-through",
-		"dark:data-[range-middle]:hover:bg-accent/0",
-		// focus
-		"focus:relative focus:border-ring focus:ring-ring/50",
-		// inner spans
-		"[&>span]:text-xs [&>span]:opacity-70",
+		"flex size-full flex-col items-center justify-center border-y-2 border-transparent text-sm/4 transition-[background-color,color,filter] duration-150 select-none not-data-selected:hover:bg-muted data-highlighted:not-data-selected:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-6",
+		"data-today:border-x-2 data-today:border-input data-outside-month:not-data-selected:text-muted-foreground",
+		"data-range-start:tone-primary data-range-end:tone-primary data-range-start:font-medium data-range-end:font-medium",
+		"data-range-middle:border-b-accent-foreground data-range-middle:font-medium data-range-middle:tone-accent data-range-middle:data-today:border-accent-foreground",
+		"data-selected:hover:brightness-90 dark:data-selected:hover:brightness-115",
+		"data-disabled:pointer-events-none data-disabled:opacity-50 data-unavailable:line-through data-unavailable:not-data-selected:text-muted-foreground",
+		// Extra text, such as a price
+		"[&>span]:text-xs/4 [&>span]:font-normal [&>span]:text-muted-foreground",
 		className
 	)}
 	{...restProps}

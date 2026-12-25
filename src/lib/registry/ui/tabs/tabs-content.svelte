@@ -12,6 +12,6 @@
 <TabsPrimitive.Content
 	bind:ref
 	data-slot="tabs-content"
-	class={cn("text-sm flex-1 outline-none", className)}
+	class={cn("flex-1 text-sm focus-visible:outline-2 focus-visible:-outline-offset-6 [[data-slot=card]>*>&]:bg-card", className)}
 	{...restProps}
 />

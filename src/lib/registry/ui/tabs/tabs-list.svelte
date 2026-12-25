@@ -2,11 +2,12 @@
 	import { tv, type VariantProps } from "tailwind-variants";
 
 	export const tabsListVariants = tv({
-		base: "rounded-lg p-[3px] group-data-horizontal/tabs:h-8 data-[variant=line]:rounded-none group/tabs-list inline-flex w-fit items-center justify-center text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col",
+		base: "group/tabs-list inline-flex self-start group-data-vertical/tabs:flex-col",
 		variants: {
 			variant: {
-				default: "bg-muted",
-				line: "gap-1 bg-transparent",
+				// Directly in a card, the tabs become cells of that card.
+				default: "gap-0.5 border-2 border-input bg-input *:min-h-8 *:px-4 group-data-vertical/tabs:*:px-6 [[data-slot=card]>*>&]:gap-0.75 [[data-slot=card]>*>&]:self-stretch [[data-slot=card]>*>&]:border-0 [[data-slot=card]>*>&]:bg-border [[data-slot=card]>*>&]:*:min-h-14",
+				line: "gap-6 *:h-9 *:border-transparent group-data-horizontal/tabs:*:border-b-3 group-data-vertical/tabs:gap-1 group-data-vertical/tabs:*:border-e-3 group-data-vertical/tabs:*:pe-4",
 			},
 		},
 		defaultVariants: {

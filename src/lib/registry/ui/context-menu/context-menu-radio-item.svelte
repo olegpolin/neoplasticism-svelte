@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { ContextMenu as ContextMenuPrimitive } from "bits-ui";
-	import CheckIcon from '@lucide/svelte/icons/check';
 	import { cn, type WithoutChild } from "#lib/utils.js";
 
 	let {
@@ -21,15 +20,15 @@
 	data-slot="context-menu-radio-item"
 	data-inset={inset}
 	class={cn(
-		"focus:bg-accent focus:text-accent-foreground gap-1.5 rounded-md py-1 pr-8 pl-1.5 text-sm data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+		"relative flex cursor-default items-center gap-3 pr-10 pl-3 py-1.5 text-sm outline-hidden select-none focus:tone-accent data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-10 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 		className
 	)}
 	{...restProps}
 >
 	{#snippet children({ checked })}
-		<span class="absolute right-2 pointer-events-none">
+		<span class="pointer-events-none absolute right-3 flex size-4 items-center justify-center">
 			{#if checked}
-				<CheckIcon  />
+				<span class="size-2 rotate-45 bg-current"></span>
 			{/if}
 		</span>
 		{@render childrenProp?.({ checked })}

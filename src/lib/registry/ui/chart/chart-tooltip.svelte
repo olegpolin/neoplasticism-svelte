@@ -102,11 +102,13 @@
 	{/if}
 {/snippet}
 
+<!-- The tooltip renders in the body, so it repeats the id that the colors of the chart are set on. -->
 <TooltipPrimitive.Root variant="none">
 	<div
 		bind:this={ref}
+		data-chart={chart.id}
 		class={cn(
-			"grid min-w-32 items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl",
+			"grid min-w-32 items-start gap-1 border-2 border-input bg-popover px-3 py-2 text-xs text-popover-foreground",
 			className
 		)}
 		{...restProps}
@@ -114,7 +116,7 @@
 		{#if !nestLabel}
 			{@render TooltipLabel()}
 		{/if}
-		<div class="grid gap-1.5">
+		<div class="grid gap-1">
 			{#each visibleSeries as item, i (item.key + i)}
 				{@const key = `${nameKey || item.key || item.label || "value"}`}
 				{@const itemConfig = getPayloadConfigFromPayload(
@@ -123,10 +125,14 @@
 					key,
 					chartCtx.tooltip.data
 				)}
-				{@const indicatorColor = color || item.config?.color || item.color}
+				{@const indicatorColor =
+					color ||
+					item.config?.color ||
+					item.color ||
+					(chartCtx.config.c && chartCtx.cGet(chartCtx.tooltip.data))}
 				<div
 					class={cn(
-						"flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-muted-foreground",
+						"flex w-full flex-wrap items-stretch gap-2 [&>svg]:size-3 [&>svg]:text-muted-foreground",
 						indicator === "dot" && "items-center"
 					)}
 				>
@@ -144,21 +150,21 @@
 						{:else if !hideIndicator}
 							<div
 								style="--color-bg: {indicatorColor}; --color-border: {indicatorColor};"
-								class={cn("shrink-0 rounded-[2px] border-(--color-border) bg-(--color-bg)", {
-									"h-2.5 w-2.5": indicator === "dot",
+								class={cn("shrink-0 border-(--color-border) bg-(--color-bg)", {
+									"size-3": indicator === "dot",
 									"h-full w-1": indicator === "line",
-									"w-0 border-[1.5px] border-dashed bg-transparent": indicator === "dashed",
+									"w-0 border-2 border-dashed bg-transparent": indicator === "dashed",
 									"my-0.5": nestLabel && indicator === "dashed",
 								})}
 							></div>
 						{/if}
 						<div
 							class={cn(
-								"flex flex-1 shrink-0 justify-between leading-none",
+								"flex flex-1 shrink-0 justify-between gap-4",
 								nestLabel ? "items-end" : "items-center"
 							)}
 						>
-							<div class="grid gap-1.5">
+							<div class="grid">
 								{#if nestLabel}
 									{@render TooltipLabel()}
 								{/if}
@@ -167,7 +173,7 @@
 								</span>
 							</div>
 							{#if item.value !== undefined}
-								<span class="font-mono font-medium text-foreground tabular-nums">
+								<span class="font-medium tabular-nums">
 									{item.value.toLocaleString()}
 								</span>
 							{/if}

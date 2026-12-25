@@ -1,8 +1,11 @@
 import {
 	createHighlighterCore,
+	getTokenStyleObject,
+	stringifyTokenStyle,
 	type GrammarState,
 	type HighlighterCore,
 	type ThemedToken,
+	type ThemeRegistration,
 } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 
@@ -36,11 +39,75 @@ const aliases: Record<string, keyof typeof languages> = {
 	zsh: "bash",
 };
 
+const ink = "inherit";
+const muted = "var(--muted-foreground)";
+const blue = "var(--primary-ink)";
+const red = "var(--destructive-ink)";
+
+// The colors are CSS variables, so one theme covers light and dark.
+const theme: ThemeRegistration = {
+	name: "neoplasticism",
+	fg: ink,
+	bg: "var(--card)",
+	settings: [
+		{
+			scope: ["comment", "punctuation", "meta.brace", "meta.diff"],
+			settings: { foreground: muted },
+		},
+		{
+			scope: [
+				"string",
+				"punctuation.definition.string",
+				"constant",
+				"keyword.other.unit",
+				"markup.inline.raw",
+				"markup.inserted",
+				"markup.underline.link",
+			],
+			settings: { foreground: blue },
+		},
+		{
+			scope: ["markup.deleted", "invalid"],
+			settings: { foreground: red },
+		},
+		{
+			scope: ["meta.template.expression", "support.type.property-name"],
+			settings: { foreground: ink },
+		},
+		{
+			scope: ["keyword.control", "storage", "markup.bold", "markup.heading"],
+			settings: { fontStyle: "bold" },
+		},
+		{
+			scope: "storage.type.function.arrow",
+			settings: { fontStyle: "" },
+		},
+	],
+	colors: {
+		"terminal.ansiBlack": ink,
+		"terminal.ansiRed": red,
+		"terminal.ansiGreen": blue,
+		"terminal.ansiYellow": ink,
+		"terminal.ansiBlue": blue,
+		"terminal.ansiMagenta": blue,
+		"terminal.ansiCyan": blue,
+		"terminal.ansiWhite": ink,
+		"terminal.ansiBrightBlack": muted,
+		"terminal.ansiBrightRed": red,
+		"terminal.ansiBrightGreen": blue,
+		"terminal.ansiBrightYellow": ink,
+		"terminal.ansiBrightBlue": blue,
+		"terminal.ansiBrightMagenta": blue,
+		"terminal.ansiBrightCyan": blue,
+		"terminal.ansiBrightWhite": ink,
+	},
+};
+
 let highlighter: Promise<HighlighterCore> | undefined;
 
 function getHighlighter() {
 	highlighter ??= createHighlighterCore({
-		themes: [import("shiki/themes/github-light.mjs"), import("shiki/themes/github-dark.mjs")],
+		themes: [theme],
 		langs: [],
 		engine: createJavaScriptRegexEngine({ forgiving: true }),
 	});
@@ -62,11 +129,10 @@ function getLanguage(language: string) {
 	return aliases[name] ?? null;
 }
 
-// One highlighted token. Render it as a `<span>` with this style and class.
+// One highlighted token. Render it as a `<span>` with this style.
 export type HighlightedToken = {
 	content: string;
 	style?: string;
-	class?: string;
 };
 
 // A line of plain text, or the highlighted tokens of a line.
@@ -75,10 +141,7 @@ export type HighlightedLine = string | HighlightedToken[];
 function toHighlightedLine(tokens: ThemedToken[]): HighlightedToken[] {
 	return tokens.map((token) => ({
 		content: token.content,
-		style: Object.entries(token.htmlStyle ?? {})
-			.map(([property, value]) => `${property}:${value}`)
-			.join(";"),
-		class: "text-(--shiki-light) dark:text-(--shiki-dark)",
+		style: stringifyTokenStyle(getTokenStyleObject(token)),
 	}));
 }
 
@@ -104,12 +167,7 @@ export async function loadHighlighter(language: string) {
 		// line. Pass that state back to continue where the code left off.
 		highlight(code: string, state?: GrammarState) {
 			const tokenize = (text: string) =>
-				shiki.codeToTokens(text, {
-					lang,
-					themes: { light: "github-light", dark: "github-dark" },
-					defaultColor: false,
-					grammarState: state,
-				}).tokens;
+				shiki.codeToTokens(text, { lang, theme: "neoplasticism", grammarState: state }).tokens;
 
 			// ANSI has no grammar state, so each line is tokenized on its own and
 			// gets the same colors whether it arrives in one piece or streams.

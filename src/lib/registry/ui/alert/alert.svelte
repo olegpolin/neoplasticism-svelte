@@ -2,11 +2,11 @@
 	import { type VariantProps, tv } from "tailwind-variants";
 
 	export const alertVariants = tv({
-		base: "grid gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4 group/alert relative w-full",
+		base: "group/alert relative grid w-full gap-x-6 border-3 bg-card px-6 py-5 text-start text-sm text-card-foreground has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:ps-0 sm:has-data-[slot=alert-action]:grid-cols-[1fr_auto] sm:has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_1fr_auto] *:[svg]:row-span-3 *:[svg]:-my-5 *:[svg]:h-[calc(100%+--spacing(10))] *:[svg]:w-14.75 *:[svg]:border-e-3 *:[svg]:px-4.5",
 		variants: {
 			variant: {
-				default: "bg-card text-card-foreground",
-				destructive: "text-destructive bg-card *:data-[slot=alert-description]:text-destructive/90 *:[svg]:text-current",
+				default: "*:[svg]:bg-primary *:[svg]:text-primary-foreground",
+				destructive: "*:data-[slot=alert-title]:text-destructive-ink *:[svg]:bg-destructive *:[svg]:text-destructive-foreground",
 			},
 		},
 		defaultVariants: {

@@ -13,7 +13,7 @@
 <div
 	bind:this={ref}
 	data-slot="popover-header"
-	class={cn("flex flex-col gap-0.5 text-sm", className)}
+	class={cn("-mx-4 -mt-4 flex flex-col border-b-2 border-input p-4 last:-mb-4 last:border-b-0", className)}
 	{...restProps}
 >
 	{@render children?.()}

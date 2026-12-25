@@ -29,7 +29,7 @@
 	<ScrollAreaPrimitive.Viewport
 		bind:ref={viewportRef}
 		data-slot="scroll-area-viewport"
-		class="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1"
+		class="size-full focus-visible:outline-2 focus-visible:-outline-offset-4"
 	>
 		{@render children?.()}
 	</ScrollAreaPrimitive.Viewport>

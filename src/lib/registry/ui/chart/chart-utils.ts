@@ -54,6 +54,7 @@ export function getPayloadConfigFromPayload(
 }
 
 type ChartContextValue = {
+	id: string;
 	config: ChartConfig;
 };
 

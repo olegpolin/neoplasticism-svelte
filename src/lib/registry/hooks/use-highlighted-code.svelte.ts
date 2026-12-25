@@ -60,13 +60,14 @@ export function useHighlightedCode(value: () => string, language: () => string) 
 		const highlighter = loaded?.language === lang ? loaded.highlighter : null;
 
 		if (!highlighter) {
-			return code.split("\n");
+			// Escape codes stay hidden until their colors can be shown.
+			return (lang === "ansi" ? code.replace(/\u001b\[[\d;]*m/g, "") : code).split("\n");
 		}
 
 		let next = done;
 
 		if (next.highlighter !== highlighter || !code.startsWith(next.text)) {
-			next = { highlighter, text:"", lines: [] };
+			next = { highlighter, text: "", lines: [] };
 		}
 
 		const end = code.lastIndexOf("\n") + 1;

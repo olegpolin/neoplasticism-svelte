@@ -12,7 +12,7 @@
 <RangeCalendarPrimitive.Header
 	bind:ref
 	class={cn(
-		"flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-sm font-medium",
+		"flex h-12.75 w-full items-center divide-x-3 divide-border border-b-3 border-border pe-25.5 text-sm font-medium",
 		className
 	)}
 	{...restProps}

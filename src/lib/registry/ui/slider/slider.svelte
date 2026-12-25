@@ -7,6 +7,8 @@
 		value = $bindable(),
 		orientation = "horizontal",
 		class: className,
+		"aria-label": ariaLabel,
+		"aria-labelledby": ariaLabelledby,
 		...restProps
 	}: WithoutChildrenOrChild<SliderPrimitive.RootProps> = $props();
 </script>
@@ -20,32 +22,27 @@ get along, so we shut typescript up by casting `value` to `never`.
 	bind:value={value as never}
 	data-slot="slider"
 	{orientation}
-	class={cn(
-		"data-vertical:min-h-40 relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col",
-		className
-	)}
+	class={cn("relative flex touch-none items-center select-none data-disabled:opacity-50 data-horizontal:h-5 data-horizontal:w-full data-vertical:h-full data-vertical:min-h-40 data-vertical:w-5 data-vertical:flex-col", className)}
 	{...restProps}
 >
 	{#snippet children({ thumbItems })}
 		<span
 			data-slot="slider-track"
 			data-orientation={orientation}
-			class={cn(
-				"bg-muted rounded-full data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1 relative grow overflow-hidden data-horizontal:w-full data-vertical:h-full"
-			)}
+			class="relative grow bg-input data-horizontal:h-0.5 data-vertical:w-0.5"
 		>
 			<SliderPrimitive.Range
 				data-slot="slider-range"
-				class={cn(
-					"bg-primary absolute select-none data-horizontal:h-full data-vertical:w-full"
-				)}
+				class="bg-primary-ink data-horizontal:-top-0.5 data-horizontal:h-1.5 data-vertical:-left-0.5 data-vertical:w-1.5"
 			/>
 		</span>
 		{#each thumbItems as thumb (thumb.index)}
 			<SliderPrimitive.Thumb
 				data-slot="slider-thumb"
 				index={thumb.index}
-				class="border-ring ring-ring/50 relative size-3 rounded-full border bg-white transition-[color,box-shadow] after:absolute after:-inset-2 hover:ring-3 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3 block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50"
+				aria-label={ariaLabel}
+				aria-labelledby={ariaLabelledby}
+				class="block shrink-0 bg-foreground transition-colors duration-150 after:absolute after:-inset-2 hover:bg-primary-ink focus-visible:outline-2 focus-visible:outline-offset-2 data-disabled:pointer-events-none data-horizontal:h-5 data-horizontal:w-3 data-vertical:h-3 data-vertical:w-5"
 			/>
 		{/each}
 	{/snippet}

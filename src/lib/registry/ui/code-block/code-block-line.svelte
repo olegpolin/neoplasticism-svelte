@@ -2,13 +2,13 @@
 	import { tv, type VariantProps } from "tailwind-variants";
 
 	export const codeBlockLineVariants = tv({
-		base: "-mx-3 px-3 in-data-numbered:gap-x-3 before:min-w-6 before:text-end before:text-muted-foreground after:start-1 after:text-muted-foreground group-data-[size=sm]/code-block:-mx-2.5 group-data-[size=sm]/code-block:px-2.5 relative block min-h-lh after:absolute after:top-0 after:select-none in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:[counter-increment:line] in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)_/_'']:before:content-[counter(line)_/_'']",
+		base: "relative -mx-(--code-spacing) block min-h-lh px-(--code-spacing) before:min-w-6 before:text-end before:text-muted-foreground after:absolute after:inset-y-0 after:start-0 after:w-[calc(var(--code-spacing)-6px)] after:text-center after:select-none in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:gap-x-4 in-data-numbered:[counter-increment:line] in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)_/_'']:before:content-[counter(line)_/_'']",
 		variants: {
 			variant: {
 				default: "",
-				added: "bg-muted after:content-['+']",
-				removed: "bg-destructive/10 after:text-destructive after:content-['−']",
-				highlighted: "bg-muted",
+				added: "bg-muted after:tone-primary after:content-['+']",
+				removed: "bg-muted after:tone-destructive after:content-['−']",
+				highlighted: "bg-muted after:w-0.75 after:bg-accent after:content-['']",
 			},
 		},
 		defaultVariants: {
@@ -49,12 +49,13 @@
 <!-- An empty line holds a newline so copying a selection keeps blank lines. -->
 <span
 	bind:this={ref}
-	data-slot="code-block-line"data-variant={variant}
+	data-slot="code-block-line"
+	data-variant={variant}
 	class={cn(codeBlockLineVariants({ variant }), className)}
 	{...restProps}
 >
-	<span data-slot="code-block-line-content"class="min-w-0">
-		{#if typeof code ==="string"}
+	<span data-slot="code-block-line-content" class="min-w-0">
+		{#if typeof code === "string"}
 			{code || newline}
 		{:else if code?.length}
 			{#each code as token, index (index)}

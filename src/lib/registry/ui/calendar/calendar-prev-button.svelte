@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Calendar as CalendarPrimitive } from "bits-ui";
-	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
+	import ChevronLeftIcon from "@lucide/svelte/icons/chevron-left";
 	import { buttonVariants, type ButtonVariant } from "#lib/components/ui/button/index.js";
 	import { cn } from "#lib/utils.js";
 
@@ -16,15 +16,14 @@
 </script>
 
 {#snippet Fallback()}
-	<ChevronLeftIcon class={cn("cn-rtl-flip size-4", className)} />
+	<ChevronLeftIcon class="rtl:rotate-180" />
 {/snippet}
 
 <CalendarPrimitive.PrevButton
 	bind:ref
 	class={cn(
-		buttonVariants({ variant }),
-		"size-(--cell-size) bg-transparent p-0 select-none disabled:opacity-50",
-		"rtl:rotate-180",
+		buttonVariants({ variant, size: "icon" }),
+		"h-12 w-12.75 border-0 border-s-3 border-border focus-visible:-outline-offset-6 disabled:border-border aria-disabled:border-border",
 		className
 	)}
 	{...restProps}

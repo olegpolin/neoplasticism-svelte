@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Accordion as AccordionPrimitive } from "bits-ui";
-	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
-	import ChevronUpIcon from '@lucide/svelte/icons/chevron-up';
+	import MinusIcon from "@lucide/svelte/icons/minus";
+	import PlusIcon from "@lucide/svelte/icons/plus";
 	import { cn, type WithoutChild } from "#lib/utils.js";
 
 	let {
@@ -20,13 +20,13 @@
 		data-slot="accordion-trigger"
 		bind:ref
 		class={cn(
-			"focus-visible:ring-ring/50 focus-visible:border-ring focus-visible:after:border-ring **:data-[slot=accordion-trigger-icon]:text-muted-foreground rounded-lg py-2.5 text-left text-sm font-medium hover:underline focus-visible:ring-3 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 group/accordion-trigger relative flex flex-1 items-start justify-between border border-transparent transition-all outline-none disabled:pointer-events-none disabled:opacity-50",
+			"group/accordion-trigger flex min-w-0 flex-1 items-center justify-between gap-6 bg-card py-4 ps-6 text-left text-sm font-medium transition-colors duration-150 hover:bg-muted active:bg-secondary focus-visible:outline-2 focus-visible:-outline-offset-6 disabled:pointer-events-none disabled:bg-secondary disabled:text-muted-foreground",
 			className
 		)}
 		{...restProps}
 	>
 		{@render children?.()}
-		<ChevronDownIcon data-slot="accordion-trigger-icon" class="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden" />
-		<ChevronUpIcon data-slot="accordion-trigger-icon" class="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline" />
+		<PlusIcon data-slot="accordion-trigger-icon" class="pointer-events-none -my-4 h-auto w-14.75 shrink-0 self-stretch border-s-3 px-5 group-aria-expanded/accordion-trigger:hidden" />
+		<MinusIcon data-slot="accordion-trigger-icon" class="pointer-events-none -my-4 h-auto w-14.75 shrink-0 self-stretch border-s-3 px-5 hidden bg-accent text-accent-foreground group-aria-expanded/accordion-trigger:block" />
 	</AccordionPrimitive.Trigger>
 </AccordionPrimitive.Header>

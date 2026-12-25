@@ -2,17 +2,17 @@
 	import { tv, type VariantProps } from "tailwind-variants";
 
 	export const itemVariants = tv({
-		base: "[a]:hover:bg-muted rounded-lg border text-sm group/item flex w-full flex-wrap items-center transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [a]:transition-colors",
+		base: "group/item flex w-full flex-wrap items-center text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-6",
 		variants: {
 			variant: {
-				default: "border-transparent",
-				outline: "border-border",
-				muted: "bg-muted/50 border-transparent",
+				default: "[a]:hover:bg-current/10 [a]:active:bg-current/20",
+				outline: "border-3 bg-card text-card-foreground [a]:hover:bg-muted [a]:active:bg-secondary",
+				muted: "bg-secondary text-secondary-foreground",
 			},
 			size: {
-				default: "gap-2.5 px-3 py-2.5",
-				sm: "gap-2.5 px-3 py-2.5",
-				xs: "gap-2 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0 in-data-[slot=menu-content]:p-0",
+				default: "gap-4 px-6 py-4",
+				sm: "gap-3 px-4 py-3",
+				xs: "gap-2 px-3 py-2 in-data-[slot=dropdown-menu-content]:p-0 in-data-[slot=menu-content]:p-0",
 			},
 		},
 		defaultVariants: {

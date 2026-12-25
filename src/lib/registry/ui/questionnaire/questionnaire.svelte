@@ -14,6 +14,6 @@
 	bind:item
 	bind:ref
 	data-slot="questionnaire"
-	class={cn("gap-4 flex w-full min-w-0 flex-col", className)}
+	class={cn("flex w-full min-w-0 flex-col divide-y-3 divide-border border-3 bg-card text-sm text-card-foreground", className)}
 	{...restProps}
 />

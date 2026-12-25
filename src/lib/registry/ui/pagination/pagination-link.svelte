@@ -2,6 +2,7 @@
 	import { Pagination as PaginationPrimitive } from "bits-ui";
 	import { buttonVariants, type ButtonSize } from "#lib/components/ui/button/index.js";
 	import { cn } from "#lib/utils.js";
+
 	let {
 		ref = $bindable(null),
 		class: className,
@@ -28,8 +29,9 @@
 	data-active={isActive}
 	data-size={size}
 	class={cn(
-		buttonVariants({ size, variant: isActive ? "outline" : "ghost" }),
-		"",
+		buttonVariants({ size, variant: "outline" }),
+		"border-0 tabular-nums focus-visible:-outline-offset-4",
+		isActive && "bg-accent text-accent-foreground hover:bg-accent focus-visible:outline-current active:bg-accent",
 		className
 	)}
 	{...restProps}

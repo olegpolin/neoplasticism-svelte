@@ -13,7 +13,7 @@
 <div
 	bind:this={ref}
 	data-slot="alert-dialog-media"
-	class={cn("bg-muted mb-2 inline-flex size-10 items-center justify-center rounded-md sm:group-data-[size=default]/alert-dialog-content:row-span-2 *:[svg:not([class*='size-'])]:size-6", className)}
+	class={cn("row-span-2 -my-6 -ms-6 flex w-14.75 items-center justify-center border-e-3 border-input bg-primary text-primary-foreground *:[svg:not([class*='size-'])]:size-5", className)}
 	{...restProps}
 >
 	{@render children?.()}

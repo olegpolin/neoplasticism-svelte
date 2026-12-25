@@ -13,7 +13,7 @@
 <div
 	bind:this={ref}
 	data-slot="select-label"
-	class={cn("text-muted-foreground px-1.5 py-1 text-xs", className)}
+	class={cn("px-2.5 py-2 text-xs font-medium text-muted-foreground", className)}
 	{...restProps}
 >
 	{@render children?.()}

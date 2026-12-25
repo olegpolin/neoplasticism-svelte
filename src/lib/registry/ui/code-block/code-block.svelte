@@ -2,11 +2,11 @@
 	import { tv, type VariantProps } from "tailwind-variants";
 
 	export const codeBlockVariants = tv({
-		base: "rounded-lg text-sm data-[size=sm]:text-xs has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 group/code-block relative flex w-full min-w-0 flex-col overflow-hidden",
+		base: "group/code-block relative flex w-full min-w-0 flex-col divide-y-3 divide-border border-3 bg-card text-card-foreground has-[>[data-slot=code-block-content]:focus-visible]:outline-2 has-[>[data-slot=code-block-content]:focus-visible]:outline-offset-2 [--code-spacing:--spacing(6)] data-[size=sm]:[--code-spacing:--spacing(4)]",
 		variants: {
 			variant: {
-				default: "border border-input text-foreground dark:bg-input/30 has-[>[data-slot=code-block-content]:focus-visible]:border-ring",
-				destructive: "border border-destructive/30 text-destructive dark:border-destructive/40",
+				default: "",
+				destructive: "text-destructive-ink",
 			},
 		},
 		defaultVariants: {

@@ -13,10 +13,7 @@
 <span
 	bind:this={ref}
 	data-slot="attachment-title"
-	class={cn(
-		"font-medium block max-w-full min-w-0 truncate group-data-[state=processing]/attachment:shimmer group-data-[state=uploading]/attachment:shimmer",
-		className
-	)}
+	class={cn("block max-w-full min-w-0 truncate font-medium", className)}
 	{...restProps}
 >
 	{@render children?.()}

@@ -13,7 +13,7 @@
 <div
 	bind:this={ref}
 	data-slot="code-block-footer"
-	class={cn("gap-2 px-3 pb-3 text-muted-foreground group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:pb-2.5 flex min-w-0 shrink-0 items-center", className)}
+	class={cn("flex min-w-0 shrink-0 items-center gap-2 px-(--code-spacing) py-3 text-sm text-muted-foreground has-data-[size=cell]:p-0", className)}
 	{...restProps}
 >
 	{@render children?.()}

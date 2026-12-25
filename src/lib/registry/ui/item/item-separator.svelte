@@ -14,6 +14,6 @@
 	bind:ref
 	data-slot="item-separator"
 	orientation="horizontal"
-	class={cn("my-2", className)}
+	class={cn("bg-foreground/15", className)}
 	{...restProps}
 />

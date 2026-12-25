@@ -12,6 +12,6 @@
 <MenubarPrimitive.Root
 	bind:ref
 	data-slot="menubar"
-	class={cn("h-8 gap-0.5 rounded-lg border p-[3px] flex items-center", className)}
+	class={cn("flex h-9 w-fit items-stretch divide-x-2 divide-input border-2 border-input bg-card", className)}
 	{...restProps}
 />

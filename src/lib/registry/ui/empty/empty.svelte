@@ -13,10 +13,7 @@
 <div
 	bind:this={ref}
 	data-slot="empty"
-	class={cn(
-		"gap-4 rounded-xl border-dashed p-6 flex w-full min-w-0 flex-1 flex-col items-center justify-center text-center text-balance",
-		className
-	)}
+	class={cn("flex w-full min-w-0 flex-1 flex-col divide-y-3 divide-border border-3 bg-card text-sm text-card-foreground", className)}
 	{...restProps}
 >
 	{@render children?.()}

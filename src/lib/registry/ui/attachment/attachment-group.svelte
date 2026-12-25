@@ -14,7 +14,7 @@
 	bind:this={ref}
 	data-slot="attachment-group"
 	class={cn(
-		"gap-3 scroll-px-1 py-1 flex min-w-0 scroll-fade-x snap-x snap-mandatory scrollbar-none overflow-x-auto overscroll-x-contain *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start",
+		"flex w-fit max-w-full min-w-0 snap-x snap-mandatory scrollbar-none overflow-x-auto overscroll-x-contain border-2 border-input focus-visible:outline-2 focus-visible:outline-offset-2 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start *:data-[slot=attachment]:border-0 *:data-[slot=attachment]:not-last:border-e-2",
 		className
 	)}
 	{...restProps}

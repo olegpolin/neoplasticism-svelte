@@ -1,12 +1,10 @@
 <script lang="ts">
 	import { Button, type ButtonProps } from "#lib/components/ui/button/index.js";
-	import { cn } from "#lib/utils.js";
 
 	let {
 		ref = $bindable(null),
-		class: className,
 		variant = "ghost",
-		size = "icon-xs",
+		size = "icon",
 		...restProps
 	}: ButtonProps = $props();
 </script>
@@ -16,6 +14,5 @@
 	data-slot="attachment-action"
 	{variant}
 	{size}
-	class={cn(className)}
 	{...restProps}
 />

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
+	import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
 	import { Button, type Props } from "#lib/components/ui/button/index.js";
 	import { cn } from "#lib/utils.js";
 	import { getEmblaContext } from "./context.js";
@@ -9,7 +9,7 @@
 		ref = $bindable(null),
 		class: className,
 		variant = "outline",
-		size = "icon-sm",
+		size = "icon",
 		...restProps
 	}: WithoutChildren<Props> = $props();
 
@@ -23,7 +23,7 @@
 	aria-disabled={!emblaCtx.canScrollNext}
 	disabled={!emblaCtx.canScrollNext}
 	class={cn(
-		"rounded-full absolute touch-manipulation",
+		"absolute touch-manipulation",
 		emblaCtx.orientation === "horizontal"
 			? "inset-y-0 -end-12 my-auto"
 			: "start-1/2 -bottom-12 -translate-x-1/2 rotate-90",
@@ -34,6 +34,6 @@
 	bind:ref
 	{...restProps}
 >
-	<ChevronRightIcon class="cn-rtl-flip" />
+	<ChevronRightIcon class="rtl:rotate-180" />
 	<span class="sr-only">Next slide</span>
 </Button>

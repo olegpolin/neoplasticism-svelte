@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Pagination as PaginationPrimitive } from "bits-ui";
-	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
+	import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
+	import { buttonVariants } from "#lib/components/ui/button/index.js";
 	import { cn } from "#lib/utils.js";
-	import { buttonVariants } from "../button/index.js";
 
 	let {
 		ref = $bindable(null),
@@ -14,13 +14,13 @@
 
 {#snippet Fallback()}
 	<span>Next</span>
-	<ChevronRightIcon class={cn("cn-rtl-flip size-4", className)} />
+	<ChevronRightIcon class="rtl:rotate-180" />
 {/snippet}
 
 <PaginationPrimitive.NextButton
 	bind:ref
 	aria-label="Go to next page"
-	class={cn(buttonVariants({ variant: "ghost" }), "pr-1.5!", className)}
+	class={cn(buttonVariants({ variant: "outline" }), "border-0 focus-visible:-outline-offset-4", className)}
 	{...restProps}
 >
 	{#if children}

@@ -7,8 +7,8 @@
 	let {
 		ref = $bindable(null),
 		class: className,
-		sideOffset = 8,
-		alignOffset = -4,
+		sideOffset = 0,
+		alignOffset = -2,
 		align = "start",
 		side = "bottom",
 		portalProps,
@@ -27,7 +27,7 @@
 		{side}
 		{sideOffset}
 		class={cn(
-			"bg-popover text-popover-foreground data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-36 rounded-lg p-1 shadow-md ring-1 duration-100 z-50 origin-(--bits-menubar-content-transform-origin) overflow-hidden",
+			"z-50 max-h-(--bits-menubar-content-available-height) min-w-40 overflow-x-hidden overflow-y-auto border-2 border-input bg-popover text-popover-foreground duration-150 outline-none data-open:animate-in data-open:fade-in-0",
 			className
 		)}
 		{...restProps}

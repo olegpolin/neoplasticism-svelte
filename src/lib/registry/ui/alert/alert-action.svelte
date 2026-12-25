@@ -13,7 +13,7 @@
 <div
 	bind:this={ref}
 	data-slot="alert-action"
-	class={cn("absolute top-2 right-2", className)}
+	class={cn("mt-3 group-has-[>svg]/alert:col-start-2 sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:mt-0 sm:group-has-[>svg]/alert:col-start-3", className)}
 	{...restProps}
 >
 	{@render children?.()}

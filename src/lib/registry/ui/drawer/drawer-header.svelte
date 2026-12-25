@@ -13,10 +13,7 @@
 <div
 	bind:this={ref}
 	data-slot="drawer-header"
-	class={cn(
-		"gap-0.5 p-4 md:gap-0.5 md:text-left flex flex-col group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center group-data-[vaul-drawer-direction=top]/drawer-content:text-center",
-		className
-	)}
+	class={cn("flex flex-col gap-1 border-b-3 border-input p-6 last:border-b-0 has-[+[data-slot=drawer-footer]]:-mb-0.75", className)}
 	{...restProps}
 >
 	{@render children?.()}

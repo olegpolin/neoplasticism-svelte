@@ -63,7 +63,7 @@ get along, so we shut typescript up by casting `value` to `never`.
 	{weekdayFormat}
 	{disableDaysOutsideMonth}
 	class={cn(
-		"p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] group/calendar bg-background in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+		"group/calendar bg-card text-card-foreground [--cell-size:--spacing(9)] in-data-[slot=popover-content]:[--border:var(--input)] in-data-[slot=popover-content]:[--card:var(--popover)]",
 		className
 	)}
 	{locale}
@@ -104,7 +104,7 @@ get along, so we shut typescript up by casting `value` to `never`.
 						</CalendarGridHead>
 						<CalendarGridBody>
 							{#each month.weeks as weekDates (weekDates)}
-								<CalendarGridRow class="mt-2 w-full">
+								<CalendarGridRow>
 									{#each weekDates as date (date)}
 										<CalendarCell {date} month={month.value}>
 											{#if day}

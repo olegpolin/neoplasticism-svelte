@@ -12,21 +12,13 @@
 <CalendarPrimitive.Day
 	bind:ref
 	class={cn(
-		"flex size-(--cell-size) flex-col items-center justify-center gap-1 rounded-(--cell-radius) p-0 leading-none font-normal whitespace-nowrap select-none",
-		"[&:last-child[data-selected=true]_button]:rounded-r-(--cell-radius)",
-		"not-data-selected:hover:bg-accent/50 not-data-selected:hover:text-accent-foreground",
-		"[&[data-today]:not([data-selected])]:bg-accent [&[data-today]:not([data-selected])]:text-accent-foreground [&[data-today][data-disabled]]:text-muted-foreground",
-		"data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:hover:text-foreground",
-		// Outside months
-		"[&[data-outside-month]:not([data-selected])]:text-muted-foreground [&[data-outside-month]:not([data-selected])]:hover:text-accent-foreground",
-		// Disabled
-		"data-[disabled]:pointer-events-none data-[disabled]:text-muted-foreground data-[disabled]:opacity-50",
-		// Unavailable
-		"data-[unavailable]:text-muted-foreground data-[unavailable]:line-through",
-		// focus
-		"focus:relative focus:border-ring focus:ring-ring/50",
-		// inner spans
-		"[&>span]:text-xs [&>span]:opacity-70",
+		"flex size-full flex-col items-center justify-center border-y-2 border-transparent text-sm/4 transition-[background-color,color,filter] duration-150 select-none not-data-selected:hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-6",
+		"data-today:border-x-2 data-today:border-input data-outside-month:not-data-selected:text-muted-foreground",
+		"data-selected:font-medium data-selected:tone-primary",
+		"data-selected:hover:brightness-90 dark:data-selected:hover:brightness-115",
+		"data-disabled:pointer-events-none data-disabled:opacity-50 data-unavailable:line-through data-unavailable:not-data-selected:text-muted-foreground",
+		// Extra text, such as a price
+		"[&>span]:text-xs/4 [&>span]:font-normal [&>span]:text-muted-foreground",
 		className
 	)}
 	{...restProps}

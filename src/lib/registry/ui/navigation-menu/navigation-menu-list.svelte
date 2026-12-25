@@ -13,7 +13,7 @@
 	bind:ref
 	data-slot="navigation-menu-list"
 	class={cn(
-		"gap-0 group flex flex-1 list-none items-center justify-center",
+		"flex flex-1 list-none items-center justify-center divide-x-2 divide-input border-2 border-input bg-card",
 		className
 	)}
 	{...restProps}

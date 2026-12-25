@@ -13,7 +13,7 @@
 <div
 	bind:this={ref}
 	data-slot="empty-title"
-	class={cn("text-sm font-medium tracking-tight", className)}
+	class={cn("mt-auto text-lg/6 font-medium", className)}
 	{...restProps}
 >
 	{@render children?.()}

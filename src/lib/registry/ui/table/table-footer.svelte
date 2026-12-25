@@ -13,7 +13,7 @@
 <tfoot
 	bind:this={ref}
 	data-slot="table-footer"
-	class={cn("bg-muted/50 border-t font-medium [&>tr]:last:border-b-0", className)}
+	class={cn("border-t-3 border-border font-medium [&_tr:last-child]:border-0", className)}
 	{...restProps}
 >
 	{@render children?.()}

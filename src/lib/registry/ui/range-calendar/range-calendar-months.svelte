@@ -12,7 +12,7 @@
 
 <div
 	bind:this={ref}
-	class={cn("relative flex flex-col gap-4 md:flex-row", className)}
+	class={cn("relative flex flex-col divide-border max-md:divide-y-3 md:flex-row md:divide-x-3", className)}
 	{...restProps}
 >
 	{@render children?.()}

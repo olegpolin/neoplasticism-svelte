@@ -14,7 +14,7 @@
 	} = $props();
 
 	const mergedProps = $derived({
-		class: cn("absolute inset-0 z-10 outline-none", className),
+		class: cn("absolute inset-0 z-10 focus-visible:outline-2 focus-visible:-outline-offset-4", className),
 		"data-slot": "attachment-trigger",
 		...restProps,
 	});

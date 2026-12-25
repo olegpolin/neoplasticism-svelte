@@ -9,17 +9,12 @@
 	}: NavigationMenuPrimitive.ViewportProps = $props();
 </script>
 
-<div
-	class={cn(
-		"absolute start-0 top-full isolate z-50 flex justify-center"
-	)}
->
+<div class="absolute start-0 top-full isolate z-50 -mt-0.5 flex justify-center">
 	<NavigationMenuPrimitive.Viewport
 		bind:ref
 		data-slot="navigation-menu-viewport"
 		class={cn(
-			"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:zoom-out-90 data-open:zoom-in-90 ring-foreground/10 rounded-lg shadow ring-1 duration-100 origin-top-center relative mt-1.5 w-full overflow-hidden",
-			"h-[calc(var(--bits-navigation-menu-viewport-height)_+_1rem)] md:w-[calc(var(--bits-navigation-menu-viewport-width)_+_1rem)]",
+			"relative box-content h-(--bits-navigation-menu-viewport-height) w-full overflow-hidden border-2 border-input bg-popover text-popover-foreground duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 md:w-(--bits-navigation-menu-viewport-width)",
 			className
 		)}
 		{...restProps}
