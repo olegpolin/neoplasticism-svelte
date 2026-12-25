@@ -1,56 +1,42 @@
-# sv
+# neoplasticism-svelte
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+[shadcn-svelte](https://shadcn-svelte.com) components in the style of De Stijl: straight lines, flat primary colors and plenty of white.
 
-## Creating a project
+**[neoplasticism-svelte.flenze.com](https://neoplasticism-svelte.flenze.com)**
 
-If you're seeing this, you've probably already done this step. Congrats!
+[![The home page, a wall of components divided by black lines](static/showcase.png)](https://neoplasticism-svelte.flenze.com)
 
-```sh
-# create a new project
-npx sv create my-app
-```
+## Usage
 
-To recreate this project with the same configuration:
+In a SvelteKit project with [shadcn-svelte](https://shadcn-svelte.com/docs/installation), add the theme once:
 
 ```sh
-# recreate this project
-npx sv@1.12.1 create --template minimal --types ts --no-add-ons --install npm .
+npx shadcn-svelte@latest add https://neoplasticism-svelte.flenze.com/r/neoplasticism.json
 ```
 
-## Adding features
-
-Add features to your project with `sv add`:
+Then add the components you need:
 
 ```sh
-npx sv add
+npx shadcn-svelte@latest add https://neoplasticism-svelte.flenze.com/r/button.json
 ```
 
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
+The [installation guide](https://neoplasticism-svelte.flenze.com/docs/installation) covers the full setup.
 
 ## Developing
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
 ```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+| Command                  | What it does                           |
+| ------------------------ | -------------------------------------- |
+| `npm run check`          | Checks types                           |
+| `npm run registry:build` | Builds `registry.json` into `static/r` |
+| `npm run build`          | Builds the registry and the site       |
 
-To create a production version of your app:
+Components live in `src/lib/registry/ui`, and their docs in `src/routes/docs/components`.
 
-```sh
-npm run build
-```
+## License
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+[MIT](LICENSE)
