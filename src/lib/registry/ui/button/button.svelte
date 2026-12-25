@@ -1,26 +1,28 @@
 <script lang="ts" module>
+	import { type VariantProps, tv } from "tailwind-variants";
 	import { cn, type WithElementRef } from "#lib/utils.js";
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements";
-	import { type VariantProps, tv } from "tailwind-variants";
 
 	export const buttonVariants = tv({
-		base: "focus-visible:ring-ring/50 aria-invalid:border-destructive inline-flex shrink-0 items-center justify-center gap-2 rounded-none border-2 text-sm font-bold uppercase tracking-wide whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+		base: "group/button inline-flex shrink-0 items-center justify-center border-2 border-transparent text-sm font-medium whitespace-nowrap transition-[background-color,color,filter] duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:border-transparent disabled:bg-secondary disabled:text-foreground/60 aria-disabled:pointer-events-none aria-disabled:border-transparent aria-disabled:bg-secondary aria-disabled:text-foreground/60 aria-invalid:border-destructive-ink [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 		variants: {
 			variant: {
-				default: "bg-primary text-primary-foreground hover:bg-primary/90",
-				destructive:
-					"bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
-				outline:
-					"bg-background text-foreground hover:bg-secondary hover:text-secondary-foreground",
-				secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/90",
-				ghost: "border-transparent hover:bg-secondary hover:text-secondary-foreground",
-				link: "border-transparent text-accent underline-offset-4 hover:underline",
+				default: "bg-primary text-primary-foreground hover:brightness-90 active:brightness-80 dark:hover:brightness-115 dark:active:brightness-130",
+				outline: "border-input bg-card text-foreground hover:bg-muted active:bg-secondary aria-expanded:bg-muted",
+				secondary: "bg-secondary text-secondary-foreground hover:brightness-95 active:brightness-90 dark:hover:brightness-120 dark:active:brightness-140",
+				ghost: "hover:bg-current/10 active:bg-current/20 aria-expanded:bg-current/10",
+				destructive: "bg-destructive text-destructive-foreground hover:brightness-90 active:brightness-80",
+				link: "text-primary-ink underline decoration-2 underline-offset-4 hover:text-foreground in-[[class*=tone-]]:text-inherit!",
 			},
 			size: {
-				default: "h-9 px-4 py-2 has-[>svg]:px-3",
-				sm: "h-8 gap-1.5 px-3 has-[>svg]:px-2.5",
-				lg: "h-10 px-6 has-[>svg]:px-4",
+				default: "h-9 gap-2 px-3.5 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
+				xs: "h-6 gap-1 px-1.5 text-xs [&_svg:not([class*='size-'])]:size-3",
+				sm: "h-8 gap-1.5 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3.5",
+				lg: "h-10 gap-2 px-4.5 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
+				// Fills a cell of a card, dialog or sheet.
+				cell: "min-h-14 flex-1 justify-between gap-2 border-0 px-6 text-left focus-visible:-outline-offset-6 focus-visible:outline-current",
 				icon: "size-9",
+				"icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
 				"icon-sm": "size-8",
 				"icon-lg": "size-10",
 			},
@@ -59,6 +61,7 @@
 	<a
 		bind:this={ref}
 		data-slot="button"
+		data-size={size}
 		class={cn(buttonVariants({ variant, size }), className)}
 		href={disabled ? undefined : href}
 		aria-disabled={disabled}
@@ -72,6 +75,7 @@
 	<button
 		bind:this={ref}
 		data-slot="button"
+		data-size={size}
 		class={cn(buttonVariants({ variant, size }), className)}
 		{type}
 		{disabled}

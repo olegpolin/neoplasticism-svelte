@@ -18,9 +18,6 @@
 	bind:loadingStatus
 	data-slot="avatar"
 	data-size={size}
-	class={cn(
-		"size-8 rounded-none after:rounded-none data-[size=lg]:size-10 data-[size=sm]:size-6 group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:border-2",
-		className
-	)}
+	class={cn("group/avatar relative flex size-8 shrink-0 select-none data-[size=lg]:size-10 data-[size=sm]:size-6", className)}
 	{...restProps}
 />

@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { Skeleton } from "#lib/components/ui/skeleton/index.js";
 	import { cn, type WithElementRef } from "#lib/utils.js";
-	import { Skeleton } from "#lib/registry/ui/skeleton/index.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
@@ -21,11 +21,11 @@
 	bind:this={ref}
 	data-slot="sidebar-menu-skeleton"
 	data-sidebar="menu-skeleton"
-	class={cn("flex h-8 items-center gap-2 rounded-md px-2", className)}
+	class={cn("flex h-9 items-center gap-3 px-5", className)}
 	{...restProps}
 >
 	{#if showIcon}
-		<Skeleton class="size-4 rounded-md" data-sidebar="menu-skeleton-icon" />
+		<Skeleton class="size-4 shrink-0" data-sidebar="menu-skeleton-icon" />
 	{/if}
 	<Skeleton
 		class="h-4 max-w-(--skeleton-width) flex-1"

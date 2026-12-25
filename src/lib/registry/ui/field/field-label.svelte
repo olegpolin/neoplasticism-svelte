@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Label } from "#lib/registry/ui/label/index.js";
+	import { Label } from "#lib/components/ui/label/index.js";
 	import { cn } from "#lib/utils.js";
 	import type { ComponentProps } from "svelte";
 
@@ -15,8 +15,11 @@
 	bind:ref
 	data-slot="field-label"
 	class={cn(
-		"has-data-checked:bg-primary/5 has-data-checked:border-primary/30 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10 gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border *:data-[slot=field]:p-2.5 group/field-label peer/field-label flex w-fit leading-snug",
-		"has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
+		"group/field-label peer/field-label flex w-fit gap-2 group-data-[disabled=true]/field:opacity-50",
+		"has-[>[data-slot=field]]:w-auto has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:border-2 has-[>[data-slot=field]]:border-input has-[>[data-slot=field]]:bg-card has-[>[data-slot=field]]:transition-colors *:data-[slot=field]:p-4",
+		"has-[>[data-slot=field]]:has-[:focus-visible]:outline-2 has-[>[data-slot=field]]:has-[:focus-visible]:-outline-offset-6 has-[>[data-slot=field]]:not-has-[:disabled,[data-state=checked]]:hover:bg-muted has-[>[data-slot=field]]:has-data-checked:tone-accent has-[>[data-slot=field]]:has-data-[invalid=true]:border-destructive-ink has-data-checked:*:data-[slot=field]:text-inherit",
+		// On yellow a control keeps the colors it has in light mode.
+		"has-data-checked:[--card:var(--primary-foreground)] has-data-checked:[--destructive-ink:var(--destructive)] has-data-checked:[--primary-ink:var(--primary)]",
 		className
 	)}
 	{...restProps}

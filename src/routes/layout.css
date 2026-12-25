@@ -1,83 +1,98 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
-@import '@fontsource-variable/space-grotesk';
-@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/jost';
+@import '@fontsource-variable/martian-mono/wdth.css';
+@import './typeset.css';
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: var(--color-white);
-  --foreground: var(--color-black);
-  --card: var(--color-white);
-  --card-foreground: var(--color-black);
-  --popover: var(--color-white);
-  --popover-foreground: var(--color-black);
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-white);
-  --secondary: var(--color-yellow-400);
-  --secondary-foreground: var(--color-black);
-  --muted: var(--color-neutral-100);
-  --muted-foreground: var(--color-neutral-700);
-  --accent: var(--color-red-600);
-  --accent-foreground: var(--color-white);
-  --destructive: var(--color-red-600);
-  --border: var(--default-border-color);
-  --input: var(--default-border-color);
-  --ring: var(--default-border-color);
-  --chart-1: var(--color-red-600);
-  --chart-2: var(--color-yellow-400);
-  --chart-3: var(--color-blue-700);
-  --chart-4: var(--color-black);
-  --chart-5: var(--color-neutral-500);
+  --background: #f2f2f0;
+  --foreground: #0b0b0c;
+  --card: #ffffff;
+  --card-foreground: #0b0b0c;
+  --popover: #ffffff;
+  --popover-foreground: #0b0b0c;
+  --primary: #1b3a98;
+  --primary-foreground: #ffffff;
+  --primary-ink: #1b3a98;
+  --secondary: #e2e2dd;
+  --secondary-foreground: #0b0b0c;
+  --muted: #ededea;
+  --muted-foreground: #5a5a5d;
+  --accent: #f7c600;
+  --accent-foreground: #0b0b0c;
+  --destructive: #d8120b;
+  --destructive-foreground: #ffffff;
+  --destructive-ink: #bf0f09;
+  --border: #0b0b0c;
+  --input: #0b0b0c;
+  --ring: #1b3a98;
+  --chart-1: #1b3a98;
+  --chart-2: #f7c600;
+  --chart-3: #d8120b;
+  --chart-4: #8e8e8a;
+  --chart-5: #0b0b0c;
   --radius: 0rem;
-  --sidebar: var(--color-white);
-  --sidebar-foreground: var(--color-black);
-  --sidebar-primary: var(--color-red-600);
-  --sidebar-primary-foreground: var(--color-white);
-  --sidebar-accent: var(--color-yellow-400);
-  --sidebar-accent-foreground: var(--color-black);
-  --sidebar-border: var(--default-border-color);
-  --sidebar-ring: var(--default-border-color);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0b0b0c;
+  --sidebar-primary: #1b3a98;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f7c600;
+  --sidebar-accent-foreground: #0b0b0c;
+  --sidebar-border: #0b0b0c;
+  --sidebar-ring: #1b3a98;
 }
 
 .dark {
-  --background: var(--color-neutral-800);
-  --foreground: var(--color-white);
-  --card: var(--color-neutral-700);
-  --card-foreground: var(--color-white);
-  --popover: var(--color-neutral-700);
-  --popover-foreground: var(--color-white);
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-white);
-  --secondary: var(--color-yellow-400);
-  --secondary-foreground: var(--color-black);
-  --muted: var(--color-neutral-600);
-  --muted-foreground: var(--color-neutral-300);
-  --accent: var(--color-red-600);
-  --accent-foreground: var(--color-white);
-  --destructive: var(--color-red-400);
-  --border: var(--default-border-color);
-  --input: var(--default-border-color);
-  --ring: var(--default-border-color);
-  --chart-1: var(--color-red-600);
-  --chart-2: var(--color-yellow-400);
-  --chart-3: var(--color-blue-700);
-  --chart-4: var(--color-black);
-  --chart-5: var(--color-neutral-500);
-  --sidebar: var(--color-neutral-800);
-  --sidebar-foreground: var(--color-white);
-  --sidebar-primary: var(--color-blue-700);
-  --sidebar-primary-foreground: var(--color-white);
-  --sidebar-accent: var(--color-red-600);
-  --sidebar-accent-foreground: var(--color-white);
-  --sidebar-border: var(--default-border-color);
-  --sidebar-ring: var(--default-border-color);
+  --background: #131314;
+  --foreground: #f0f0ee;
+  --card: #1d1d1f;
+  --card-foreground: #f0f0ee;
+  --popover: #28282b;
+  --popover-foreground: #f0f0ee;
+  --primary: #2c4ebb;
+  --primary-foreground: #ffffff;
+  --primary-ink: #9db4ff;
+  --secondary: #39393d;
+  --secondary-foreground: #f0f0ee;
+  --muted: #2b2b2e;
+  --muted-foreground: #a9a9ad;
+  --accent: #efc111;
+  --accent-foreground: #0b0b0c;
+  --destructive: #cf2a1c;
+  --destructive-foreground: #ffffff;
+  --destructive-ink: #ff8c7c;
+  --border: #000000;
+  --input: #7e7e84;
+  --ring: #f0f0ee;
+  --chart-1: #4a6be0;
+  --chart-2: #efc111;
+  --chart-3: #cf2a1c;
+  --chart-4: #77777c;
+  --chart-5: #f0f0ee;
+  --sidebar: #1d1d1f;
+  --sidebar-foreground: #f0f0ee;
+  --sidebar-primary: #2c4ebb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efc111;
+  --sidebar-accent-foreground: #0b0b0c;
+  --sidebar-border: #000000;
+  --sidebar-ring: #f0f0ee;
 }
 
 @theme inline {
-  --font-sans: 'Space Grotesk Variable', sans-serif;
-  --font-mono: 'Geist Mono Variable', monospace;
+  --font-sans: 'Jost Variable', sans-serif;
+  --font-mono: 'Martian Mono Variable', monospace;
+  --font-mono--font-variation-settings: 'wdth' 87.5;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5rem;
+  --color-primary-ink: var(--primary-ink);
+  --color-destructive-ink: var(--destructive-ink);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -116,83 +131,65 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+}
 
-  --default-border-color: var(--color-black);
+/* A cell of pure color. Muted text and focus rings inside it take the color of its text. */
+@utility tone-primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  --muted-foreground: currentColor;
+  --ring: var(--primary-foreground);
+}
 
-  --animate-slide-gradient: slide-gradient 3s linear infinite;
-  @keyframes slide-gradient {
-    0% {
-      background-position: 200% 0;
-    }
-    100% {
-      background-position: -200% 0;
-    }
-  }
+@utility tone-accent {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+  --muted-foreground: currentColor;
+  --ring: var(--accent-foreground);
+}
+
+@utility tone-destructive {
+  background-color: var(--destructive);
+  color: var(--destructive-foreground);
+  --muted-foreground: currentColor;
+  --ring: var(--destructive-foreground);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2;
   }
   body {
-    @apply bg-background text-foreground;
-
-    font-synthesis-weight: none;
-    text-rendering: optimizeLegibility;
+    @apply bg-background text-foreground antialiased;
   }
   html {
-    @apply scroll-smooth font-sans;
+    @apply font-sans;
+  }
+  .lucide {
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+  .lucide rect {
+    rx: 0;
+    ry: 0;
   }
 }
 
-@utility prose-docs {
-  @apply text-foreground;
+/* Code in the markdown pages. Everything not listed keeps the color of the text. */
+.twinkleplop {
+  @apply min-w-0 flex-1 overflow-x-auto bg-card px-6 py-4 font-mono text-xs/6 focus-visible:outline-2 focus-visible:-outline-offset-6;
+  tab-size: 2;
 
-  & h2:not(:where(.no-prose-docs *)) {
-    @apply mt-10 mb-6 scroll-m-28 text-xl font-medium tracking-tight first:mt-0 lg:mt-16;
+  :is(.string, .template, .number, .boolean, .null, .regex, .unit) {
+    color: var(--primary-ink);
   }
-
-  & h2:not(:where(.no-prose-docs *)) + h3:not(:where(.no-prose-docs *)) {
-    @apply mt-6!;
+  :is(.keyword, .svelte_block, .svelte_directive) {
+    color: var(--destructive-ink);
   }
-
-  & h2:not(:where(.no-prose-docs *)) + p:not(:where(.no-prose-docs *)) {
-    @apply mt-4!;
-  }
-
-  & h3:not(:where(.no-prose-docs *)) {
-    @apply mt-12 scroll-m-28 text-lg font-medium tracking-tight;
-  }
-
-  & h3:not(:where(.no-prose-docs *)) + p:not(:where(.no-prose-docs *)) {
-    @apply mt-4!;
-  }
-
-  & h3:not(:where(.no-prose-docs *)) code:not(:where(.no-prose-docs *)) {
-    @apply text-xl;
-  }
-
-  & p:not(:where(.no-prose-docs *)) {
-    @apply mb-4 leading-[1.65rem];
-  }
-
-  & p:not(:first-child):not(:where(.no-prose-docs *)) {
-    @apply mt-6;
-  }
-
-  & a:not(:where(.no-prose-docs *)) {
-    @apply font-medium underline underline-offset-4;
-  }
-
-  & strong:not(:where(.no-prose-docs *)) {
-    @apply font-semibold;
-  }
-
-  & code:not(pre code):not(:where(.no-prose-docs *)) {
-    @apply relative rounded-md bg-muted px-[0.3rem] py-[0.2rem] font-mono text-[0.8rem];
-  }
-
-  & pre {
-    @apply no-scrollbar min-w-0 overflow-x-auto px-4 py-3.5;
+  :is(.comment, .punctuation) {
+    color: var(--muted-foreground);
   }
 }

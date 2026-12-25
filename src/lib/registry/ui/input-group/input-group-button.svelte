@@ -2,13 +2,13 @@
 	import { tv, type VariantProps } from "tailwind-variants";
 
 	const inputGroupButtonVariants = tv({
-		base: "gap-2 text-sm flex items-center shadow-none",
+		base: "border-0 focus-visible:-outline-offset-4 focus-visible:outline-current",
 		variants: {
 			size: {
-				xs: "h-6 gap-1 rounded-none px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
-				sm: "cn-input-group-button-size-sm",
-				"icon-xs": "size-6 rounded-none p-0 has-[>svg]:p-0",
-				"icon-sm": "size-8 p-0 has-[>svg]:p-0",
+				xs: "h-6 gap-1 px-1.5 text-xs [&>svg:not([class*='size-'])]:size-3.5",
+				sm: "h-8 gap-1.5 px-2.5 text-sm",
+				"icon-xs": "size-6 p-0",
+				"icon-sm": "size-8 p-0",
 			},
 		},
 		defaultVariants: {
@@ -20,9 +20,9 @@
 </script>
 
 <script lang="ts">
+	import { Button } from "#lib/components/ui/button/index.js";
 	import { cn } from "#lib/utils.js";
 	import type { ComponentProps } from "svelte";
-	import { Button } from "#lib/registry/ui/button/index.js";
 
 	let {
 		ref = $bindable(null),

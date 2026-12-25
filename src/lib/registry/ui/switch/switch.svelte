@@ -18,14 +18,11 @@
 	bind:checked
 	data-slot="switch"
 	data-size={size}
-	class={cn(
-		"data-checked:bg-primary data-unchecked:bg-background focus-visible:ring-ring/50 aria-invalid:border-destructive shrink-0 rounded-none border-2 p-0.5 focus-visible:ring-3 aria-invalid:ring-3 data-[size=default]:h-5 data-[size=default]:w-9 data-[size=sm]:h-4 data-[size=sm]:w-7 peer group/switch relative inline-flex items-center transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
-		className
-	)}
+	class={cn("group/switch peer relative inline-flex shrink-0 items-center border-2 border-input bg-card p-0.5 transition-colors duration-150 group-has-[:focus-visible]/field-label:outline-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 aria-invalid:border-destructive-ink aria-invalid:data-checked:bg-destructive-ink data-checked:border-primary data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-5 data-[size=default]:w-10 data-[size=sm]:h-4 data-[size=sm]:w-8", className)}
 	{...restProps}
 >
 	<SwitchPrimitive.Thumb
 		data-slot="switch-thumb"
-		class="bg-foreground data-checked:bg-primary-foreground rounded-none group-data-[size=default]/switch:size-3 group-data-[size=sm]/switch:size-2 group-data-[size=default]/switch:data-checked:translate-x-4 group-data-[size=sm]/switch:data-checked:translate-x-3 group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 pointer-events-none block ring-0 transition-transform rtl:data-[state=checked]:translate-x-[calc(-100%)]"
+		class="pointer-events-none block h-full w-1/2 bg-input transition-[translate,background-color] duration-150 group-aria-invalid/switch:bg-destructive-ink group-aria-invalid/switch:data-checked:bg-card data-checked:translate-x-full data-checked:bg-primary-foreground rtl:data-checked:-translate-x-full"
 	/>
 </SwitchPrimitive.Root>

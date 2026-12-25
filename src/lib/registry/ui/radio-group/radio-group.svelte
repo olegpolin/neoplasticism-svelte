@@ -14,6 +14,6 @@
 	bind:ref
 	bind:value
 	data-slot="radio-group"
-	class={cn("grid gap-2 w-full", className)}
+	class={cn("grid w-full gap-3 has-[>[data-slot=field-label]]:gap-0 has-[>[data-slot=field-label]]:ps-0.5 has-[>[data-slot=field-label]]:pt-0.5 *:data-[slot=field-label]:-ms-0.5 *:data-[slot=field-label]:-mt-0.5", className)}
 	{...restProps}
 />

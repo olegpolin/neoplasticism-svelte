@@ -1,27 +1,39 @@
 <script lang="ts">
-  import { resolve } from '$app/paths';
-  import type { TocEntry } from '#lib/utils/toc.js';
+  import type { TocHeading } from '@mdsvex/plugin-toc';
 
-  let {
-    entries,
-    slug,
-    class: className
-  }: { entries: TocEntry[]; slug: string; class?: string } = $props();
+  let { headings }: { headings: TocHeading[] } = $props();
 
-  const hrefPrefix = $derived(resolve('/docs/[...slug]', { slug: slug === 'index' ? '' : slug }));
+  let scrollY = $state(0);
+
+  // The last heading above or in the top fifth of the window, or the last one at the end of the page.
+  const active = $derived(
+    scrollY > 0
+      ? headings.findLast(
+          ({ id }) =>
+            document.getElementById(id)!.getBoundingClientRect().top < innerHeight / 5 ||
+            scrollY + innerHeight >= document.documentElement.scrollHeight - 1,
+        )
+      : headings[0],
+  );
 </script>
 
-{#if entries.length}
-  <div class={['flex flex-col gap-2 p-4 pt-0 text-sm', className]}>
-    <p class="sticky top-0 h-6 bg-background text-xs text-muted-foreground">On This Page</p>
-    {#each entries as item (item.url)}
+<svelte:window bind:scrollY />
+
+<nav aria-label="On this page" class="hidden min-h-0 flex-1 overflow-y-auto bg-card py-6 xl:block">
+  {#if headings.length}
+    <p class="mb-2 px-6 text-lg/6 font-medium">On this page</p>
+    {#each headings as heading (heading.id)}
       <a
-        href={`${hrefPrefix}${item.url}`}
-        class="text-[0.8rem] text-muted-foreground no-underline transition-colors hover:text-foreground data-[depth=1]:ps-4 data-[depth=2]:ps-6"
-        data-depth={item.depth}
+        href="#{heading.id}"
+        aria-current={heading === active ? 'location' : undefined}
+        {@attach heading === active && ((link) => link.scrollIntoView({ block: 'nearest' }))}
+        class={[
+          'flex min-h-8 scroll-my-16 items-center px-6 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-4 aria-[current]:font-medium aria-[current]:text-foreground',
+          heading.depth > 2 && 'pl-10',
+        ]}
       >
-        {item.title}
+        {heading.text}
       </a>
     {/each}
-  </div>
-{/if}
+  {/if}
+</nav>

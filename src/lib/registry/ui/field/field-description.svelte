@@ -13,12 +13,7 @@
 <p
 	bind:this={ref}
 	data-slot="field-description"
-	class={cn(
-		"text-muted-foreground text-left text-sm [[data-variant=legend]+&]:-mt-1.5 leading-normal font-normal group-has-[[data-orientation=horizontal]]/field:text-balance",
-		"last:mt-0 nth-last-2:-mt-1",
-		"[&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4",
-		className
-	)}
+	class={cn("text-left text-xs font-normal text-pretty text-muted-foreground [[data-slot=field-legend]+&]:-mt-2 [[data-variant=legend]+&]:text-sm [&>a]:underline [&>a]:underline-offset-4 [&>a]:hover:text-foreground", className)}
 	{...restProps}
 >
 	{@render children?.()}

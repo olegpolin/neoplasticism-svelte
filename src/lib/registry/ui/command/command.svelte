@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn } from "#lib/utils.js";
 	import { Command as CommandPrimitive } from "bits-ui";
+	import { cn } from "#lib/utils.js";
 
 	export type CommandRootApi = CommandPrimitive.Root;
 
@@ -20,6 +20,6 @@
 	bind:value
 	bind:ref
 	data-slot="command"
-	class={cn("bg-popover text-popover-foreground rounded-xl! p-1 flex size-full flex-col overflow-hidden", className)}
+	class={cn("flex size-full flex-col overflow-hidden bg-popover text-popover-foreground", className)}
 	{...restProps}
 />

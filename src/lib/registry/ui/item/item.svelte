@@ -2,17 +2,17 @@
 	import { tv, type VariantProps } from "tailwind-variants";
 
 	export const itemVariants = tv({
-		base: "[a]:hover:bg-muted rounded-none border-2 text-sm group/item focus-visible:ring-ring/50 flex w-full flex-wrap items-center transition-colors duration-100 outline-none focus-visible:ring-[3px] [a]:transition-colors",
+		base: "group/item flex w-full flex-wrap items-center text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-6",
 		variants: {
 			variant: {
-				default: "border-transparent",
-				outline: "",
-				muted: "bg-muted/50 border-transparent",
+				default: "[a]:hover:bg-current/10 [a]:active:bg-current/20",
+				outline: "border-3 bg-card text-card-foreground [a]:hover:bg-muted [a]:active:bg-secondary",
+				muted: "bg-secondary text-secondary-foreground",
 			},
 			size: {
-				default: "gap-2.5 px-3 py-2.5",
-				sm: "gap-2.5 px-3 py-2.5",
-				xs: "gap-2 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0",
+				default: "gap-4 px-6 py-4",
+				sm: "gap-3 px-4 py-3",
+				xs: "gap-2 px-3 py-2 in-data-[slot=dropdown-menu-content]:p-0 in-data-[slot=menu-content]:p-0",
 			},
 		},
 		defaultVariants: {
@@ -27,8 +27,8 @@
 
 <script lang="ts">
 	import { cn, type WithElementRef } from "#lib/utils.js";
-	import type { HTMLAttributes } from "svelte/elements";
 	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
 		ref = $bindable(null),

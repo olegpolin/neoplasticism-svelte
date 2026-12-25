@@ -13,7 +13,9 @@
 	bind:ref
 	data-slot="tabs-trigger"
 	class={cn(
-		"data-[state=active]:bg-primary data-[state=active]:text-primary-foreground focus-visible:ring-ring/50 focus-visible:outline-ring text-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-none border-2 border-transparent px-2 py-1 text-sm font-bold uppercase tracking-wide whitespace-nowrap transition-colors focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+		"inline-flex flex-1 items-center justify-center gap-2 text-sm font-medium whitespace-nowrap transition-colors duration-150 group-data-vertical/tabs:justify-start focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+		"group-data-[variant=default]/tabs-list:bg-card group-data-[variant=default]/tabs-list:hover:bg-muted group-data-[variant=default]/tabs-list:focus-visible:-outline-offset-4 group-data-[variant=default]/tabs-list:focus-visible:outline-current group-data-[variant=default]/tabs-list:disabled:bg-secondary group-data-[variant=default]/tabs-list:data-[state=active]:bg-accent group-data-[variant=default]/tabs-list:data-[state=active]:text-accent-foreground",
+		"group-data-[variant=line]/tabs-list:text-muted-foreground group-data-[variant=line]/tabs-list:disabled:opacity-50 group-data-[variant=line]/tabs-list:hover:text-foreground group-data-[variant=line]/tabs-list:data-[state=active]:border-current group-data-[variant=line]/tabs-list:data-[state=active]:text-foreground",
 		className
 	)}
 	{...restProps}

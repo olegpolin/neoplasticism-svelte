@@ -1,63 +1,38 @@
 <script lang="ts">
   import './layout.css';
+  import { ModeWatcher } from 'mode-watcher';
+  import { page } from '$app/state';
   import favicon from '#lib/assets/favicon.svg';
-  import { siteUrl } from '#lib/constants.js';
-  import { navigating } from '$app/state';
-  import { fade } from 'svelte/transition';
-  import { ModeWatcher, toggleMode } from 'mode-watcher';
-  import { Toaster } from '#lib/registry/ui/sonner/index.js';
-  import * as Tooltip from '#lib/registry/ui/tooltip/index.js';
-  import Header from '#lib/components/header.svelte';
-  import Footer from '#lib/components/footer.svelte';
+  import SiteFooter from '#lib/components/site-footer.svelte';
+  import SiteHeader from '#lib/components/site-header.svelte';
   import type { LayoutProps } from './$types';
 
-  let { children, data }: LayoutProps = $props();
-
-  // Toggle light/dark mode with "d"
-  function handleKeydown(e: KeyboardEvent) {
-    if ((e.key !== 'd' && e.key !== 'D') || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
-    if (
-      (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-      e.target instanceof HTMLInputElement ||
-      e.target instanceof HTMLTextAreaElement ||
-      e.target instanceof HTMLSelectElement ||
-      // don't fight bits-ui menu typeahead (e.g. the theme dropdown itself)
-      (e.target instanceof Element && e.target.closest('[role="menu"]'))
-    ) {
-      return;
-    }
-
-    e.preventDefault();
-    toggleMode();
-  }
+  let { children }: LayoutProps = $props();
 </script>
-
-<svelte:window onkeydown={handleKeydown} />
 
 <svelte:head>
   <link rel="icon" href={favicon} />
-  <meta property="og:image" content={`${siteUrl}/showcase.png`} />
 </svelte:head>
 
-<ModeWatcher defaultMode="light" />
+<ModeWatcher />
 
-<Toaster richColors />
+{#if page.route.id?.startsWith('/view')}
+  <!-- A block on its own, with its own landmarks. -->
+  {@render children()}
+{:else}
+  <a
+    href="#content"
+    class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:tone-primary focus:p-4 focus:text-sm"
+  >
+    Skip to content
+  </a>
 
-{#if navigating.to}
-  <div
-    class="fixed top-0 left-0 z-100 h-1 w-full animate-slide-gradient bg-linear-to-r from-red-500 via-orange-300 to-red-500 bg-size-[200%_100%]"
-    in:fade={{ delay: 300 }}
-  ></div>
-{/if}
-
-<div class="flex min-h-svh flex-col">
-  <Header sidebarNavLinks={data.sidebarNavLinks} />
-
-  <main class="flex flex-1 flex-col">
-    <Tooltip.Provider>
+  <!-- The width of every page. Header, page and footer each draw their own sides and bottom line. -->
+  <div class="mx-auto flex min-h-svh max-w-420 flex-col px-4 md:px-6 xl:px-10">
+    <SiteHeader />
+    <main id="content" class="flex flex-1 flex-col">
       {@render children()}
-    </Tooltip.Provider>
-  </main>
-
-  <Footer />
-</div>
+    </main>
+    <SiteFooter />
+  </div>
+{/if}

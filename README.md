@@ -1,47 +1,42 @@
 # neoplasticism-svelte
 
-A collection of UI components for Svelte with the neoplasticism design style, based on [shadcn-svelte](https://www.shadcn-svelte.com).
+[shadcn-svelte](https://shadcn-svelte.com) components in the style of De Stijl: straight lines, flat primary colors and plenty of white.
 
-Docs and component previews: **[neoplasticism-svelte.flenze.com](https://neoplasticism-svelte.flenze.com)**
+**[neoplasticism-svelte.flenze.com](https://neoplasticism-svelte.flenze.com)**
 
-[![A showcase of neoplasticism-svelte components](static/showcase.png)](https://neoplasticism-svelte.flenze.com)
-
-Built with [shadcn-svelte-registry-template](https://github.com/olegpolin/shadcn-svelte-registry-template).
+[![The home page, a wall of components divided by black lines](static/showcase.png)](https://neoplasticism-svelte.flenze.com)
 
 ## Usage
 
-Components are distributed through a shadcn-svelte registry, so you add them to your own SvelteKit app with the shadcn-svelte CLI:
+In a SvelteKit project with [shadcn-svelte](https://shadcn-svelte.com/docs/installation), add the theme once:
+
+```sh
+npx shadcn-svelte@latest add https://neoplasticism-svelte.flenze.com/r/neoplasticism.json
+```
+
+Then add the components you need:
 
 ```sh
 npx shadcn-svelte@latest add https://neoplasticism-svelte.flenze.com/r/button.json
 ```
 
-See the [installation guide](https://neoplasticism-svelte.flenze.com/docs/installation) for the full setup (theme and fonts), and each component's docs page for its add command.
+The [installation guide](https://neoplasticism-svelte.flenze.com/docs/installation) covers the full setup.
 
 ## Developing
 
-This section is for working on the library itself.
-
-Install dependencies with `npm install`, then start the docs site:
-
 ```sh
+npm install
 npm run dev
 ```
 
-To build the registry JSON files in `static/r` from `registry.json`:
+| Command                  | What it does                           |
+| ------------------------ | -------------------------------------- |
+| `npm run check`          | Checks types                           |
+| `npm run registry:build` | Builds `registry.json` into `static/r` |
+| `npm run build`          | Builds the registry and the site       |
 
-```sh
-npm run registry:build
-```
+Components live in `src/lib/registry/ui`, and their docs in `src/routes/docs/components`.
 
-## Building
+## License
 
-To create a production version of the docs site:
-
-```sh
-npm run build
-```
-
-This also runs the registry build script.
-
-You can preview the production build with `npm run preview`.
+[MIT](LICENSE)

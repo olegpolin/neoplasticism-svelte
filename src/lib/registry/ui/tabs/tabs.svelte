@@ -14,6 +14,6 @@
 	bind:ref
 	bind:value
 	data-slot="tabs"
-	class={cn("flex flex-col gap-2", className)}
+	class={cn("group/tabs flex gap-4 data-horizontal:flex-col [[data-slot=card]>&]:gap-0.75 [[data-slot=card]>&]:bg-border", className)}
 	{...restProps}
 />

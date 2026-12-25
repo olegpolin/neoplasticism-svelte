@@ -1,0 +1,174 @@
+/*
+ * Markdown pages: a column of text, crossed from side to side by cells (code, previews).
+ * A cell and an h2 start with a line, and so does the text after a cell.
+ */
+@layer components {
+  .typeset > .cell {
+    margin-top: 1.5rem;
+    border-top: 3px solid var(--border);
+  }
+  .typeset > .cell + .cell {
+    margin-top: 0;
+  }
+  /* Lies on the line below the article when nothing follows. */
+  .typeset > .cell:last-child {
+    margin-bottom: -3px;
+    border-bottom: 3px solid var(--border);
+  }
+
+  /* Styles the text only: nothing inside a cell, nor the section a Toaster leaves behind. */
+  @scope (.typeset) to (.cell, section) {
+    :scope {
+      font-size: 1.0625rem;
+      line-height: 1.75rem;
+      overflow-wrap: break-word;
+    }
+    /* Full width, with room on the right so that a line holds about 70 characters. */
+    :where(:scope) > * {
+      margin-top: 1rem;
+      padding-inline: 1.5rem max(1.5rem, 100% - 37.5rem);
+    }
+
+    h2,
+    h3,
+    h4 {
+      margin-top: 2rem;
+      font-size: 1.25rem;
+      font-weight: 500;
+      text-wrap: balance;
+      scroll-margin-top: 1rem;
+    }
+    h2 {
+      margin-top: 1.5rem;
+      border-top: 3px solid var(--border);
+      padding-top: 1.5rem;
+      font-size: 1.5rem;
+      line-height: 2rem;
+      /* Puts its line on the line of the header. */
+      scroll-margin-top: -0.5rem;
+    }
+    h4 {
+      font-size: 1.0625rem;
+    }
+    :is(h2, h3, h4) + * {
+      margin-top: 0.5rem;
+    }
+    :is(h2, h3) + :is(h3, h4) {
+      margin-top: 1rem;
+    }
+
+    p,
+    li {
+      text-wrap: pretty;
+    }
+    a {
+      color: var(--primary-ink);
+      text-decoration: underline 2px;
+      text-underline-offset: 4px;
+    }
+    :is(h2, h3, h4) a {
+      color: inherit;
+    }
+    a:hover {
+      color: var(--foreground);
+    }
+    :is(h2, h3, h4) a:hover {
+      color: var(--primary-ink);
+    }
+    a:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+    strong {
+      font-weight: 500;
+    }
+    code {
+      background: var(--muted);
+      padding: 0.125rem 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125em;
+      font-variation-settings: 'wdth' 87.5;
+      box-decoration-break: clone;
+    }
+
+    ul {
+      list-style: square;
+    }
+    ol {
+      list-style: decimal;
+    }
+    ul,
+    ol {
+      padding-inline-start: 2.75rem;
+    }
+    li + li,
+    li > :is(ul, ol, p) {
+      margin-top: 0.375rem;
+    }
+    li > :is(ul, ol) {
+      padding-inline-start: 1.25rem;
+    }
+
+    blockquote {
+      margin-inline-start: 1.5rem;
+      border-inline-start: 6px solid var(--accent);
+      padding-inline-start: 1.125rem;
+    }
+    hr {
+      margin-top: 1.5rem;
+      border-top: 3px solid var(--border);
+    }
+    img {
+      max-width: 100%;
+    }
+
+    /* Rows run from side to side. A table wider than its cell scrolls. */
+    :scope > :has(table) {
+      overflow-x: auto;
+      padding-inline: 0;
+    }
+    table {
+      width: 100%;
+      font-size: 0.9375rem;
+      line-height: 1.5rem;
+    }
+    table:has(th:nth-child(4)) {
+      min-width: 40rem;
+    }
+    th,
+    td {
+      border-bottom: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+      padding: 0.75rem 1.5rem 0.75rem 0;
+      text-align: start;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted-foreground);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    :is(th, td):first-child {
+      padding-inline-start: 1.5rem;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .cell + * {
+      margin-top: 0;
+      border-top: 3px solid var(--border);
+      padding-top: 1.5rem;
+    }
+    :scope > :is(:first-child, section + *) {
+      padding-top: 1.5rem;
+    }
+    :scope > :last-child {
+      padding-bottom: 1.5rem;
+    }
+  }
+
+  .typeset > :is(:first-child, section:first-child + *) {
+    margin-top: 0;
+    border-top: 0;
+  }
+}

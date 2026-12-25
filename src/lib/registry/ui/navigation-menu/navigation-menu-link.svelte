@@ -12,9 +12,6 @@
 <NavigationMenuPrimitive.Link
 	bind:ref
 	data-slot="navigation-menu-link"
-	class={cn(
-		"data-[active=true]:focus:bg-accent data-[active=true]:hover:bg-accent data-[active=true]:bg-accent/50 data-[active=true]:text-accent-foreground hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus-visible:ring-ring/50 [&_svg:not([class*='text-'])]:text-muted-foreground flex flex-col gap-1 rounded-sm p-2 text-sm transition-all outline-none focus-visible:ring-[3px] focus-visible:outline-1 [&_svg:not([class*='size-'])]:size-4",
-		className
-	)}
+	class={cn("flex items-center gap-3 px-3 py-1.5 text-sm focus-visible:-outline-offset-4 focus-visible:outline-2 focus-visible:outline-current aria-[current=page]:tone-accent in-data-[slot=navigation-menu-content]:hover:tone-accent in-data-[slot=navigation-menu-content]:focus-visible:tone-accent [&_svg:not([class*='size-'])]:size-4", className)}
 	{...restProps}
 />

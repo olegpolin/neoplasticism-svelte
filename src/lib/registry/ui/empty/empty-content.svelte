@@ -13,10 +13,7 @@
 <div
 	bind:this={ref}
 	data-slot="empty-content"
-	class={cn(
-		"gap-2.5 text-sm flex w-full max-w-sm min-w-0 flex-col items-center text-balance",
-		className
-	)}
+	class={cn("flex flex-col gap-4 p-6 has-data-[size=cell]:flex-row has-data-[size=cell]:gap-0.75 has-data-[size=cell]:overflow-clip has-data-[size=cell]:p-0 *:data-[size=cell]:ring-3 *:data-[size=cell]:ring-border", className)}
 	{...restProps}
 >
 	{@render children?.()}

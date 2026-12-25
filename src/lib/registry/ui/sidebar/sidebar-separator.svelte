@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Separator } from "#lib/registry/ui/separator/index.js";
+	import { Separator } from "#lib/components/ui/separator/index.js";
 	import { cn } from "#lib/utils.js";
 	import type { ComponentProps } from "svelte";
 
@@ -14,6 +14,6 @@
 	bind:ref
 	data-slot="sidebar-separator"
 	data-sidebar="separator"
-	class={cn("bg-sidebar-border", className)}
+	class={cn("bg-sidebar-border data-horizontal:h-0.75", className)}
 	{...restProps}
 />

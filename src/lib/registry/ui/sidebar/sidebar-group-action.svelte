@@ -15,10 +15,7 @@
 
 	const mergedProps = $derived({
 		class: cn(
-			"text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute end-3 top-3.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 outline-hidden transition-transform focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
-			// Increases the hit area of the button on mobile.
-			"after:absolute after:-inset-2 md:after:hidden",
-			"group-data-[collapsible=icon]:hidden",
+			"absolute end-3 top-2.5 flex size-9 items-center justify-center transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current group-data-[collapsible=icon]:hidden hover:bg-muted active:bg-secondary [&>svg]:size-4 [&>svg]:shrink-0",
 			className
 		),
 		"data-slot": "sidebar-group-action",
