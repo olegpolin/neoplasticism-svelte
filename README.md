@@ -1,47 +1,56 @@
-# neoplasticism-svelte
+# sv
 
-A collection of UI components for Svelte with the neoplasticism design style, based on [shadcn-svelte](https://www.shadcn-svelte.com).
+Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
 
-Docs and component previews: **[neoplasticism-svelte.flenze.com](https://neoplasticism-svelte.flenze.com)**
+## Creating a project
 
-[![A showcase of neoplasticism-svelte components](static/showcase.png)](https://neoplasticism-svelte.flenze.com)
-
-Built with [shadcn-svelte-registry-template](https://github.com/olegpolin/shadcn-svelte-registry-template).
-
-## Usage
-
-Components are distributed through a shadcn-svelte registry, so you add them to your own SvelteKit app with the shadcn-svelte CLI:
+If you're seeing this, you've probably already done this step. Congrats!
 
 ```sh
-npx shadcn-svelte@latest add https://neoplasticism-svelte.flenze.com/r/button.json
+# create a new project
+npx sv create my-app
 ```
 
-See the [installation guide](https://neoplasticism-svelte.flenze.com/docs/installation) for the full setup (theme and fonts), and each component's docs page for its add command.
+To recreate this project with the same configuration:
+
+```sh
+# recreate this project
+npx sv@1.12.1 create --template minimal --types ts --no-add-ons --install npm .
+```
+
+## Adding features
+
+Add features to your project with `sv add`:
+
+```sh
+npx sv add
+```
+
+For example, to add Tailwind CSS:
+
+```sh
+npx sv add tailwindcss
+```
 
 ## Developing
 
-This section is for working on the library itself.
-
-Install dependencies with `npm install`, then start the docs site:
+Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
 
 ```sh
 npm run dev
-```
 
-To build the registry JSON files in `static/r` from `registry.json`:
-
-```sh
-npm run registry:build
+# or start the server and open the app in a new browser tab
+npm run dev -- --open
 ```
 
 ## Building
 
-To create a production version of the docs site:
+To create a production version of your app:
 
 ```sh
 npm run build
 ```
 
-This also runs the registry build script.
-
 You can preview the production build with `npm run preview`.
+
+> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
