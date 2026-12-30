@@ -31,6 +31,7 @@ npm run dev
 
 | Command                  | What it does                           |
 | ------------------------ | -------------------------------------- |
+| `npm run format`         | Formats the code with Oxfmt            |
 | `npm run check`          | Checks types                           |
 | `npm run registry:build` | Builds `registry.json` into `static/r` |
 | `npm run build`          | Builds the registry and the site       |
