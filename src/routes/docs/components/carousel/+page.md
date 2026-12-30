@@ -11,6 +11,7 @@ api: https://www.embla-carousel.com/docs/v8/api
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## About
@@ -144,7 +145,7 @@ You can pass options to the carousel using the `opts` prop. See the [Embla Carou
 <Carousel.Root
   opts={{
     align: 'start',
-    loop: true
+    loop: true,
   }}
 >
   <Carousel.Content>
@@ -230,8 +231,8 @@ Use the `plugins` prop to add Embla plugins. Each plugin is a separate package, 
 <Carousel.Root
   plugins={[
     Autoplay({
-      delay: 2000
-    })
+      delay: 2000,
+    }),
   ]}
 >
   <!-- ... -->

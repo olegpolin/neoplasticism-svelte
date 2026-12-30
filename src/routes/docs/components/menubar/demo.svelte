@@ -11,12 +11,8 @@
     <Menubar.Trigger>File</Menubar.Trigger>
     <Menubar.Content>
       <Menubar.Group>
-        <Menubar.Item>
-          New tab <Menubar.Shortcut>⌘T</Menubar.Shortcut>
-        </Menubar.Item>
-        <Menubar.Item>
-          New window <Menubar.Shortcut>⌘N</Menubar.Shortcut>
-        </Menubar.Item>
+        <Menubar.Item>New tab <Menubar.Shortcut>⌘T</Menubar.Shortcut></Menubar.Item>
+        <Menubar.Item>New window <Menubar.Shortcut>⌘N</Menubar.Shortcut></Menubar.Item>
         <Menubar.Item disabled>New incognito window</Menubar.Item>
       </Menubar.Group>
       <Menubar.Separator />
@@ -34,9 +30,7 @@
       </Menubar.Group>
       <Menubar.Separator />
       <Menubar.Group>
-        <Menubar.Item>
-          Print... <Menubar.Shortcut>⌘P</Menubar.Shortcut>
-        </Menubar.Item>
+        <Menubar.Item>Print... <Menubar.Shortcut>⌘P</Menubar.Shortcut></Menubar.Item>
       </Menubar.Group>
     </Menubar.Content>
   </Menubar.Menu>
@@ -44,12 +38,8 @@
     <Menubar.Trigger>Edit</Menubar.Trigger>
     <Menubar.Content>
       <Menubar.Group>
-        <Menubar.Item>
-          Undo <Menubar.Shortcut>⌘Z</Menubar.Shortcut>
-        </Menubar.Item>
-        <Menubar.Item>
-          Redo <Menubar.Shortcut>⇧⌘Z</Menubar.Shortcut>
-        </Menubar.Item>
+        <Menubar.Item>Undo <Menubar.Shortcut>⌘Z</Menubar.Shortcut></Menubar.Item>
+        <Menubar.Item>Redo <Menubar.Shortcut>⇧⌘Z</Menubar.Shortcut></Menubar.Item>
       </Menubar.Group>
       <Menubar.Separator />
       <Menubar.Group>
@@ -85,12 +75,8 @@
       </Menubar.Group>
       <Menubar.Separator />
       <Menubar.Group>
-        <Menubar.Item>
-          Reload <Menubar.Shortcut>⌘R</Menubar.Shortcut>
-        </Menubar.Item>
-        <Menubar.Item disabled>
-          Force reload <Menubar.Shortcut>⇧⌘R</Menubar.Shortcut>
-        </Menubar.Item>
+        <Menubar.Item>Reload <Menubar.Shortcut>⌘R</Menubar.Shortcut></Menubar.Item>
+        <Menubar.Item disabled>Force reload <Menubar.Shortcut>⇧⌘R</Menubar.Shortcut></Menubar.Item>
       </Menubar.Group>
       <Menubar.Separator />
       <Menubar.Group>

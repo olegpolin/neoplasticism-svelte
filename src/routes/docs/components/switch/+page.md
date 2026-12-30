@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/switch#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation

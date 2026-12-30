@@ -10,6 +10,7 @@ doc: https://tanstack.com/table/latest/docs/framework/svelte/quick-start
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Introduction
@@ -49,14 +50,14 @@ export const data: Payment[] = [
     id: '728ed52f',
     amount: 100,
     status: 'pending',
-    email: 'm@example.com'
+    email: 'm@example.com',
   },
   {
     id: '489e1d42',
     amount: 125,
     status: 'processing',
-    email: 'anna@example.com'
-  }
+    email: 'anna@example.com',
+  },
   // ...
 ];
 ```
@@ -104,7 +105,7 @@ import {
   rowSortingFeature,
   sortFn_alphanumeric,
   sortFn_text,
-  tableFeatures
+  tableFeatures,
 } from '@tanstack/svelte-table';
 
 // Declare the features this table uses. Anything you don't
@@ -119,7 +120,7 @@ export const features = tableFeatures({
   paginatedRowModel: createPaginatedRowModel(),
   sortedRowModel: createSortedRowModel(),
   filterFns: { includesString: filterFn_includesString },
-  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text }
+  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
 });
 
 // Pass this as the first generic argument to `ColumnDef`, `Column`, `Table`,
@@ -154,14 +155,14 @@ const columnHelper = createColumnHelper<DataTableFeatures, Payment>();
 
 export const columns = columnHelper.columns([
   columnHelper.accessor('status', {
-    header: 'Status'
+    header: 'Status',
   }),
   columnHelper.accessor('email', {
-    header: 'Email'
+    header: 'Email',
   }),
   columnHelper.accessor('amount', {
-    header: 'Amount'
-  })
+    header: 'Amount',
+  }),
 ]);
 ```
 
@@ -191,7 +192,7 @@ Next, we'll create a `<DataTable />` component to render our table.
     get data() {
       return data;
     },
-    columns
+    columns,
   });
 </script>
 
@@ -246,7 +247,7 @@ export async function load() {
   // logic to fetch payments data here
   const payments = await getPayments();
   return {
-    payments
+    payments,
   };
 }
 ```
@@ -281,29 +282,29 @@ export const columns = columnHelper.columns([
   columnHelper.accessor('amount', {
     header: () => {
       const amountHeaderSnippet = createRawSnippet(() => ({
-        render: () => `<div class="text-end">Amount</div>`
+        render: () => `<div class="text-end">Amount</div>`,
       }));
       return renderSnippet(amountHeaderSnippet);
     },
     cell: ({ row }) => {
       const formatter = new Intl.NumberFormat('en-US', {
         style: 'currency',
-        currency: 'USD'
+        currency: 'USD',
       });
 
       const amountCellSnippet = createRawSnippet<[{ amount: number }]>((getAmount) => {
         const { amount } = getAmount();
         const formatted = formatter.format(amount);
         return {
-          render: () => `<div class="text-end font-medium">${formatted}</div>`
+          render: () => `<div class="text-end font-medium">${formatted}</div>`,
         };
       });
 
       return renderSnippet(amountCellSnippet, {
-        amount: row.original.amount
+        amount: row.original.amount,
       });
-    }
-  })
+    },
+  }),
 ]);
 ```
 
@@ -367,8 +368,8 @@ export const columns = columnHelper.columns([
     cell: ({ row }) => {
       // You can pass whatever you need from `row.original` to the component
       return renderComponent(DataTableActions, { id: row.original.id });
-    }
-  })
+    },
+  }),
 ]);
 ```
 
@@ -475,9 +476,9 @@ export const columns = columnHelper.columns([
   columnHelper.accessor('email', {
     header: ({ column }) =>
       renderComponent(DataTableEmailButton, {
-        onclick: column.getToggleSortingHandler()
-      })
-  })
+        onclick: column.getToggleSortingHandler(),
+      }),
+  }),
 ]);
 ```
 
@@ -490,7 +491,7 @@ const table = createTable({
   features,
   columns,
   // ...
-  enableSortingRemoval: false
+  enableSortingRemoval: false,
 });
 ```
 
@@ -614,17 +615,17 @@ export const columns = columnHelper.columns([
         checked: table.getIsAllPageRowsSelected(),
         indeterminate: table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected(),
         onCheckedChange: (value: boolean) => table.toggleAllPageRowsSelected(!!value),
-        'aria-label': 'Select all'
+        'aria-label': 'Select all',
       }),
     cell: ({ row }) =>
       renderComponent(DataTableCheckbox, {
         checked: row.getIsSelected(),
         onCheckedChange: (value: boolean) => row.toggleSelected(!!value),
-        'aria-label': 'Select row'
+        'aria-label': 'Select row',
       }),
     enableSorting: false,
-    enableHiding: false
-  })
+    enableHiding: false,
+  }),
   // ...
 ]);
 ```
@@ -650,9 +651,9 @@ const table = createTable({
   state: {
     get rowSelection() {
       return rowSelection();
-    }
+    },
   },
-  onRowSelectionChange: setRowSelection
+  onRowSelectionChange: setRowSelection,
 });
 ```
 

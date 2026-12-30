@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/alert-dialog#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation

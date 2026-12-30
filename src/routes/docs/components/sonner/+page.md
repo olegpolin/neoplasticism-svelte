@@ -13,6 +13,7 @@ doc: https://svelte-sonner.vercel.app/
 <Toaster />
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## About
@@ -85,8 +86,8 @@ Use a method such as `toast.success` for each type. `toast.promise` shows a load
         {
           loading: 'Loading...',
           success: (data) => `${data.name} has been created`,
-          error: 'Error'
-        }
+          error: 'Error',
+        },
       );
     }}
   >
@@ -108,8 +109,9 @@ Pass a `description` for a second line of text.
 <Button
   onclick={() =>
     toast('Event has been created', {
-      description: 'Monday, January 3 at 6:00 PM'
-    })}
+      description: 'Monday, January 3 at 6:00 PM',
+    })
+  }
   variant="outline"
 >
   Show toast
@@ -129,7 +131,8 @@ Set `closeButton` on `Toaster` or on a single toast to add a cell that dismisses
 <Button
   variant="outline"
   onclick={() =>
-    toast.success('Link copied', { description: 'It works for 7 days.', closeButton: true })}
+    toast.success('Link copied', { description: 'It works for 7 days.', closeButton: true })
+  }
 >
   Show toast
 </Button>
@@ -150,7 +153,7 @@ Use the `position` prop to change the position of the toast.
     { label: 'Top right', value: 'top-right' },
     { label: 'Bottom left', value: 'bottom-left' },
     { label: 'Bottom center', value: 'bottom-center' },
-    { label: 'Bottom right', value: 'bottom-right' }
+    { label: 'Bottom right', value: 'bottom-right' },
   ] as const;
 </script>
 

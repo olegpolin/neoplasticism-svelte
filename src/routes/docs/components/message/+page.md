@@ -9,6 +9,7 @@ description: Displays a message in a conversation, with optional avatar, header,
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 The `Message` component lays out a single message in a conversation. It handles the avatar, alignment, header, and footer around the message surface.
@@ -202,9 +203,7 @@ Use `Message.Header` for a sender name and `Message.Footer` for metadata such as
         <Bubble.Content>Send the report to the team. Ping Emma if you need help.</Bubble.Content>
       </Bubble.Root>
       <Message.Footer>
-        <div>
-          Read <span class="font-normal">Yesterday</span>
-        </div>
+        <div>Read <span class="font-normal">Yesterday</span></div>
       </Message.Footer>
     </Message.Content>
   </Message.Root>
@@ -275,7 +274,7 @@ Place message-level actions in `Message.Footer`, such as copy, retry, or feedbac
   const image =
     'data:image/svg+xml,' +
     encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="#ffffff" d="M0 0h16v16H0z"/><path fill="#d8120b" d="M6 0h10v9H6z"/><path fill="#1b3a98" d="M0 10h5v6H0z"/><path fill="#f7c600" d="M14 13h2v3h-2z"/><path fill="#0b0b0c" d="M5 0h1v16H5zM0 9h16v1H0zM13 10h1v6h-1zM0 4h5v1H0zM14 12h2v1h-2z"/></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="#ffffff" d="M0 0h16v16H0z"/><path fill="#d8120b" d="M6 0h10v9H6z"/><path fill="#1b3a98" d="M0 10h5v6H0z"/><path fill="#f7c600" d="M14 13h2v3h-2z"/><path fill="#0b0b0c" d="M5 0h1v16H5zM0 9h16v1H0zM13 10h1v6h-1zM0 4h5v1H0zM14 12h2v1h-2z"/></svg>',
     );
 </script>
 

@@ -9,6 +9,7 @@ description: The building block for steps, commands, sources and more.
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 `Trace` is a list of lines. Each line has a square with an icon, a title, and an optional description and status. A line can expand to show more detail, link to a page, or open a dialog or sheet.
@@ -310,7 +311,7 @@ Wrap the `Trace.Line` in an anchor. For a new tab, use an arrow-up-right icon an
       </Trace.Icon>
       <Trace.Title>
         Creating a project | svelte.dev
-        <span class="sr-only"> (opens in a new tab)</span>
+        <span class="sr-only">(opens in a new tab)</span>
       </Trace.Title>
       <Trace.Icon>
         <ArrowUpRightIcon />
@@ -335,16 +336,16 @@ Wrap the `Trace.Line` in the dialog's trigger. The dialog owns its open state, E
   const results = [
     {
       title: 'Loading data | svelte.dev',
-      url: 'https://svelte.dev/docs/kit/load'
+      url: 'https://svelte.dev/docs/kit/load',
     },
     {
       title: 'HTTP caching | developer.mozilla.org',
-      url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching'
+      url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching',
     },
     {
       title: 'Performance | svelte.dev',
-      url: 'https://svelte.dev/docs/kit/performance'
-    }
+      url: 'https://svelte.dev/docs/kit/performance',
+    },
   ];
 </script>
 
@@ -375,7 +376,7 @@ Wrap the `Trace.Line` in the dialog's trigger. The dialog owns its open state, E
               </Trace.Icon>
               <Trace.Title>
                 {result.title}
-                <span class="sr-only"> (opens in a new tab)</span>
+                <span class="sr-only">(opens in a new tab)</span>
               </Trace.Title>
               <Trace.Icon>
                 <ArrowUpRightIcon />
@@ -443,16 +444,16 @@ A collapsible row whose detail is a `Trace.Root` of link rows.
   const sources = [
     {
       title: 'Creating a project | svelte.dev',
-      href: 'https://svelte.dev/docs/kit/creating-a-project'
+      href: 'https://svelte.dev/docs/kit/creating-a-project',
     },
     {
       title: 'Installing with Vite | tailwindcss.com',
-      href: 'https://tailwindcss.com/docs/installation/using-vite'
+      href: 'https://tailwindcss.com/docs/installation/using-vite',
     },
     {
       title: 'Getting started | vite.dev',
-      href: 'https://vite.dev/guide/'
-    }
+      href: 'https://vite.dev/guide/',
+    },
   ];
 </script>
 
@@ -476,7 +477,7 @@ A collapsible row whose detail is a `Trace.Root` of link rows.
               </Trace.Icon>
               <Trace.Title>
                 {source.title}
-                <span class="sr-only"> (opens in a new tab)</span>
+                <span class="sr-only">(opens in a new tab)</span>
               </Trace.Title>
               <Trace.Icon>
                 <ArrowUpRightIcon />
@@ -581,7 +582,7 @@ A commit is a collapsible row with a line for each changed file. Say what change
 +    const target = safeRedirect(next)
 +
      redirect(303, target)
-   }`
+   }`,
     },
     {
       path: 'src/lib/auth/redirect.ts',
@@ -595,8 +596,8 @@ A commit is a collapsible row with a line for each changed file. Say what change
 +  }
 +
 +  return next
-+}`
-    }
++}`,
+    },
   ];
 
   function getVariant(line: string) {

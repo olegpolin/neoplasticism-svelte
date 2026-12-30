@@ -9,6 +9,7 @@ description: Add addons, buttons, and helper content to inputs.
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -426,7 +427,8 @@ This textarea grows with its text.
     <textarea
       data-slot="input-group-control"
       class="field-sizing-content min-h-16 w-full resize-none px-2.5 py-1.5 outline-none"
-      placeholder="Autoresize textarea..."></textarea>
+      placeholder="Autoresize textarea..."
+    ></textarea>
     <InputGroup.Addon align="block-end">
       <InputGroup.Button class="ms-auto" size="sm" variant="default">Submit</InputGroup.Button>
     </InputGroup.Addon>

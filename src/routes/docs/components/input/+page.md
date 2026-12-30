@@ -9,6 +9,7 @@ description: A text input component for forms and user data entry with built-in 
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -198,7 +199,7 @@ A full form example with multiple inputs, a select, and a button.
   const countries = [
     { value: 'us', label: 'United States' },
     { value: 'uk', label: 'United Kingdom' },
-    { value: 'ca', label: 'Canada' }
+    { value: 'ca', label: 'Canada' },
   ];
 
   let country = $state('us');

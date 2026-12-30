@@ -12,6 +12,7 @@ description: Displays an inline status, system note, bordered row, or labeled se
 <Toaster />
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 The `Marker` component displays inline conversation markers such as status updates, system notes, bordered rows, and labeled separators. Compose it with [`Message`](/docs/components/message) in a conversation thread.

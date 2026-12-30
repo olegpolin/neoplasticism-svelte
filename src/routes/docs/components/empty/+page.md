@@ -9,6 +9,7 @@ description: Use the Empty component to display an empty state.
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation

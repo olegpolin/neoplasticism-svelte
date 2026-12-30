@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/dialog#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -101,12 +102,30 @@ Keep actions visible while the content scrolls. Negative margins let the scrolli
   import { buttonVariants } from '#lib/components/ui/button/index.js';
 
   const terms = [
-    ['Orders', 'An order is final once you receive the confirmation email. We print each poster to order, so changes are possible until printing starts, usually within one business day.'],
-    ['Delivery', 'Posters ship flat in recycled board. Delivery takes three to five business days in Europe and up to two weeks elsewhere. You can follow the parcel from your account.'],
-    ['Returns', 'Send a poster back within 30 days for a full refund. It has to be in its original packaging. Damaged in transit? Send us a photo and we will print a new one.'],
-    ['Payment', 'You pay when the order is placed. We accept cards, iDEAL and bank transfer. Invoices for companies are due within 14 days.'],
-    ['Copyright', 'You own the print, not the design. Hanging it in an office, a shop or a school is fine. Copying or reselling the image is not.'],
-    ['Privacy', 'We keep your address for as long as the law asks for invoices to be kept. We never share it with anyone except the carrier.']
+    [
+      'Orders',
+      'An order is final once you receive the confirmation email. We print each poster to order, so changes are possible until printing starts, usually within one business day.',
+    ],
+    [
+      'Delivery',
+      'Posters ship flat in recycled board. Delivery takes three to five business days in Europe and up to two weeks elsewhere. You can follow the parcel from your account.',
+    ],
+    [
+      'Returns',
+      'Send a poster back within 30 days for a full refund. It has to be in its original packaging. Damaged in transit? Send us a photo and we will print a new one.',
+    ],
+    [
+      'Payment',
+      'You pay when the order is placed. We accept cards, iDEAL and bank transfer. Invoices for companies are due within 14 days.',
+    ],
+    [
+      'Copyright',
+      'You own the print, not the design. Hanging it in an office, a shop or a school is fine. Copying or reselling the image is not.',
+    ],
+    [
+      'Privacy',
+      'We keep your address for as long as the law asks for invoices to be kept. We never share it with anyone except the carrier.',
+    ],
   ];
 </script>
 
@@ -143,12 +162,30 @@ Long content can scroll while the header stays in view.
   import { buttonVariants } from '#lib/components/ui/button/index.js';
 
   const terms = [
-    ['Orders', 'An order is final once you receive the confirmation email. We print each poster to order, so changes are possible until printing starts, usually within one business day.'],
-    ['Delivery', 'Posters ship flat in recycled board. Delivery takes three to five business days in Europe and up to two weeks elsewhere. You can follow the parcel from your account.'],
-    ['Returns', 'Send a poster back within 30 days for a full refund. It has to be in its original packaging. Damaged in transit? Send us a photo and we will print a new one.'],
-    ['Payment', 'You pay when the order is placed. We accept cards, iDEAL and bank transfer. Invoices for companies are due within 14 days.'],
-    ['Copyright', 'You own the print, not the design. Hanging it in an office, a shop or a school is fine. Copying or reselling the image is not.'],
-    ['Privacy', 'We keep your address for as long as the law asks for invoices to be kept. We never share it with anyone except the carrier.']
+    [
+      'Orders',
+      'An order is final once you receive the confirmation email. We print each poster to order, so changes are possible until printing starts, usually within one business day.',
+    ],
+    [
+      'Delivery',
+      'Posters ship flat in recycled board. Delivery takes three to five business days in Europe and up to two weeks elsewhere. You can follow the parcel from your account.',
+    ],
+    [
+      'Returns',
+      'Send a poster back within 30 days for a full refund. It has to be in its original packaging. Damaged in transit? Send us a photo and we will print a new one.',
+    ],
+    [
+      'Payment',
+      'You pay when the order is placed. We accept cards, iDEAL and bank transfer. Invoices for companies are due within 14 days.',
+    ],
+    [
+      'Copyright',
+      'You own the print, not the design. Hanging it in an office, a shop or a school is fine. Copying or reselling the image is not.',
+    ],
+    [
+      'Privacy',
+      'We keep your address for as long as the law asks for invoices to be kept. We never share it with anyone except the carrier.',
+    ],
   ];
 </script>
 

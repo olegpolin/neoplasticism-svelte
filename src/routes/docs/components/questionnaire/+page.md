@@ -12,6 +12,7 @@ description: A multi-step questionnaire with single-choice, multiple-choice, fre
 <Toaster />
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -35,16 +36,16 @@ description: A multi-step questionnaire with single-choice, multiple-choice, fre
         {
           value: 'delegation',
           label: 'Delegation',
-          description: 'Show how work moves to a specialist.'
+          description: 'Show how work moves to a specialist.',
         },
         {
           value: 'questions',
           label: 'Question cards',
-          description: 'Show choices while the interface waits.'
+          description: 'Show choices while the interface waits.',
         },
-        { value: 'both', label: 'Both together' }
+        { value: 'both', label: 'Both together' },
       ],
-      input: { label: 'Another answer', placeholder: 'Type another answer…' }
+      input: { label: 'Another answer', placeholder: 'Type another answer…' },
     },
     {
       name: 'detail',
@@ -53,9 +54,9 @@ description: A multi-step questionnaire with single-choice, multiple-choice, fre
       description: 'Skip this if you are not sure yet.',
       choices: [
         { value: 'focused', label: 'Focused' },
-        { value: 'complete', label: 'Complete flow' }
-      ]
-    }
+        { value: 'complete', label: 'Complete flow' },
+      ],
+    },
   ] as const;
 
   function handleSubmit(event: SubmitEvent) {
@@ -141,15 +142,15 @@ Use `multiple` for an item that accepts more than one fixed answer.
     {
       choices: [{ value: 'source' }, { value: 'tests' }, { value: 'docs' }, { value: 'history' }],
       name: 'context',
-      required: true
-    }
+      required: true,
+    },
   ] as const;
 
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
     const context = new FormData(event.currentTarget as HTMLFormElement).getAll('context');
     toast('Context selected', {
-      description: `Context: ${context.join(', ') || 'None'}`
+      description: `Context: ${context.join(', ') || 'None'}`,
     });
   }
 </script>
@@ -226,22 +227,22 @@ Assign a letter or number key to each answer with `shortcuts`.
     {
       choices: [{ value: 'inspect' }, { value: 'tests' }, { value: 'patch' }],
       name: 'action',
-      required: true
-    }
+      required: true,
+    },
   ] as const;
 
   let shortcutSelect = $state('letters');
   const shortcuts = $derived(
     shortcutSelect === 'letters' || shortcutSelect === 'numbers'
       ? (shortcutSelect as QuestionnaireShortcutMode)
-      : undefined
+      : undefined,
   );
 
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
     const action = new FormData(event.currentTarget as HTMLFormElement).get('action');
     toast('Next action selected', {
-      description: `Action: ${action ?? 'None'} · Shortcuts: ${shortcuts ?? 'none'}`
+      description: `Action: ${action ?? 'None'} · Shortcuts: ${shortcuts ?? 'none'}`,
     });
   }
 </script>
@@ -287,7 +288,7 @@ Choose "Concise summary" and "Public audience" to see the error.
 
   const items = [
     { name: 'detail', required: true },
-    { name: 'audience', required: true }
+    { name: 'audience', required: true },
   ] as const;
 
   let item = $state('detail');
@@ -304,7 +305,7 @@ Choose "Concise summary" and "Public audience" to see the error.
     }
 
     toast('Answers saved', {
-      description: `Detail: ${answers.get('detail')} · Audience: ${answers.get('audience')}`
+      description: `Detail: ${answers.get('detail')} · Audience: ${answers.get('audience')}`,
     });
   }
 </script>
@@ -355,7 +356,7 @@ Restore a saved active item and default answers, then reset changes back to that
   const items = [
     { name: 'change', required: true },
     { name: 'verification', required: true },
-    { name: 'notes' }
+    { name: 'notes' },
   ] as const;
 
   function handleSubmit(event: SubmitEvent) {
@@ -364,11 +365,11 @@ Restore a saved active item and default answers, then reset changes back to that
     const answers = {
       change: formData.get('change'),
       verification: formData.getAll('verification'),
-      notes: formData.get('notes')
+      notes: formData.get('notes'),
     };
 
     toast('Draft updated', {
-      description: `Migration: ${answers.change ?? 'None'} · Verification: ${answers.verification.join(', ') || 'None'} · Notes: ${answers.notes || 'None'}`
+      description: `Migration: ${answers.change ?? 'None'} · Verification: ${answers.verification.join(', ') || 'None'} · Notes: ${answers.notes || 'None'}`,
     });
   }
 </script>
@@ -444,16 +445,16 @@ Disable items that do not apply to the user's earlier answers.
     {
       disabled: runtime !== 'cloud',
       name: 'environment',
-      required: true
+      required: true,
     },
-    { name: 'approval', required: true }
+    { name: 'approval', required: true },
   ]);
 
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget as HTMLFormElement);
     toast('Execution plan saved', {
-      description: `Runtime: ${formData.get('runtime') ?? 'None'} · Environment: ${formData.get('environment') ?? 'Not applicable'} · Approval: ${formData.get('approval') ?? 'None'}`
+      description: `Runtime: ${formData.get('runtime') ?? 'None'} · Environment: ${formData.get('environment') ?? 'Not applicable'} · Approval: ${formData.get('approval') ?? 'None'}`,
     });
   }
 </script>
@@ -526,14 +527,14 @@ Use the Progress `child` snippet to build a custom progress indicator.
     { name: 'scope', required: true },
     { name: 'strategy', required: true },
     { name: 'tests', required: true },
-    { name: 'delivery', required: true }
+    { name: 'delivery', required: true },
   ] as const;
 
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget as HTMLFormElement);
     toast('Pull request plan ready', {
-      description: `Scope: ${formData.get('scope') ?? 'None'} · Commits: ${formData.get('strategy') ?? 'None'} · Tests: ${formData.get('tests') ?? 'None'} · Delivery: ${formData.get('delivery') ?? 'None'}`
+      description: `Scope: ${formData.get('scope') ?? 'None'} · Commits: ${formData.get('strategy') ?? 'None'} · Tests: ${formData.get('tests') ?? 'None'} · Delivery: ${formData.get('delivery') ?? 'None'}`,
     });
   }
 </script>
@@ -627,13 +628,13 @@ Animate the active item with the `data-active` attribute. Progress and navigatio
     {
       choices: [{ value: 'fix' }, { value: 'refactor' }, { value: 'docs' }],
       name: 'task',
-      required: true
+      required: true,
     },
     {
       choices: [{ value: 'summary' }, { value: 'files' }, { value: 'review' }],
       name: 'output',
-      required: true
-    }
+      required: true,
+    },
   ] as const;
 
   const uid = $props.id();
@@ -644,7 +645,7 @@ Animate the active item with the `data-active` attribute. Progress and navigatio
     event.preventDefault();
     const formData = new FormData(event.currentTarget as HTMLFormElement);
     toast('Task created', {
-      description: `Task: ${formData.get('task') ?? 'None'} · Handoff: ${formData.get('output') ?? 'None'}`
+      description: `Task: ${formData.get('task') ?? 'None'} · Handoff: ${formData.get('output') ?? 'None'}`,
     });
   }
 </script>
@@ -733,7 +734,7 @@ Inside a Dialog, remove the padding of `Dialog.Content` and the border of the qu
 
   const items = [
     { name: 'scope', required: true },
-    { name: 'tests', required: true }
+    { name: 'tests', required: true },
   ] as const;
 
   let open = $state(false);
@@ -743,7 +744,7 @@ Inside a Dialog, remove the padding of `Dialog.Content` and the border of the qu
     const formData = new FormData(event.currentTarget as HTMLFormElement);
     open = false;
     toast('Clarification sent', {
-      description: `Scope: ${formData.get('scope') ?? 'None'} · Verification: ${formData.get('tests') ?? 'None'}`
+      description: `Scope: ${formData.get('scope') ?? 'None'} · Verification: ${formData.get('tests') ?? 'None'}`,
     });
   }
 </script>

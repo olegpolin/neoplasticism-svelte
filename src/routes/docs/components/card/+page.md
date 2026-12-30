@@ -9,6 +9,7 @@ description: Displays a card with header, content, and footer.
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -235,7 +236,7 @@ Add an image before the card header to create a card with an image.
   const image =
     'data:image/svg+xml,' +
     encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 72"><path d="M0 0h128v72H0z"/><path fill="#fff" d="M0 0h31v21H0zM0 22h31v27H0zM32 50h71v22H32zM104 62h24v10h-24z"/><path fill="#d8120b" d="M32 0h96v49H32z"/><path fill="#1b3a98" d="M0 50h31v22H0z"/><path fill="#f7c600" d="M104 50h24v11h-24z"/></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 72"><path d="M0 0h128v72H0z"/><path fill="#fff" d="M0 0h31v21H0zM0 22h31v27H0zM32 50h71v22H32zM104 62h24v10h-24z"/><path fill="#d8120b" d="M32 0h96v49H32z"/><path fill="#1b3a98" d="M0 50h31v22H0z"/><path fill="#f7c600" d="M104 50h24v11h-24z"/></svg>',
     );
 </script>
 

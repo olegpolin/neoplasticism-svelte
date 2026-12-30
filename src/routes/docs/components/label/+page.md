@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/label#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 > For form fields, use the [Field](/docs/components/field) component which includes built-in label, description, and error handling.

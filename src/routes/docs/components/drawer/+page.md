@@ -13,6 +13,7 @@ doc: https://github.com/huntabyte/vaul-svelte
 <Toaster />
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## About
@@ -208,7 +209,7 @@ Track the active snap point with `bind:activeSnapPoint`.
     ['09:48', 'Ede-Wageningen'],
     ['09:54', 'Wolfheze'],
     ['09:59', 'Oosterbeek'],
-    ['10:05', 'Arnhem Centraal']
+    ['10:05', 'Arnhem Centraal'],
   ];
 </script>
 

@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/scroll-area#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -45,7 +46,7 @@ Use `orientation="horizontal"` for horizontal scrolling.
     { title: 'Composition I', tone: 'tone-destructive' },
     { title: 'Composition II', tone: 'bg-card' },
     { title: 'Composition III', tone: 'tone-primary' },
-    { title: 'Composition IV', tone: 'tone-accent' }
+    { title: 'Composition IV', tone: 'tone-accent' },
   ];
 </script>
 

@@ -9,6 +9,7 @@ description: Displays a form textarea or a component that looks like a textarea.
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation

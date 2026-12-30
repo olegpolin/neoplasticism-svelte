@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/toggle-group#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -161,7 +162,7 @@ A custom toggle group example.
     { value: 'light', label: 'Light', class: 'font-light' },
     { value: 'normal', label: 'Normal', class: 'font-normal' },
     { value: 'medium', label: 'Medium', class: 'font-medium' },
-    { value: 'bold', label: 'Bold', class: 'font-bold' }
+    { value: 'bold', label: 'Bold', class: 'font-bold' },
   ];
 
   let fontWeight = $state('normal');

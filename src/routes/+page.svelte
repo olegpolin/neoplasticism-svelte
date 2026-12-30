@@ -50,9 +50,7 @@
     class="flex-col items-stretch bg-muted p-6 text-lg whitespace-normal lg:px-8"
     href="/blocks"
   >
-    <span class="flex items-center justify-between">
-      Blocks <ArrowRightIcon class="size-5" />
-    </span>
+    <span class="flex items-center justify-between">Blocks <ArrowRightIcon class="size-5" /></span>
     <span class="text-base/6 font-normal">Whole pages to start from</span>
   </Button>
   <div class="flex flex-col">

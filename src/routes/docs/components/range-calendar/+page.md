@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/range-calendar#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation

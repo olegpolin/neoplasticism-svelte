@@ -11,6 +11,7 @@ api: https://www.paneforge.com/docs/components/pane-group
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## About

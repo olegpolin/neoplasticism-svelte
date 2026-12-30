@@ -7,6 +7,7 @@ description: Styles for headings, paragraphs, lists, etc.
 There is no typography component. This page shows how to style text with utility classes. The font is Jost in two weights, regular and medium.
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Headings

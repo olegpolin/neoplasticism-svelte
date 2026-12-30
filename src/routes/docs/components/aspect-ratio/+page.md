@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/aspect-ratio#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -41,7 +42,7 @@ Use `ratio={1 / 1}` for square content.
   const image =
     'data:image/svg+xml,' +
     encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><path fill="#0b0b0c" d="M0 0h96v96H0z"/><path fill="#fff" d="M0 0h36v40H0zM0 41h36v23H0zM37 65h22v31H37z"/><path fill="#d8120b" d="M37 0h59v64H37z"/><path fill="#1b3a98" d="M0 65h36v31H0z"/><path fill="#f7c600" d="M60 65h36v31H60z"/></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><path fill="#0b0b0c" d="M0 0h96v96H0z"/><path fill="#fff" d="M0 0h36v40H0zM0 41h36v23H0zM37 65h22v31H37z"/><path fill="#d8120b" d="M37 0h59v64H37z"/><path fill="#1b3a98" d="M0 65h36v31H0z"/><path fill="#f7c600" d="M60 65h36v31H60z"/></svg>',
     );
 </script>
 
@@ -64,7 +65,7 @@ Use `ratio={9 / 16}` for portrait content.
   const image =
     'data:image/svg+xml,' +
     encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><path fill="#0b0b0c" d="M0 0h96v96H0z"/><path fill="#fff" d="M0 0h36v40H0zM0 41h36v23H0zM37 65h22v31H37z"/><path fill="#d8120b" d="M37 0h59v64H37z"/><path fill="#1b3a98" d="M0 65h36v31H0z"/><path fill="#f7c600" d="M60 65h36v31H60z"/></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><path fill="#0b0b0c" d="M0 0h96v96H0z"/><path fill="#fff" d="M0 0h36v40H0zM0 41h36v23H0zM37 65h22v31H37z"/><path fill="#d8120b" d="M37 0h59v64H37z"/><path fill="#1b3a98" d="M0 65h36v31H0z"/><path fill="#f7c600" d="M60 65h36v31H60z"/></svg>',
     );
 </script>
 

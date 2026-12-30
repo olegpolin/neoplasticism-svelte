@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/accordion#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -45,20 +46,20 @@ A basic accordion that shows one item at a time. The first item is open by defau
       value: 'item-1',
       trigger: 'How do I reset my password?',
       content:
-        "Click on 'Forgot Password' on the login page, enter your email address, and we'll send you a link to reset your password. The link will expire in 24 hours."
+        "Click on 'Forgot Password' on the login page, enter your email address, and we'll send you a link to reset your password. The link will expire in 24 hours.",
     },
     {
       value: 'item-2',
       trigger: 'Can I change my subscription plan?',
       content:
-        'Yes, you can upgrade or downgrade your plan at any time from your account settings. Changes will be reflected in your next billing cycle.'
+        'Yes, you can upgrade or downgrade your plan at any time from your account settings. Changes will be reflected in your next billing cycle.',
     },
     {
       value: 'item-3',
       trigger: 'What payment methods do you accept?',
       content:
-        'We accept all major credit cards, PayPal, and bank transfers. All payments are processed securely through our payment partners.'
-    }
+        'We accept all major credit cards, PayPal, and bank transfers. All payments are processed securely through our payment partners.',
+    },
   ];
 </script>
 
@@ -85,20 +86,20 @@ Use `type="multiple"` to allow multiple items to be open at the same time.
       value: 'notifications',
       trigger: 'Notification settings',
       content:
-        'Manage how you receive notifications. You can enable email alerts for updates or push notifications for mobile devices.'
+        'Manage how you receive notifications. You can enable email alerts for updates or push notifications for mobile devices.',
     },
     {
       value: 'privacy',
       trigger: 'Privacy and security',
       content:
-        'Control your privacy settings and security preferences. Enable two-factor authentication, manage connected devices, review active sessions, and configure data sharing preferences. You can also download your data or delete your account.'
+        'Control your privacy settings and security preferences. Enable two-factor authentication, manage connected devices, review active sessions, and configure data sharing preferences. You can also download your data or delete your account.',
     },
     {
       value: 'billing',
       trigger: 'Billing and subscription',
       content:
-        'View your current plan, payment history, and upcoming invoices. Update your payment method, change your subscription tier, or cancel your subscription.'
-    }
+        'View your current plan, payment history, and upcoming invoices. Update your payment method, change your subscription tier, or cancel your subscription.',
+    },
   ];
 </script>
 
@@ -159,18 +160,18 @@ Place the `Accordion.Root` directly in a `Card.Root`. Its items become cells of 
     {
       value: 'accessible',
       trigger: 'Is it accessible?',
-      content: 'Yes. It follows the WAI-ARIA pattern and works from the keyboard.'
+      content: 'Yes. It follows the WAI-ARIA pattern and works from the keyboard.',
     },
     {
       value: 'colors',
       trigger: 'Can I change the colors?',
-      content: 'Yes. Every color is a CSS variable in your own project.'
+      content: 'Yes. Every color is a CSS variable in your own project.',
     },
     {
       value: 'code',
       trigger: 'Do I own the code?',
-      content: 'Yes. The components are copied into your project, so edit them freely.'
-    }
+      content: 'Yes. The components are copied into your project, so edit them freely.',
+    },
   ];
 </script>
 

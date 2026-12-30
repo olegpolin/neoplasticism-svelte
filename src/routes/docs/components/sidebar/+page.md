@@ -9,6 +9,7 @@ description: A composable, themeable and customizable sidebar component.
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 A sidebar holds the main navigation of an app. This one collapses to icons or slides away, turns into a sheet on small screens, and toggles with a button, a rail or a keyboard shortcut.
@@ -213,9 +214,7 @@ Use the `Sidebar.Footer` component to add a sticky footer to the sidebar.
   <Sidebar.Footer>
     <Sidebar.Menu>
       <Sidebar.MenuItem>
-        <Sidebar.MenuButton>
-          <User2 /> Username
-        </Sidebar.MenuButton>
+        <Sidebar.MenuButton><User2 /> Username</Sidebar.MenuButton>
       </Sidebar.MenuItem>
     </Sidebar.Menu>
   </Sidebar.Footer>
@@ -244,9 +243,7 @@ A `Sidebar.Group` has a `Sidebar.GroupLabel`, a `Sidebar.GroupContent` and an op
 ```svelte
 <Sidebar.Group>
   <Sidebar.GroupLabel>Application</Sidebar.GroupLabel>
-  <Sidebar.GroupAction>
-    <Plus /> <span class="sr-only">Add project</span>
-  </Sidebar.GroupAction>
+  <Sidebar.GroupAction><Plus /> <span class="sr-only">Add project</span></Sidebar.GroupAction>
   <Sidebar.GroupContent></Sidebar.GroupContent>
 </Sidebar.Group>
 ```
@@ -323,9 +320,7 @@ The `Sidebar.MenuAction` component is used to render a menu action within a `Sid
       </a>
     {/snippet}
   </Sidebar.MenuButton>
-  <Sidebar.MenuAction>
-    <Plus /> <span class="sr-only">Add project</span>
-  </Sidebar.MenuAction>
+  <Sidebar.MenuAction><Plus /> <span class="sr-only">Add project</span></Sidebar.MenuAction>
 </Sidebar.MenuItem>
 ```
 

@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/tabs#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 Placed directly in a `Card.Root`, the tabs become cells of the card. Anywhere else they are a small control with its own outline.

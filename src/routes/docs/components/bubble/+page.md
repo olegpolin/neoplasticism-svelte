@@ -12,6 +12,7 @@ description: Displays conversational content in a message bubble. Supports varia
 <Toaster />
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 The `Bubble` component displays framed conversational content. Use it for chat text, short structured output, quoted replies, suggestions, and reactions.
@@ -96,8 +97,8 @@ Use `variant` to set how strong the bubble looks.
   </Bubble.Root>
   <Bubble.Root variant="ghost">
     <Bubble.Content>
-      Ghost: no frame and the full width of the thread. Use it for long replies with
-      headings, lists and code.
+      Ghost: no frame and the full width of the thread. Use it for long replies with headings, lists
+      and code.
     </Bubble.Content>
   </Bubble.Root>
 </div>
@@ -438,7 +439,7 @@ When a bubble is clickable, render it as a real `<button>` or `<a>` with the `ch
 <Bubble.Root variant="outline" align="end">
   <Bubble.Content>
     {#snippet child({ props })}
-      <button type="button" {...props} onclick={onReply}> I forgot my password </button>
+      <button type="button" {...props} onclick={onReply}>I forgot my password</button>
     {/snippet}
   </Bubble.Content>
 </Bubble.Root>

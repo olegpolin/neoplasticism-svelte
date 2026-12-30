@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/slider#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -53,7 +54,14 @@ Use an array with multiple values for multiple thumbs.
   let value = $state([10, 20, 70]);
 </script>
 
-<Slider type="multiple" bind:value max={100} step={10} aria-label="Break point" class="w-full max-w-xs" />
+<Slider
+  type="multiple"
+  bind:value
+  max={100}
+  step={10}
+  aria-label="Break point"
+  class="w-full max-w-xs"
+/>
 ```
 
 ## Vertical
@@ -129,5 +137,13 @@ Use the `disabled` prop to disable the slider.
   let value = $state(50);
 </script>
 
-<Slider type="single" bind:value max={100} step={1} disabled aria-label="Volume" class="w-full max-w-xs" />
+<Slider
+  type="single"
+  bind:value
+  max={100}
+  step={1}
+  disabled
+  aria-label="Volume"
+  class="w-full max-w-xs"
+/>
 ```

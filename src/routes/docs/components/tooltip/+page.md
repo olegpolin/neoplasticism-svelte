@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/tooltip#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -106,9 +107,7 @@ Add a [Kbd](/docs/components/kbd) to show the shortcut of an action.
     >
       <SaveIcon />
     </Tooltip.Trigger>
-    <Tooltip.Content>
-      Save changes <Kbd>S</Kbd>
-    </Tooltip.Content>
+    <Tooltip.Content>Save changes <Kbd>S</Kbd></Tooltip.Content>
   </Tooltip.Root>
 </Tooltip.Provider>
 ```

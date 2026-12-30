@@ -9,6 +9,7 @@ description: Beautiful charts. Built using LayerChart. Copy and paste into your 
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 Charts are built with [LayerChart](https://layerchart.com). You compose them from LayerChart components and bring in the parts from `chart`, such as `Chart.Tooltip`, where you need them.
@@ -52,7 +53,7 @@ The data below holds the number of desktop and mobile users for each month. It c
     { month: 'March', desktop: 237, mobile: 120 },
     { month: 'April', desktop: 73, mobile: 190 },
     { month: 'May', desktop: 209, mobile: 130 },
-    { month: 'June', desktop: 214, mobile: 140 }
+    { month: 'June', desktop: 214, mobile: 140 },
   ];
 </script>
 ```
@@ -67,7 +68,7 @@ The chart config holds the labels, icons and colors for each series.
 
   const chartConfig = {
     desktop: { label: 'Desktop', color: 'var(--chart-1)' },
-    mobile: { label: 'Mobile', color: 'var(--chart-4)' }
+    mobile: { label: 'Mobile', color: 'var(--chart-4)' },
   } satisfies Chart.ChartConfig;
 </script>
 ```
@@ -87,12 +88,12 @@ The chart config holds the labels, icons and colors for each series.
     { month: 'March', desktop: 237, mobile: 120 },
     { month: 'April', desktop: 73, mobile: 190 },
     { month: 'May', desktop: 209, mobile: 130 },
-    { month: 'June', desktop: 214, mobile: 140 }
+    { month: 'June', desktop: 214, mobile: 140 },
   ];
 
   const chartConfig = {
     desktop: { label: 'Desktop', color: 'var(--chart-1)' },
-    mobile: { label: 'Mobile', color: 'var(--chart-4)' }
+    mobile: { label: 'Mobile', color: 'var(--chart-4)' },
   } satisfies Chart.ChartConfig;
 </script>
 
@@ -106,11 +107,11 @@ The chart config holds the labels, icons and colors for each series.
     seriesLayout="group"
     series={[
       { key: 'desktop', ...chartConfig.desktop },
-      { key: 'mobile', ...chartConfig.mobile }
+      { key: 'mobile', ...chartConfig.mobile },
     ]}
     props={{
       bars: { radius: 0, strokeWidth: 0 },
-      xAxis: { format: (month: string) => month.slice(0, 3) }
+      xAxis: { format: (month: string) => month.slice(0, 3) },
     }}
     tooltipContext={false}
   />
@@ -144,12 +145,12 @@ Remove `tooltipContext={false}` and render `Chart.Tooltip` in the `tooltip` snip
     { month: 'March', desktop: 237, mobile: 120 },
     { month: 'April', desktop: 73, mobile: 190 },
     { month: 'May', desktop: 209, mobile: 130 },
-    { month: 'June', desktop: 214, mobile: 140 }
+    { month: 'June', desktop: 214, mobile: 140 },
   ];
 
   const chartConfig = {
     desktop: { label: 'Desktop', color: 'var(--chart-1)' },
-    mobile: { label: 'Mobile', color: 'var(--chart-4)' }
+    mobile: { label: 'Mobile', color: 'var(--chart-4)' },
   } satisfies Chart.ChartConfig;
 </script>
 
@@ -163,12 +164,12 @@ Remove `tooltipContext={false}` and render `Chart.Tooltip` in the `tooltip` snip
     seriesLayout="group"
     series={[
       { key: 'desktop', ...chartConfig.desktop },
-      { key: 'mobile', ...chartConfig.mobile }
+      { key: 'mobile', ...chartConfig.mobile },
     ]}
     legend
     props={{
       bars: { radius: 0, strokeWidth: 0 },
-      xAxis: { format: (month: string) => month.slice(0, 3) }
+      xAxis: { format: (month: string) => month.slice(0, 3) },
     }}
   >
     {#snippet tooltip()}
@@ -191,12 +192,12 @@ To give one bar its own color, map a field to colors with `c` and `cRange` inste
     { day: 'Mon', visitors: 222, color: 'var(--color-visitors)' },
     { day: 'Tue', visitors: 197, color: 'var(--color-visitors)' },
     { day: 'Wed', visitors: 267, color: 'var(--color-visitors)' },
-    { day: 'Thu', visitors: 342, color: 'var(--color-today)' }
+    { day: 'Thu', visitors: 342, color: 'var(--color-today)' },
   ];
 
   const chartConfig = {
     visitors: { label: 'Visitors', color: 'var(--chart-1)' },
-    today: { label: 'Today', color: 'var(--chart-2)' }
+    today: { label: 'Today', color: 'var(--chart-2)' },
   } satisfies Chart.ChartConfig;
 </script>
 
@@ -236,16 +237,16 @@ This allows you to share config and color tokens between charts. It also works o
       label: 'Desktop',
       icon: MonitorIcon,
       // Any CSS color, such as 'oklch(0.6 0.2 260)' or 'var(--chart-1)'.
-      color: 'var(--chart-1)'
+      color: 'var(--chart-1)',
     },
     mobile: {
       label: 'Mobile',
       // Or a theme object with a color for light and dark.
       theme: {
         light: '#2563eb',
-        dark: '#60a5fa'
-      }
-    }
+        dark: '#60a5fa',
+      },
+    },
   } satisfies Chart.ChartConfig;
 </script>
 ```
@@ -285,12 +286,12 @@ Then use them in your `chartConfig`:
   const chartConfig = {
     desktop: {
       label: 'Desktop',
-      color: 'var(--chart-1)'
+      color: 'var(--chart-1)',
     },
     mobile: {
       label: 'Mobile',
-      color: 'var(--chart-2)'
-    }
+      color: 'var(--chart-2)',
+    },
   } satisfies Chart.ChartConfig;
 </script>
 ```
@@ -304,8 +305,8 @@ You can also define your colors directly in the chart config. Use the color form
   const chartConfig = {
     desktop: {
       label: 'Desktop',
-      color: '#2563eb'
-    }
+      color: '#2563eb',
+    },
   } satisfies Chart.ChartConfig;
 </script>
 ```
@@ -325,7 +326,7 @@ To use the theme colors in your chart, reference the colors using the format `va
 ```ts
 const chartData = [
   { browser: 'chrome', visitors: 275, color: 'var(--color-chrome)' },
-  { browser: 'safari', visitors: 200, color: 'var(--color-safari)' }
+  { browser: 'safari', visitors: 200, color: 'var(--color-safari)' },
 ];
 ```
 
@@ -348,12 +349,12 @@ const chartData = [
     { month: 'January', desktop: 186, mobile: 80 },
     { month: 'February', desktop: 305, mobile: 200 },
     { month: 'March', desktop: 237, mobile: 120 },
-    { month: 'April', desktop: 173, mobile: 190 }
+    { month: 'April', desktop: 173, mobile: 190 },
   ];
 
   const chartConfig = {
     desktop: { label: 'Desktop', color: 'var(--chart-1)' },
-    mobile: { label: 'Mobile', color: 'var(--chart-4)' }
+    mobile: { label: 'Mobile', color: 'var(--chart-4)' },
   } satisfies Chart.ChartConfig;
 
   const indicators = ['dot', 'line', 'dashed'] as const;
@@ -373,7 +374,7 @@ const chartData = [
           seriesLayout="group"
           series={[
             { key: 'desktop', ...chartConfig.desktop },
-            { key: 'mobile', ...chartConfig.mobile }
+            { key: 'mobile', ...chartConfig.mobile },
           ]}
           props={{ bars: { radius: 0, strokeWidth: 0 } }}
         >
@@ -415,21 +416,21 @@ Colors come from the chart config. To use a custom key for tooltip label and nam
 <script lang="ts">
   const chartData = [
     { browser: 'chrome', visitors: 187, color: 'var(--color-chrome)' },
-    { browser: 'safari', visitors: 200, color: 'var(--color-safari)' }
+    { browser: 'safari', visitors: 200, color: 'var(--color-safari)' },
   ];
 
   const chartConfig = {
     visitors: {
-      label: 'Total visitors'
+      label: 'Total visitors',
     },
     chrome: {
       label: 'Chrome',
-      color: 'var(--chart-1)'
+      color: 'var(--chart-1)',
     },
     safari: {
       label: 'Safari',
-      color: 'var(--chart-2)'
-    }
+      color: 'var(--chart-2)',
+    },
   } satisfies Chart.ChartConfig;
 </script>
 

@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/pin-input#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## About
@@ -111,7 +112,13 @@ Use the `disabled` prop to disable the input.
   import * as InputOTP from '#lib/components/ui/input-otp/index.js';
 </script>
 
-<InputOTP.Root aria-label="One-time password" id="otp-disabled" maxlength={6} disabled value="123456">
+<InputOTP.Root
+  aria-label="One-time password"
+  id="otp-disabled"
+  maxlength={6}
+  disabled
+  value="123456"
+>
   {#snippet children({ cells })}
     <InputOTP.Group>
       {#each cells.slice(0, 3) as cell (cell)}

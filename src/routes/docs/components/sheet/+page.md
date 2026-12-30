@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/dialog#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -59,7 +60,7 @@ Use the `side` prop on `Sheet.Content` to set the edge of the screen where the s
     ['Vera renamed Archive to Library', '2 d'],
     ['Bart closed 8 issues', '3 d'],
     ['Backup finished', '4 d'],
-    ['Truus created the project', '6 d']
+    ['Truus created the project', '6 d'],
   ];
 </script>
 

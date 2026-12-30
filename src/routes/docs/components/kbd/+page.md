@@ -9,6 +9,7 @@ description: Used to display textual user input from keyboard.
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -82,9 +83,7 @@ You can use the `Kbd.Root` component inside a `Tooltip` component to display a t
             <Button variant="outline" {...props}>Save</Button>
           {/snippet}
         </Tooltip.Trigger>
-        <Tooltip.Content>
-          Save changes <Kbd.Root>S</Kbd.Root>
-        </Tooltip.Content>
+        <Tooltip.Content>Save changes <Kbd.Root>S</Kbd.Root></Tooltip.Content>
       </Tooltip.Root>
       <Tooltip.Root>
         <Tooltip.Trigger>

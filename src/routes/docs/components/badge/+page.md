@@ -9,6 +9,7 @@ description: Displays a badge or a component that looks like a badge.
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -99,9 +100,7 @@ Use the `href` prop to render a link as a badge.
   import { Badge } from '#lib/components/ui/badge/index.js';
 </script>
 
-<Badge href="#link">
-  Open link <ArrowUpRightIcon data-icon="inline-end" />
-</Badge>
+<Badge href="#link">Open link <ArrowUpRightIcon data-icon="inline-end" /></Badge>
 ```
 
 ## Custom Colors

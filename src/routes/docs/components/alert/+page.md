@@ -9,6 +9,7 @@ description: Displays a callout for user attention.
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -103,13 +104,9 @@ The icon sits in its own cell. Color it with `*:[svg]:` classes on `Alert.Root`.
   import * as Alert from '#lib/components/ui/alert/index.js';
 </script>
 
-<Alert.Root
-  class="max-w-md *:[svg]:bg-accent *:[svg]:text-accent-foreground"
->
+<Alert.Root class="max-w-md *:[svg]:bg-accent *:[svg]:text-accent-foreground">
   <TriangleAlertIcon />
   <Alert.Title>Your plan ends in 3 days</Alert.Title>
-  <Alert.Description>
-    Renew now to keep your projects online.
-  </Alert.Description>
+  <Alert.Description>Renew now to keep your projects online.</Alert.Description>
 </Alert.Root>
 ```

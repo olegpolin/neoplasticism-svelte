@@ -5,6 +5,7 @@ description: A date picker component with range and presets.
 ---
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -25,7 +26,7 @@ See the installation instructions for the [Popover](/docs/components/popover#ins
   import * as Popover from '#lib/components/ui/popover/index.js';
 
   const df = new DateFormatter('en-US', {
-    dateStyle: 'long'
+    dateStyle: 'long',
   });
 
   let value = $state<DateValue>();
@@ -36,10 +37,7 @@ See the installation instructions for the [Popover](/docs/components/popover#ins
     {#snippet child({ props })}
       <Button
         variant="outline"
-        class={cn(
-          'w-70 justify-start text-start font-normal',
-          !value && 'text-muted-foreground'
-        )}
+        class={cn('w-70 justify-start text-start font-normal', !value && 'text-muted-foreground')}
         {...props}
       >
         <CalendarIcon data-icon="inline-start" />
@@ -79,14 +77,14 @@ A date picker component for selecting a range of dates.
   import type { DateRange } from 'bits-ui';
 
   const df = new DateFormatter('en-US', {
-    dateStyle: 'medium'
+    dateStyle: 'medium',
   });
 
   const year = today(getLocalTimeZone()).year;
 
   let value = $state<DateRange | undefined>({
     start: new CalendarDate(year, 1, 20),
-    end: new CalendarDate(year, 1, 20).add({ days: 20 })
+    end: new CalendarDate(year, 1, 20).add({ days: 20 }),
   });
 </script>
 
@@ -99,9 +97,8 @@ A date picker component for selecting a range of dates.
           <CalendarIcon />
           {#if value?.start}
             {#if value.end}
-              {df.format(value.start.toDate(getLocalTimeZone()))} - {df.format(
-                value.end.toDate(getLocalTimeZone())
-              )}
+              {df.format(value.start.toDate(getLocalTimeZone()))} -
+              {df.format(value.end.toDate(getLocalTimeZone()))}
             {:else}
               {df.format(value.start.toDate(getLocalTimeZone()))}
             {/if}
@@ -183,7 +180,7 @@ A date picker component with an input field for selecting a date.
     return date.toDate(getLocalTimeZone()).toLocaleDateString('en-US', {
       day: '2-digit',
       month: 'long',
-      year: 'numeric'
+      year: 'numeric',
     });
   }
 
@@ -232,10 +229,7 @@ A date picker component with an input field for selecting a date.
             </InputGroup.Button>
           {/snippet}
         </Popover.Trigger>
-        <Popover.Content
-          class="w-auto border-3 p-0"
-          align="end"
-        >
+        <Popover.Content class="w-auto border-3 p-0" align="end">
           <Calendar
             type="single"
             bind:value
@@ -267,7 +261,7 @@ A date picker component with a time input field for selecting a time.
   import { Input } from '#lib/components/ui/input/index.js';
 
   const df = new DateFormatter('en-US', {
-    dateStyle: 'medium'
+    dateStyle: 'medium',
   });
 
   let open = $state(false);
@@ -305,11 +299,7 @@ A date picker component with a time input field for selecting a time.
   </Field.Field>
   <Field.Field class="w-32">
     <Field.Label for="time-picker-optional">Time</Field.Label>
-    <Input
-      type="time"
-      id="time-picker-optional"
-      value="10:30"
-    />
+    <Input type="time" id="time-picker-optional" value="10:30" />
   </Field.Field>
 </Field.Group>
 ```

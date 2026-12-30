@@ -9,6 +9,7 @@ description: A container that groups related buttons together with consistent st
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -283,16 +284,16 @@ Pair with a `Select` component.
   const CURRENCIES = [
     {
       value: '$',
-      label: 'US Dollar'
+      label: 'US Dollar',
     },
     {
       value: '€',
-      label: 'Euro'
+      label: 'Euro',
     },
     {
       value: '£',
-      label: 'British pound'
-    }
+      label: 'British pound',
+    },
   ];
 
   let currency = $state('$');
@@ -341,9 +342,7 @@ Use with a `Popover` component.
 </script>
 
 <ButtonGroup.Root>
-  <Button variant="outline">
-    <ListTodo data-icon="inline-start" /> New task
-  </Button>
+  <Button variant="outline"><ListTodo data-icon="inline-start" /> New task</Button>
   <Popover.Root>
     <Popover.Trigger>
       {#snippet child({ props })}

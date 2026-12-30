@@ -9,6 +9,7 @@ description: An indicator that can be used to show a loading state.
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -53,10 +54,7 @@ You can replace the default spinner with any icon by editing the `Spinner` compo
 <LoaderIcon
   role="status"
   aria-label="Loading"
-  class={cn(
-    'size-4 animate-[spin_1s_steps(8)_infinite] motion-reduce:animate-pulse',
-    className
-  )}
+  class={cn('size-4 animate-[spin_1s_steps(8)_infinite] motion-reduce:animate-pulse', className)}
   {...restProps}
 />
 ```

@@ -65,9 +65,7 @@
       </Questionnaire.Choice>
       <Questionnaire.Choice value="handoffs">
         <span class="font-medium">Team handoffs</span>
-        <span class="text-muted-foreground">
-          Make delegated work and results easier to follow.
-        </span>
+        <span class="text-muted-foreground">Make delegated work and results easier to follow.</span>
       </Questionnaire.Choice>
       <Questionnaire.Input aria-label="Another feature" placeholder="Describe another feature…" />
     </Questionnaire.Choices>

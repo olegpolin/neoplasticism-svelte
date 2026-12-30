@@ -12,7 +12,8 @@
         label: 'Undo',
         onClick: () => console.info('Undo'),
       },
-    })}
+    })
+  }
 >
   Show toast
 </Button>

@@ -1,17 +1,20 @@
 <script lang="ts">
-	import { Questionnaire as QuestionnairePrimitive } from "@shadcn-svelte/primitives/questionnaire";
-	import { cn } from "#lib/utils.js";
+  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';
+  import { cn } from '#lib/utils.js';
 
-	let {
-		ref = $bindable(null),
-		class: className,
-		...restProps
-	}: QuestionnairePrimitive.ChoicesProps = $props();
+  let {
+    ref = $bindable(null),
+    class: className,
+    ...restProps
+  }: QuestionnairePrimitive.ChoicesProps = $props();
 </script>
 
 <QuestionnairePrimitive.Choices
-	bind:ref
-	data-slot="questionnaire-choices"
-	class={cn("group/questionnaire-choices grid min-w-0 divide-y-3 divide-border border-t-3", className)}
-	{...restProps}
+  bind:ref
+  data-slot="questionnaire-choices"
+  class={cn(
+    'group/questionnaire-choices grid min-w-0 divide-y-3 divide-border border-t-3',
+    className,
+  )}
+  {...restProps}
 />

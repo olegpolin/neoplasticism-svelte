@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/dropdown-menu#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -347,7 +348,7 @@ A richer example combining groups, icons, and submenus.
   let notifications = $state({
     email: true,
     sms: false,
-    push: true
+    push: true,
   });
   let view = $state({ sidebar: true, statusBar: false });
   let theme = $state('light');

@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/calendar#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -66,7 +67,7 @@ Use the [`RangeCalendar`](/docs/components/range-calendar) component to enable r
 
   let value = $state<DateRange | undefined>({
     start,
-    end: start.add({ days: 30 })
+    end: start.add({ days: 30 }),
   });
 </script>
 
@@ -98,11 +99,11 @@ Use `captionLayout="dropdown"` to show month and year dropdowns.
     { label: 'Today', value: 0 },
     { label: 'In 3 days', value: 3 },
     { label: 'In a week', value: 7 },
-    { label: 'In 2 weeks', value: 14 }
+    { label: 'In 2 weeks', value: 14 },
   ];
 
   let value = $state<CalendarDate | undefined>(
-    new CalendarDate(today(getLocalTimeZone()).year, 2, 12)
+    new CalendarDate(today(getLocalTimeZone()).year, 2, 12),
   );
   let placeholder = $state<CalendarDate>(today(getLocalTimeZone()));
 </script>
@@ -185,7 +186,7 @@ Use `captionLayout="dropdown"` to show month and year dropdowns.
   import { CalendarDate, getLocalTimeZone, isWeekend, today } from '@internationalized/date';
   import {
     Day as RangeCalendarDay,
-    RangeCalendar
+    RangeCalendar,
   } from '#lib/components/ui/range-calendar/index.js';
   import type { DateRange } from 'bits-ui';
 
@@ -193,15 +194,11 @@ Use `captionLayout="dropdown"` to show month and year dropdowns.
 
   let value = $state<DateRange | undefined>({
     start,
-    end: start.add({ days: 10 })
+    end: start.add({ days: 10 }),
   });
 </script>
 
-<RangeCalendar
-  bind:value
-  captionLayout="dropdown"
-  class="border-3 md:[--cell-size:--spacing(12)]"
->
+<RangeCalendar bind:value captionLayout="dropdown" class="border-3 md:[--cell-size:--spacing(12)]">
   {#snippet day({ day, outsideMonth })}
     <RangeCalendarDay>
       {day.day}
@@ -226,9 +223,5 @@ You can customize the size of calendar cells using the `--cell-size` CSS variabl
 Or use fixed values:
 
 ```svelte
-<Calendar
-  type="single"
-  bind:value
-  class="border-3 [--cell-size:2.75rem] md:[--cell-size:3rem]"
-/>
+<Calendar type="single" bind:value class="border-3 [--cell-size:2.75rem] md:[--cell-size:3rem]" />
 ```

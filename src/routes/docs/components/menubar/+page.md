@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/menubar#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -66,12 +67,8 @@ Use `Menubar.CheckboxItem` for toggleable options.
       </Menubar.CheckboxItem>
       <Menubar.CheckboxItem bind:checked={showFullURLs}>Always show full URLs</Menubar.CheckboxItem>
       <Menubar.Separator />
-      <Menubar.Item>
-        Reload <Menubar.Shortcut>⌘R</Menubar.Shortcut>
-      </Menubar.Item>
-      <Menubar.Item disabled>
-        Force reload <Menubar.Shortcut>⇧⌘R</Menubar.Shortcut>
-      </Menubar.Item>
+      <Menubar.Item>Reload <Menubar.Shortcut>⌘R</Menubar.Shortcut></Menubar.Item>
+      <Menubar.Item disabled>Force reload <Menubar.Shortcut>⇧⌘R</Menubar.Shortcut></Menubar.Item>
     </Menubar.Content>
   </Menubar.Menu>
   <Menubar.Menu>
@@ -146,20 +143,14 @@ Use `Menubar.Sub`, `Menubar.SubTrigger`, and `Menubar.SubContent` for nested men
         </Menubar.SubContent>
       </Menubar.Sub>
       <Menubar.Separator />
-      <Menubar.Item>
-        Print... <Menubar.Shortcut>⌘P</Menubar.Shortcut>
-      </Menubar.Item>
+      <Menubar.Item>Print... <Menubar.Shortcut>⌘P</Menubar.Shortcut></Menubar.Item>
     </Menubar.Content>
   </Menubar.Menu>
   <Menubar.Menu>
     <Menubar.Trigger>Edit</Menubar.Trigger>
     <Menubar.Content>
-      <Menubar.Item>
-        Undo <Menubar.Shortcut>⌘Z</Menubar.Shortcut>
-      </Menubar.Item>
-      <Menubar.Item>
-        Redo <Menubar.Shortcut>⇧⌘Z</Menubar.Shortcut>
-      </Menubar.Item>
+      <Menubar.Item>Undo <Menubar.Shortcut>⌘Z</Menubar.Shortcut></Menubar.Item>
+      <Menubar.Item>Redo <Menubar.Shortcut>⇧⌘Z</Menubar.Shortcut></Menubar.Item>
       <Menubar.Separator />
       <Menubar.Sub>
         <Menubar.SubTrigger>Find</Menubar.SubTrigger>

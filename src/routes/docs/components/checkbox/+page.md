@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/checkbox#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -186,7 +187,7 @@ Use multiple fields to create a checkbox list.
     { id: '1', name: 'Sarah Chen', email: 'sarah.chen@example.com', role: 'Admin' },
     { id: '2', name: 'Marcus Rodriguez', email: 'marcus.rodriguez@example.com', role: 'User' },
     { id: '3', name: 'Priya Patel', email: 'priya.patel@example.com', role: 'User' },
-    { id: '4', name: 'David Kim', email: 'david.kim@example.com', role: 'Editor' }
+    { id: '4', name: 'David Kim', email: 'david.kim@example.com', role: 'Editor' },
   ];
 
   const selectedRows = new SvelteSet<string>(['1']);

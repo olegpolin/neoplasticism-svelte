@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/popover#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation

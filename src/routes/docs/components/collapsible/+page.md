@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/collapsible#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -156,15 +157,15 @@ Use nested collapsibles to build a file tree.
       items: [
         {
           name: 'ui',
-          items: [{ name: 'button.svelte' }, { name: 'card.svelte' }, { name: 'dialog.svelte' }]
+          items: [{ name: 'button.svelte' }, { name: 'card.svelte' }, { name: 'dialog.svelte' }],
         },
-        { name: 'login-form.svelte' }
-      ]
+        { name: 'login-form.svelte' },
+      ],
     },
     { name: 'hooks', items: [{ name: 'use-debounce.svelte.ts' }] },
     { name: 'lib', items: [{ name: 'utils.ts' }, { name: 'api.ts' }] },
     { name: 'app.html' },
-    { name: 'package.json' }
+    { name: 'package.json' },
   ];
 </script>
 

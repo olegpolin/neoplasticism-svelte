@@ -5,6 +5,7 @@ description: Autocomplete input with a list of suggestions.
 ---
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -72,8 +73,8 @@ Use `<Command.Group />` and `<Command.Separator />` to group items.
         '(GMT-6) Chicago',
         '(GMT-5) Toronto',
         '(GMT-8) Vancouver',
-        '(GMT-3) São Paulo'
-      ]
+        '(GMT-3) São Paulo',
+      ],
     },
     {
       value: 'Europe',
@@ -83,8 +84,8 @@ Use `<Command.Group />` and `<Command.Separator />` to group items.
         '(GMT+1) Berlin',
         '(GMT+1) Rome',
         '(GMT+1) Madrid',
-        '(GMT+1) Amsterdam'
-      ]
+        '(GMT+1) Amsterdam',
+      ],
     },
     {
       value: 'Asia/Pacific',
@@ -94,9 +95,9 @@ Use `<Command.Group />` and `<Command.Separator />` to group items.
         '(GMT+8) Singapore',
         '(GMT+4) Dubai',
         '(GMT+11) Sydney',
-        '(GMT+9) Seoul'
-      ]
-    }
+        '(GMT+9) Seoul',
+      ],
+    },
   ];
 
   let open = $state(false);
@@ -191,7 +192,7 @@ You can render a custom component inside `<Command.Item />`.
     { code: 'za', value: 'south-africa', label: 'South Africa', continent: 'Africa' },
     { code: 'kr', value: 'south-korea', label: 'South Korea', continent: 'Asia' },
     { code: 'gb', value: 'united-kingdom', label: 'United Kingdom', continent: 'Europe' },
-    { code: 'us', value: 'united-states', label: 'United States', continent: 'North America' }
+    { code: 'us', value: 'united-states', label: 'United States', continent: 'North America' },
   ];
 
   let open = $state(false);
@@ -242,9 +243,7 @@ You can render a custom component inside `<Command.Item />`.
               <Item.Root size="xs" class="p-0">
                 <Item.Content>
                   <Item.Title class="whitespace-nowrap">{country.label}</Item.Title>
-                  <Item.Description>
-                    {country.continent} ({country.code})
-                  </Item.Description>
+                  <Item.Description>{country.continent} ({country.code})</Item.Description>
                 </Item.Content>
               </Item.Root>
             </Command.Item>
@@ -426,7 +425,7 @@ You can trigger the combobox from a button or any other component by using the `
     { code: 'za', value: 'south-africa', label: 'South Africa', continent: 'Africa' },
     { code: 'kr', value: 'south-korea', label: 'South Korea', continent: 'Asia' },
     { code: 'gb', value: 'united-kingdom', label: 'United Kingdom', continent: 'Europe' },
-    { code: 'us', value: 'united-states', label: 'United States', continent: 'North America' }
+    { code: 'us', value: 'united-states', label: 'United States', continent: 'North America' },
   ];
 
   let open = $state(false);

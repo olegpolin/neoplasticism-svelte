@@ -9,6 +9,7 @@ description: A chat scroll container that anchors turns, opens saved transcripts
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 `MessageScroller` keeps the reader's place while a conversation changes. Replies stream in, older messages load above and images change the layout, and the view only moves when the reader wants it to.
@@ -145,9 +146,9 @@ Add Emma below. The marker is the anchor, so it settles near the top and leaves 
     {
       id: 'group-2',
       sender: 'Oliver',
-      text: 'They are. Refunds are counted twice, once in the export and once in the summary. Emma owns the export, so it is worth asking before you change it.'
+      text: 'They are. Refunds are counted twice, once in the export and once in the summary. Emma owns the export, so it is worth asking before you change it.',
     },
-    { id: 'group-3', sender: 'You', text: 'Good idea. Adding Emma.', scrollAnchor: true }
+    { id: 'group-3', sender: 'You', text: 'Good idea. Adding Emma.', scrollAnchor: true },
   ];
 
   const next: Item[] = [
@@ -155,8 +156,8 @@ Add Emma below. The marker is the anchor, so it settles near the top and leaves 
     {
       id: 'group-5',
       sender: 'Emma',
-      text: 'Hi! The export changed in February and now includes refunds. You can drop them from the summary.'
-    }
+      text: 'Hi! The export changed in February and now includes refunds. You can drop them from the summary.',
+    },
   ];
 
   let shown = $state(0);
@@ -264,22 +265,22 @@ Send a message to stream a reply. Scroll up while it streams and the view stays 
     {
       question: 'Why does the thread jump while a reply streams?',
       answer:
-        'Each new word makes the list taller. A plain container either keeps its scroll position, so the reply grows out of view, or snaps to the bottom, which pulls the reader away from what they were reading. The scroller follows the reply only while you are at the live edge.'
+        'Each new word makes the list taller. A plain container either keeps its scroll position, so the reply grows out of view, or snaps to the bottom, which pulls the reader away from what they were reading. The scroller follows the reply only while you are at the live edge.',
     },
     {
       question: 'What happens if I scroll up?',
       answer:
-        'The view lets go. The reply keeps growing below, and nothing on screen moves. A button appears at the bottom of the thread. Press it to return to the latest message, and the view follows the reply again until you scroll away.'
+        'The view lets go. The reply keeps growing below, and nothing on screen moves. A button appears at the bottom of the thread. Press it to return to the latest message, and the view follows the reply again until you scroll away.',
     },
     {
       question: 'And when I send a new message?',
       answer:
-        'It becomes the anchor of a new turn. The scroller moves it near the top and keeps a slice of the previous reply above it, so you still see the context. The answer then streams into the space below. Once it fills the view, the scroller follows the live edge.'
-    }
+        'It becomes the anchor of a new turn. The scroller moves it near the top and keeps a slice of the previous reply above it, so you still see the context. The answer then streams into the space below. Once it fills the view, the scroller follows the live edge.',
+    },
   ];
 
   let messages = $state([
-    { id: 'stream-0', role: 'support', text: 'Hi! Ask me something about scrolling.' }
+    { id: 'stream-0', role: 'support', text: 'Hi! Ask me something about scrolling.' },
   ]);
   let streaming = $state(false);
   let timer: ReturnType<typeof setInterval> | undefined;
@@ -291,7 +292,7 @@ Send a message to stream a reply. Scroll up while it streams and the view stays 
 
     messages.push(
       { id: `stream-${messages.length}`, role: 'user', text: question },
-      { id: `stream-${messages.length + 1}`, role: 'support', text: '' }
+      { id: `stream-${messages.length + 1}`, role: 'support', text: '' },
     );
     streaming = true;
 
@@ -473,8 +474,8 @@ To call the hook next to the provider in one file, use a declaration tag inside 
     {
       id: `jump-${index}-reply`,
       role: 'support',
-      text: `${topic} takes one step. The docs page covers the details and the common questions. Read it once from start to end, then keep it open while you work through your own project. Most of it only needs doing once.`
-    }
+      text: `${topic} takes one step. The docs page covers the details and the common questions. Read it once from start to end, then keep it open while you work through your own project. Most of it only needs doing once.`,
+    },
   ]);
 </script>
 
@@ -602,7 +603,7 @@ rows.
   import * as MessageScroller from '#lib/components/ui/message-scroller/index.js';
 
   let {
-    messages
+    messages,
   }: {
     messages: Array<{ id: string; content: import('svelte').Snippet }>;
   } = $props();
@@ -616,7 +617,7 @@ rows.
     getScrollElement: () => viewport,
     estimateSize: () => 86,
     getItemKey: (index) => messages[index]?.id ?? index,
-    overscan: 8
+    overscan: 8,
   });
 </script>
 

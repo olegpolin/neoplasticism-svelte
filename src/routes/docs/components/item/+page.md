@@ -9,6 +9,7 @@ description: A versatile component for displaying content with media, title, des
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 The `Item` component is a straightforward flex container that can house nearly any type of content. Use it to display a title, description, and actions. Group it with the `Item.Group` component to create a list of items.
@@ -217,13 +218,28 @@ Use `Item.Media` with `variant="image"` to display an image.
   const placeholder = (color: string) =>
     'data:image/svg+xml,' +
     encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M0 0h48v48H0z"/><path fill="#fff" d="M2 2h13v27H2zM2 31h13v15H2zM17 31h29v15H17z"/><path fill="${color}" d="M17 2h29v27H17z"/></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M0 0h48v48H0z"/><path fill="#fff" d="M2 2h13v27H2zM2 31h13v15H2zM17 31h29v15H17z"/><path fill="${color}" d="M17 2h29v27H17z"/></svg>`,
     );
 
   const music = [
-    { title: 'City Lights', artist: 'Neon Dreams', duration: '3:45', cover: placeholder('#d8120b') },
-    { title: 'Coffee Shop', artist: 'The Morning Brew', duration: '4:05', cover: placeholder('#1b3a98') },
-    { title: 'Digital Rain', artist: 'Cyber Symphony', duration: '3:30', cover: placeholder('#f7c600') }
+    {
+      title: 'City Lights',
+      artist: 'Neon Dreams',
+      duration: '3:45',
+      cover: placeholder('#d8120b'),
+    },
+    {
+      title: 'Coffee Shop',
+      artist: 'The Morning Brew',
+      duration: '4:05',
+      cover: placeholder('#1b3a98'),
+    },
+    {
+      title: 'Digital Rain',
+      artist: 'Cyber Symphony',
+      duration: '3:30',
+      cover: placeholder('#f7c600'),
+    },
   ];
 </script>
 
@@ -263,7 +279,7 @@ Use `Item.Group` to group related items together. Outlined items share the line 
   const people = [
     { name: 'Anna Berg', email: 'anna@example.com' },
     { name: 'Carl Dahl', email: 'carl@example.com' },
-    { name: 'Emma Fischer', email: 'emma@example.com' }
+    { name: 'Emma Fischer', email: 'emma@example.com' },
   ];
 </script>
 
@@ -300,7 +316,7 @@ Use `Item.Header` to add a header above the item content.
   const plans = [
     { name: 'Small', description: 'One person, three projects.', tone: 'tone-destructive' },
     { name: 'Medium', description: 'Five people, no limits.', tone: 'tone-accent' },
-    { name: 'Large', description: 'Your whole company.', tone: 'tone-primary' }
+    { name: 'Large', description: 'Your whole company.', tone: 'tone-primary' },
   ];
 </script>
 
@@ -389,16 +405,14 @@ Use the `child` snippet to render the item as a link. The hover and focus states
   const people = [
     { name: 'Anna Berg', email: 'anna@example.com' },
     { name: 'Carl Dahl', email: 'carl@example.com' },
-    { name: 'Emma Fischer', email: 'emma@example.com' }
+    { name: 'Emma Fischer', email: 'emma@example.com' },
   ];
 </script>
 
 <DropdownMenu.Root>
   <DropdownMenu.Trigger>
     {#snippet child({ props })}
-      <Button {...props} variant="outline">
-        Select <ChevronDown />
-      </Button>
+      <Button {...props} variant="outline">Select <ChevronDown /></Button>
     {/snippet}
   </DropdownMenu.Trigger>
   <DropdownMenu.Content class="w-auto" align="end">

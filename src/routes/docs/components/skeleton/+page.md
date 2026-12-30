@@ -9,6 +9,7 @@ description: Use to show a placeholder while content is loading.
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation

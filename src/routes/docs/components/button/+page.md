@@ -10,6 +10,7 @@ api: https://bits-ui.com/docs/components/button#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -110,9 +111,7 @@ Remember to add the `data-icon="inline-start"` or `data-icon="inline-end"` attri
 </script>
 
 <div class="flex gap-2">
-  <Button variant="outline">
-    <GitBranchIcon data-icon="inline-start" /> New branch
-  </Button>
+  <Button variant="outline"><GitBranchIcon data-icon="inline-start" /> New branch</Button>
   <Button variant="outline">
     Fork
     <GitForkIcon data-icon="inline-end" />

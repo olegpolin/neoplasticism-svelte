@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/select#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -45,7 +46,7 @@ It reads the label from the matching `Select.Item`, which only exists in the DOM
   const themes = [
     { value: 'light', label: 'Light' },
     { value: 'dark', label: 'Dark' },
-    { value: 'system', label: 'System' }
+    { value: 'system', label: 'System' },
   ];
 </script>
 
@@ -74,13 +75,13 @@ Use `Select.Group`, `Select.Label`, and `Select.Separator` to organize items.
   const fruits = [
     { value: 'apple', label: 'Apple' },
     { value: 'banana', label: 'Banana' },
-    { value: 'blueberry', label: 'Blueberry' }
+    { value: 'blueberry', label: 'Blueberry' },
   ];
 
   const vegetables = [
     { value: 'carrot', label: 'Carrot' },
     { value: 'broccoli', label: 'Broccoli' },
-    { value: 'spinach', label: 'Spinach' }
+    { value: 'spinach', label: 'Spinach' },
   ];
 
   let value = $state('');
@@ -125,8 +126,8 @@ A select with many items that scrolls.
         { value: 'mst', label: 'Mountain Standard Time' },
         { value: 'pst', label: 'Pacific Standard Time' },
         { value: 'akst', label: 'Alaska Standard Time' },
-        { value: 'hst', label: 'Hawaii Standard Time' }
-      ]
+        { value: 'hst', label: 'Hawaii Standard Time' },
+      ],
     },
     {
       label: 'Europe & Africa',
@@ -136,8 +137,8 @@ A select with many items that scrolls.
         { value: 'eet', label: 'Eastern European Time' },
         { value: 'west', label: 'Western European Summer Time' },
         { value: 'cat', label: 'Central Africa Time' },
-        { value: 'eat', label: 'East Africa Time' }
-      ]
+        { value: 'eat', label: 'East Africa Time' },
+      ],
     },
     {
       label: 'Asia',
@@ -147,8 +148,8 @@ A select with many items that scrolls.
         { value: 'cst_china', label: 'China Standard Time' },
         { value: 'jst', label: 'Japan Standard Time' },
         { value: 'kst', label: 'Korea Standard Time' },
-        { value: 'ist_indonesia', label: 'Indonesia Central Standard Time' }
-      ]
+        { value: 'ist_indonesia', label: 'Indonesia Central Standard Time' },
+      ],
     },
     {
       label: 'Australia & Pacific',
@@ -157,8 +158,8 @@ A select with many items that scrolls.
         { value: 'acst', label: 'Australian Central Standard Time' },
         { value: 'aest', label: 'Australian Eastern Standard Time' },
         { value: 'nzst', label: 'New Zealand Standard Time' },
-        { value: 'fjt', label: 'Fiji Time' }
-      ]
+        { value: 'fjt', label: 'Fiji Time' },
+      ],
     },
     {
       label: 'South America',
@@ -166,9 +167,9 @@ A select with many items that scrolls.
         { value: 'art', label: 'Argentina Time' },
         { value: 'bot', label: 'Bolivia Time' },
         { value: 'brt', label: 'Brasilia Time' },
-        { value: 'clt', label: 'Chile Standard Time' }
-      ]
-    }
+        { value: 'clt', label: 'Chile Standard Time' },
+      ],
+    },
   ];
 
   const items = timezones.flatMap((group) => group.options);
@@ -202,7 +203,7 @@ A select with many items that scrolls.
     { value: 'banana', label: 'Banana' },
     { value: 'blueberry', label: 'Blueberry' },
     { value: 'grapes', label: 'Grapes', disabled: true },
-    { value: 'pineapple', label: 'Pineapple' }
+    { value: 'pineapple', label: 'Pineapple' },
   ];
 
   let value = $state('');
@@ -245,7 +246,7 @@ Add the `data-invalid` attribute to the `Field.Field` component and the `aria-in
   const fruits = [
     { value: 'apple', label: 'Apple' },
     { value: 'banana', label: 'Banana' },
-    { value: 'blueberry', label: 'Blueberry' }
+    { value: 'blueberry', label: 'Blueberry' },
   ];
 
   let value = $state('');

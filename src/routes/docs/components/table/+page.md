@@ -9,6 +9,7 @@ description: A responsive table component.
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -60,7 +61,7 @@ Use the `<Table.Footer />` component to add a footer to the table.
   const invoices = [
     { invoice: 'INV001', status: 'Paid', method: 'Credit card', amount: '$250.00' },
     { invoice: 'INV002', status: 'Pending', method: 'PayPal', amount: '$150.00' },
-    { invoice: 'INV003', status: 'Overdue', method: 'Bank transfer', amount: '$350.00' }
+    { invoice: 'INV003', status: 'Overdue', method: 'Bank transfer', amount: '$350.00' },
   ];
 </script>
 
@@ -108,7 +109,7 @@ A table showing actions for each row using a `<DropdownMenu />` component.
   const products = [
     { name: 'Mouse', price: '$29.99' },
     { name: 'Keyboard', price: '$129.99' },
-    { name: 'USB-C hub', price: '$49.99' }
+    { name: 'USB-C hub', price: '$49.99' },
   ];
 </script>
 

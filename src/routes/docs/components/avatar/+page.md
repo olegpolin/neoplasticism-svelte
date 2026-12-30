@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/avatar#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -42,7 +43,7 @@ An avatar with an image and a fallback. The fallback shows until the image loads
   const image =
     'data:image/svg+xml,' +
     encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 0h16v16H0z"/><path fill="#fff" d="M0 0h5v4H0zM0 5h5v4H0zM6 10h7v6H6z"/><path fill="#d8120b" d="M6 0h10v9H6z"/><path fill="#1b3a98" d="M0 10h5v6H0z"/><path fill="#f7c600" d="M14 10h2v6h-2z"/></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 0h16v16H0z"/><path fill="#fff" d="M0 0h5v4H0zM0 5h5v4H0zM6 10h7v6H6z"/><path fill="#d8120b" d="M6 0h10v9H6z"/><path fill="#1b3a98" d="M0 10h5v6H0z"/><path fill="#f7c600" d="M14 10h2v6h-2z"/></svg>',
     );
 </script>
 

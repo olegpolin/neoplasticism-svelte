@@ -9,6 +9,7 @@ description: Displays a file or image attachment with media, metadata, upload st
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 The `Attachment` component displays a file or image attachment, its media, name, and metadata, with optional actions and upload state. Use it for files and images in chat composers, message threads, and upload lists.
@@ -85,13 +86,13 @@ Set `variant="image"` on `Attachment.Media` and render an `<img>` inside it. Use
   const placeholder = (color: string) =>
     'data:image/svg+xml,' +
     encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="#ffffff" d="M0 0h16v16H0z"/><path fill="${color}" d="M6 0h10v9H6z"/><path fill="#0b0b0c" d="M5 0h1v16H5zM0 9h16v1H0z"/></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="#ffffff" d="M0 0h16v16H0z"/><path fill="${color}" d="M6 0h10v9H6z"/><path fill="#0b0b0c" d="M5 0h1v16H5zM0 9h16v1H0z"/></svg>`,
     );
 
   const images = [
     { name: 'workspace.png', meta: 'PNG · 820 KB', src: placeholder('#d8120b') },
     { name: 'desk-reference.jpg', meta: 'JPG · 1.1 MB', src: placeholder('#1b3a98') },
-    { name: 'office-reference.jpg', meta: 'JPG · 940 KB', src: placeholder('#f7c600') }
+    { name: 'office-reference.jpg', meta: 'JPG · 940 KB', src: placeholder('#f7c600') },
   ];
 </script>
 
@@ -277,7 +278,7 @@ Wrap attachments in `Attachment.Group` to lay them out in a horizontally scrolla
   const image =
     'data:image/svg+xml,' +
     encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="#ffffff" d="M0 0h16v16H0z"/><path fill="#d8120b" d="M6 0h10v9H6z"/><path fill="#1b3a98" d="M0 10h5v6H0z"/><path fill="#f7c600" d="M14 13h2v3h-2z"/><path fill="#0b0b0c" d="M5 0h1v16H5zM0 9h16v1H0zM13 10h1v6h-1zM0 4h5v1H0zM14 12h2v1h-2z"/></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="#ffffff" d="M0 0h16v16H0z"/><path fill="#d8120b" d="M6 0h10v9H6z"/><path fill="#1b3a98" d="M0 10h5v6H0z"/><path fill="#f7c600" d="M14 13h2v3h-2z"/><path fill="#0b0b0c" d="M5 0h1v16H5zM0 9h16v1H0zM13 10h1v6h-1zM0 4h5v1H0zM14 12h2v1h-2z"/></svg>',
     );
 
   type Item = {
@@ -292,10 +293,10 @@ Wrap attachments in `Attachment.Group` to lay them out in a horizontally scrolla
     {
       name: 'workspace.png',
       meta: 'PNG · 820 KB',
-      src: image
+      src: image,
     },
     { name: 'customers.csv', meta: 'CSV · 18 KB', icon: TableIcon },
-    { name: 'renderer.tsx', meta: 'TSX · 12 KB', icon: FileCodeIcon }
+    { name: 'renderer.tsx', meta: 'TSX · 12 KB', icon: FileCodeIcon },
   ];
 </script>
 

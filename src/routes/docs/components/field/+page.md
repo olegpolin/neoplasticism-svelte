@@ -9,6 +9,7 @@ description: Combine labels, controls, and help text to compose accessible form 
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 ## Installation
@@ -100,7 +101,7 @@ The `Field` family is designed for composing accessible forms. A typical field i
     { label: 'Customer support', value: 'support' },
     { label: 'Human resources', value: 'hr' },
     { label: 'Finance', value: 'finance' },
-    { label: 'Operations', value: 'operations' }
+    { label: 'Operations', value: 'operations' },
   ];
 
   let value = $state('');

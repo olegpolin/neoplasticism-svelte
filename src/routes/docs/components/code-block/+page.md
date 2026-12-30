@@ -9,6 +9,7 @@ description: Displays code, terminal output and diffs with an optional header, l
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 `CodeBlock` displays code, terminal output, logs and diffs. It has a header with a title and actions, line numbers, wrapping, diff and highlighted lines, and a small size for tool output in a [Trace](/docs/components/trace).
@@ -52,7 +53,7 @@ To highlight, number or mark lines one by one, render a `CodeBlock.Line` for eac
 
   const lines = useHighlightedCode(
     () => code,
-    () => 'ts'
+    () => 'ts',
   );
 </script>
 
@@ -376,7 +377,7 @@ export async function complete(id: string) {
 
   const lines = useHighlightedCode(
     () => code,
-    () => 'ts'
+    () => 'ts',
   );
 </script>
 
@@ -459,7 +460,7 @@ Show several files with [Tabs](/docs/components/tabs), one `CodeBlock.Root` in e
 
 export async function load() {
   return { tasks: await db.task.findMany() }
-}`
+}`,
     },
     {
       id: 'styles',
@@ -469,28 +470,30 @@ export async function load() {
 
 :root {
   --radius: 0rem;
-}`
+}`,
     },
     {
       id: 'env',
       title: '.env',
       language: 'bash',
-      code: 'DATABASE_URL="file:local.db"'
-    }
+      code: 'DATABASE_URL="file:local.db"',
+    },
   ];
 
   const lines = files.map((file) =>
     useHighlightedCode(
       () => file.code,
-      () => file.language
-    )
+      () => file.language,
+    ),
   );
 </script>
 
 <Tabs.Root value="load" class="w-full max-w-lg">
   <Tabs.List>
     {#each files as file (file.id)}
-      <Tabs.Trigger value={file.id} class="max-sm:text-xs">{file.title.split('/').at(-1)}</Tabs.Trigger>
+      <Tabs.Trigger value={file.id} class="max-sm:text-xs">
+        {file.title.split('/').at(-1)}
+      </Tabs.Trigger>
     {/each}
   </Tabs.List>
   {#each files as file, fileIndex (file.id)}
@@ -531,7 +534,7 @@ export async function load() {
 
   const lines = useHighlightedCode(
     () => code,
-    () => 'json'
+    () => 'json',
   );
 </script>
 
@@ -577,7 +580,7 @@ Tests  \x1b[31m1 failed\x1b[39m | \x1b[32m13 passed\x1b[39m (14)`;
 
   const lines = useHighlightedCode(
     () => output,
-    () => 'ansi'
+    () => 'ansi',
   );
 </script>
 
@@ -616,7 +619,7 @@ const code = `export function add(a: number, b: number) {
 
 export async function load() {
   return {
-    lines: (await highlightCode(code, 'ts')) ?? code.split('\n')
+    lines: (await highlightCode(code, 'ts')) ?? code.split('\n'),
   };
 }
 ```
@@ -667,7 +670,7 @@ While the code streams, the hook tokenizes only the new lines, starting where th
   const done = $derived(length >= code.length);
   const lines = useHighlightedCode(
     () => code.slice(0, length),
-    () => 'ts'
+    () => 'ts',
   );
 
   function replay() {
@@ -722,7 +725,7 @@ The `code` component gets `incomplete`, which is `true` until the closing fence 
   const language = $derived(token.lang?.split(/\s/)[0] ?? '');
   const lines = useHighlightedCode(
     () => token.text,
-    () => language
+    () => language,
   );
 </script>
 
@@ -870,7 +873,7 @@ A row below the content, such as for a Show More button.
 ```ts
 const lines = useHighlightedCode(
   () => code,
-  () => language
+  () => language,
 );
 ```
 

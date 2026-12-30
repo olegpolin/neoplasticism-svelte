@@ -11,6 +11,7 @@ api: https://bits-ui.com/docs/components/separator#api-reference
 </script>
 
 ```svelte run src="./demo.svelte"
+
 ```
 
 A separator is a thin line inside one cell. The thick lines between cells come from the components themselves.
