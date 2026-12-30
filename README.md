@@ -4,7 +4,7 @@
 
 **[neoplasticism-svelte.flenze.com](https://neoplasticism-svelte.flenze.com)**
 
-[![The home page, a wall of components divided by black lines](static/showcase.png)](https://neoplasticism-svelte.flenze.com)
+[![The home page, a composition of planes divided by black lines](static/showcase.png)](https://neoplasticism-svelte.flenze.com)
 
 ## Usage
 
