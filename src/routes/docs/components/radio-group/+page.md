@@ -1,5 +1,6 @@
 ---
 title: Radio Group
+group: Forms
 description: A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time.
 doc: https://bits-ui.com/docs/components/radio-group
 api: https://bits-ui.com/docs/components/radio-group#api-reference
@@ -9,26 +10,7 @@ api: https://bits-ui.com/docs/components/radio-group#api-reference
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import * as RadioGroup from '#lib/components/ui/radio-group/index.js';
-  import { Label } from '#lib/components/ui/label/index.js';
-</script>
-
-<RadioGroup.Root value="comfortable" class="w-fit">
-  <div class="flex items-center gap-3">
-    <RadioGroup.Item value="default" id="r1" />
-    <Label for="r1">Default</Label>
-  </div>
-  <div class="flex items-center gap-3">
-    <RadioGroup.Item value="comfortable" id="r2" />
-    <Label for="r2">Comfortable</Label>
-  </div>
-  <div class="flex items-center gap-3">
-    <RadioGroup.Item value="compact" id="r3" />
-    <Label for="r3">Compact</Label>
-  </div>
-</RadioGroup.Root>
+```svelte run src="./demo.svelte"
 ```
 
 ## Installation

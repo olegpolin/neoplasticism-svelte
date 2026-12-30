@@ -27,8 +27,7 @@
     Skip to content
   </a>
 
-  <!-- The width of every page. Header, page and footer each draw their own sides and bottom line. -->
-  <div class="mx-auto flex min-h-svh max-w-420 flex-col px-4 md:px-6 xl:px-10">
+  <div class="mx-auto flex min-h-svh max-w-400 flex-col px-3 md:px-6 xl:px-10">
     <SiteHeader />
     <main id="content" class="flex flex-1 flex-col">
       {@render children()}

@@ -1,5 +1,6 @@
 ---
 title: Switch
+group: Forms
 description: A control that allows the user to toggle between checked and not checked.
 doc: https://bits-ui.com/docs/components/switch
 api: https://bits-ui.com/docs/components/switch#api-reference
@@ -9,16 +10,7 @@ api: https://bits-ui.com/docs/components/switch#api-reference
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import { Label } from '#lib/components/ui/label/index.js';
-  import { Switch } from '#lib/components/ui/switch/index.js';
-</script>
-
-<div class="flex items-center gap-3">
-  <Switch id="airplane-mode" />
-  <Label for="airplane-mode">Airplane mode</Label>
-</div>
+```svelte run src="./demo.svelte"
 ```
 
 ## Installation

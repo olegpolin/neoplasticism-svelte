@@ -1,5 +1,6 @@
 ---
 title: Toggle
+group: Actions
 description: A two-state button that can be either on or off.
 doc: https://bits-ui.com/docs/components/toggle
 api: https://bits-ui.com/docs/components/toggle#api-reference
@@ -9,16 +10,7 @@ api: https://bits-ui.com/docs/components/toggle#api-reference
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import BookmarkIcon from '@lucide/svelte/icons/bookmark';
-  import { Toggle } from '#lib/components/ui/toggle/index.js';
-</script>
-
-<Toggle aria-label="Toggle bookmark" variant="outline" pressed>
-  <BookmarkIcon class="group-aria-pressed/toggle:fill-current" />
-  Bookmark
-</Toggle>
+```svelte run src="./demo.svelte"
 ```
 
 ## Installation

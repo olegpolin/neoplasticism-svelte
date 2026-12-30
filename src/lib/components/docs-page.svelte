@@ -7,6 +7,7 @@
   import type { Snippet } from 'svelte';
   import type { PluginData } from 'mdsvex';
   import { page } from '$app/state';
+  import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
   import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right';
   import DocsToc from '#lib/components/docs-toc.svelte';
@@ -34,7 +35,9 @@
 
   const pages = docsNav.flatMap((group) => group.items);
   const path = $derived(page.url.pathname);
-  const next = $derived(pages[pages.findIndex(({ href }) => href === path) + 1]);
+  const index = $derived(pages.findIndex(({ href }) => href === path));
+  const previous = $derived(pages[index - 1]);
+  const next = $derived(pages[index + 1]);
   const isGuide = $derived(!path.startsWith('/docs/components'));
   // These pages are recipes made of other components.
   const component = $derived(
@@ -42,53 +45,84 @@
   );
   const headings = $derived(plugin_data?.toc?.headings ?? []);
   const links = $derived([
-    { title: 'Docs', href: doc },
+    { title: 'Library docs', href: doc },
     { title: 'API reference', href: api },
     {
       title: 'Source',
       href: component && `${siteConfig.github}/tree/main/src/lib/registry/ui/${component}`,
     },
-    { title: 'Edit this page', href: `${siteConfig.github}/edit/main/src/routes${path}/+page.md` },
   ]);
+  const edit = $derived(`${siteConfig.github}/edit/main/src/routes${path}/+page.md`);
 </script>
 
 <Seo {title} {description} />
 
-<article class="flex min-w-0 flex-col gap-0.75 xl:col-span-2">
-  <header class={['p-6', isGuide ? 'tone-primary' : 'tone-destructive']}>
-    <h1 class="text-4xl font-medium">{title}</h1>
-    <p class="mt-2 max-w-xl text-lg/6 text-pretty">{description}</p>
-  </header>
+{#snippet link(title: string, href: string)}
+  <a
+    {href}
+    target="_blank"
+    class="flex min-h-8 w-fit items-center gap-1.5 underline-offset-4 hover:underline hover:decoration-2"
+  >
+    {title}
+    <ArrowUpRightIcon class="size-4" />
+  </a>
+{/snippet}
+
+<header
+  class={[
+    'flex flex-col justify-end px-6 pt-14 pb-8 lg:col-start-2 lg:row-start-1 lg:min-h-72 lg:px-10',
+    isGuide ? 'tone-primary' : 'tone-destructive',
+  ]}
+>
+  <h1 class="text-5xl/none font-medium tracking-tighter text-balance sm:text-8xl/[0.9]">{title}</h1>
+  <p class="mt-5 max-w-2xl text-xl/7 text-pretty">{description}</p>
+</header>
+<div class="flex flex-col lg:col-start-2 xl:col-start-3 xl:row-start-1">
+  <ul
+    class="flex flex-1 flex-wrap gap-x-6 bg-background px-6 py-3 lg:px-10 xl:flex-col xl:justify-end xl:px-6 xl:py-5"
+  >
+    {#each links as { title, href } (title)}
+      {#if href}<li>{@render link(title, href)}</li>{/if}
+    {/each}
+    <li class="xl:hidden">{@render link('Edit this page', edit)}</li>
+  </ul>
+  <!-- The shortest line is the heaviest. -->
+  <div class="flex h-16 items-center border-t-9 tone-accent px-6 max-xl:hidden">
+    {@render link('Edit this page', edit)}
+  </div>
+</div>
+<article class="flex min-w-0 flex-col gap-0.75 lg:col-start-2 xl:row-span-2 xl:row-start-2">
   <div class="typeset flex-1 bg-card">
     {@render children()}
   </div>
-</article>
-<aside class="bg-card">
-  <div
-    class="flex flex-col gap-0.75 bg-border xl:sticky xl:top-14.75 xl:h-[calc(100svh-3.6875rem)]"
-  >
-    <DocsToc {headings} />
-    {#each links as { title, href } (title)}
-      {#if href}
-        <Button variant="outline" size="cell" class="flex-none" {href} target="_blank">
-          {title}
-          <ArrowUpRightIcon />
-        </Button>
-      {/if}
-    {/each}
+  <nav aria-label="Previous and next page" class="grid gap-0.75 sm:grid-cols-2">
+    {#if previous}
+      <Button
+        variant="outline"
+        size="cell"
+        class="h-32 flex-col items-start p-6 text-2xl lg:px-10"
+        href={previous.href}
+      >
+        <span class="flex items-center gap-2 text-sm"><ArrowLeftIcon /> Previous</span>
+        {previous.title}
+      </Button>
+    {:else}
+      <div class="bg-card max-sm:hidden"></div>
+    {/if}
     {#if next}
       <Button
-        variant={isGuide ? 'destructive' : 'default'}
         size="cell"
-        class="h-40 min-h-28 flex-initial flex-col items-start p-6"
+        class="h-32 flex-col items-stretch p-6 text-2xl lg:px-10"
         href={next.href}
       >
-        Next
-        <span class="flex w-full items-center justify-between text-2xl">
-          {next.title}
-          <ArrowRightIcon />
-        </span>
+        <span class="flex items-center justify-between text-sm">Next <ArrowRightIcon /></span>
+        {next.title}
       </Button>
+    {:else}
+      <div class="bg-tint max-sm:hidden"></div>
     {/if}
-  </div>
+  </nav>
+</article>
+<aside class="bg-card max-xl:hidden xl:col-start-3 xl:row-span-2 xl:row-start-2">
+  <DocsToc {headings} />
 </aside>

@@ -1,5 +1,6 @@
 ---
 title: Kbd
+group: Actions
 description: Used to display textual user input from keyboard.
 ---
 
@@ -7,24 +8,7 @@ description: Used to display textual user input from keyboard.
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import * as Kbd from '#lib/components/ui/kbd/index.js';
-</script>
-
-<div class="flex flex-col items-center gap-4">
-  <Kbd.Group>
-    <Kbd.Root>⌘</Kbd.Root>
-    <Kbd.Root>⇧</Kbd.Root>
-    <Kbd.Root>⌥</Kbd.Root>
-    <Kbd.Root>⌃</Kbd.Root>
-  </Kbd.Group>
-  <Kbd.Group>
-    <Kbd.Root>Ctrl</Kbd.Root>
-    <span>+</span>
-    <Kbd.Root>B</Kbd.Root>
-  </Kbd.Group>
-</div>
+```svelte run src="./demo.svelte"
 ```
 
 ## Installation

@@ -2,7 +2,6 @@
   import type { Component } from 'svelte';
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
   import PlusIcon from '@lucide/svelte/icons/plus';
-  import CopyButton from '#lib/components/copy-button.svelte';
   import InstallCommand from '#lib/components/install-command.svelte';
   import Seo from '#lib/components/seo.svelte';
   import { Button } from '#lib/components/ui/button/index.js';
@@ -21,57 +20,63 @@
     eager: true,
   });
 
-  // Every other chart takes one column.
-  const widths: Record<string, string> = {
-    'chart-area': 'md:col-span-2',
-    'chart-line': 'md:col-span-2',
-    'chart-heatmap': 'md:col-span-2',
-    'chart-bar-stacked': 'md:col-span-2 xl:col-span-3',
-  };
-
-  const colors = [
-    { name: 'chart-1', class: 'bg-chart-1' },
-    { name: 'chart-2', class: 'bg-chart-2' },
-    { name: 'chart-3', class: 'bg-chart-3' },
-    { name: 'chart-4', class: 'bg-chart-4' },
-    { name: 'chart-5', class: 'bg-chart-5' },
+  const links = [
+    { title: 'How to use them', href: '/docs/components/chart' },
+    { title: 'Change the colors', href: '/docs/theming' },
   ];
+
+  const wide = ['chart-area', 'chart-bar-stacked'];
 </script>
 
 <Seo title="Charts" {description} />
 
-<div class="grid flex-1 gap-0.75 border-x-3 border-b-3 bg-border md:grid-cols-2 xl:grid-cols-4">
-  <header
-    class="grid grid-cols-[1fr_2fr] grid-rows-[1fr_auto_auto] gap-0.75 sm:grid-cols-2 md:col-span-2"
+<div
+  class="grid gap-0.75 bg-border lg:grid-cols-[minmax(0,1fr)_27%_11.5%] lg:grid-rows-[15rem_auto]"
+>
+  <h1
+    class="flex items-end bg-card p-6 pt-20 text-[4rem]/none font-medium tracking-tighter sm:text-8xl/none lg:p-8 xl:text-9xl/[0.9]"
   >
-    <h1
-      class="col-span-2 flex items-end bg-card p-6 text-7xl/none font-medium tracking-tighter sm:text-8xl/none"
-    >
-      Charts
-    </h1>
-    <div class="tone-destructive"></div>
-    <p class="bg-card p-6 text-lg/7 text-pretty">{description}</p>
-    <Button size="cell" href="/docs/components/chart" class="col-span-2">
-      Read the docs <ArrowRightIcon />
-    </Button>
-  </header>
+    Charts
+  </h1>
+  <p class="flex items-end tone-accent p-6 text-xl/8 text-pretty lg:col-span-2 lg:p-8">
+    {description}
+  </p>
+  <div class="flex flex-wrap items-center gap-x-6 bg-tint px-6 py-2 lg:px-8">
+    {#each links as { title, href } (href)}
+      <a
+        {href}
+        class="flex min-h-10 items-center gap-2 underline-offset-4 hover:underline hover:decoration-2"
+      >
+        {title}
+        <ArrowRightIcon class="size-4" />
+      </a>
+    {/each}
+  </div>
+  <div class="bg-card max-lg:hidden"></div>
+  <!-- The shortest line is the heaviest. -->
+  <Button size="cell" class="border-l-6 border-border px-4 text-lg max-lg:hidden" href="/blocks">
+    Blocks <ArrowRightIcon class="size-5" />
+  </Button>
+</div>
 
+<div class="grid grid-cols-1 gap-x-8 gap-y-12 py-12 md:grid-cols-2 lg:py-16">
   {#each data.charts as { name, title, description, path } (name)}
     {const Chart = $derived(components[`/${path}`])}
-    <section
-      aria-label={title}
-      class={[
-        'flex min-w-0 flex-col gap-0.75 *:data-[slot=card]:grow *:data-[slot=card]:border-0',
-        widths[name],
-      ]}
-    >
-      <Chart />
+    <section class={['flex min-w-0 flex-col', wide.includes(name) && 'md:col-span-2']}>
+      <h2 class="sr-only">{title}</h2>
+      <div class="grid grow"><Chart /></div>
       <Dialog.Root>
         <Dialog.Trigger>
           {#snippet child({ props })}
-            <Button {...props} variant="outline" size="cell" class="flex-none">
-              <span>Get the code <span class="sr-only">of {title}</span></span>
-              <PlusIcon />
+            <!-- Shares the last line of the card. -->
+            <Button
+              {...props}
+              variant="outline"
+              size="cell"
+              class="flex-none border-3 border-t-0 border-border"
+            >
+              {title}
+              <span class="flex items-center gap-2 font-normal">Get the code <PlusIcon /></span>
             </Button>
           {/snippet}
         </Dialog.Trigger>
@@ -86,37 +91,17 @@
             <!-- Keeps the dialog from growing once the code is there. -->
             <div class="h-svh bg-card"></div>
           {:then { code, lines }}
-            <div class="flex min-w-0 gap-0.75">
-              <CodeBlock.Root class="border-0">
-                <CodeBlock.Content class="[tab-size:2]">
-                  {#each lines as line, i (i)}
-                    <CodeBlock.Line code={line} />
-                  {/each}
-                </CodeBlock.Content>
-              </CodeBlock.Root>
-              <CopyButton text={code} />
-            </div>
+            <CodeBlock.Root class="border-0">
+              <CodeBlock.Actions><CodeBlock.CopyButton value={code} /></CodeBlock.Actions>
+              <CodeBlock.Content class="[tab-size:2]">
+                {#each lines as line, i (i)}
+                  <CodeBlock.Line code={line} />
+                {/each}
+              </CodeBlock.Content>
+            </CodeBlock.Root>
           {/await}
         </Dialog.Content>
       </Dialog.Root>
     </section>
   {/each}
-
-  <section aria-labelledby="colors" class="flex flex-col gap-0.75 md:col-span-2 xl:col-span-1">
-    <div class="bg-card p-6">
-      <h2 id="colors" class="text-lg/6 font-medium">Colors</h2>
-      <p class="mt-1 text-sm text-muted-foreground">Change five variables, change every chart.</p>
-    </div>
-    <ul class="grid grow auto-rows-fr gap-0.75">
-      {#each colors as color (color.name)}
-        <li class="grid min-h-14 grid-cols-[1fr_2fr] gap-0.75 md:max-xl:grid-cols-2">
-          <span class={color.class}></span>
-          <span class="flex items-center bg-card px-6 font-mono text-xs">--{color.name}</span>
-        </li>
-      {/each}
-    </ul>
-    <Button variant="outline" size="cell" class="flex-none" href="/docs/theming">
-      Theming <ArrowRightIcon />
-    </Button>
-  </section>
 </div>

@@ -1,7 +1,10 @@
 <script lang="ts">
   import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right';
   import MinusIcon from '@lucide/svelte/icons/minus';
+  import MonitorIcon from '@lucide/svelte/icons/monitor';
   import PlusIcon from '@lucide/svelte/icons/plus';
+  import SmartphoneIcon from '@lucide/svelte/icons/smartphone';
+  import TabletIcon from '@lucide/svelte/icons/tablet';
   import InstallCommand from '#lib/components/install-command.svelte';
   import { Button } from '#lib/components/ui/button/index.js';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
@@ -15,71 +18,77 @@
     files,
   }: { name: string; title: string; description: string; files: string[] } = $props();
 
-  const widths = { Desktop: '100%', Tablet: '768px', Phone: '375px' };
-  let viewport = $state<keyof typeof widths>('Desktop');
+  const viewports = [
+    { width: '100%', label: 'Desktop', Icon: MonitorIcon },
+    { width: '768px', label: 'Tablet', Icon: TabletIcon },
+    { width: '375px', label: 'Phone', Icon: SmartphoneIcon },
+  ];
+  let width = $state('100%');
   let expanded = $state(false);
 </script>
 
-<section aria-labelledby={name} class="grid grid-cols-1 gap-0.75 lg:grid-cols-2">
-  <div class="bg-card p-6">
-    <h2 id={name} class="scroll-mt-4 text-4xl font-medium tracking-tight">{title}</h2>
-    <p class="mt-2 max-w-md text-lg/6 text-pretty">{description}</p>
-  </div>
-  <div class="flex min-w-0 flex-col gap-0.75">
-    <div class="grid gap-0.75 lg:grid-cols-2">
+<section aria-labelledby={name} class="grid grid-cols-1 gap-0.75 border-3 bg-border">
+  <div class="grid gap-0.75 lg:grid-cols-[minmax(0,1fr)_calc(17rem-3px)]">
+    <div class="bg-card p-6">
+      <h2 id={name} class="scroll-mt-12 text-3xl font-medium tracking-tight">{title}</h2>
+      <p class="mt-1 text-lg/7 text-pretty">{description}</p>
+    </div>
+    <div class="flex flex-col gap-0.75">
       <ToggleGroup.Root
         type="single"
-        bind:value={() => viewport, (value) => (viewport = value || viewport)}
+        bind:value={() => width, (value) => (width = value || width)}
         spacing={0.75}
         aria-label="Width of the preview"
-        class="w-full max-lg:hidden"
+        class="w-full flex-1 max-lg:hidden"
       >
-        {#each Object.keys(widths) as value (value)}
+        {#each viewports as { width, label, Icon } (width)}
           <ToggleGroup.Item
-            {value}
-            class="h-14 flex-1 border-0 bg-card hover:bg-muted focus-visible:-outline-offset-6 focus-visible:outline-current"
+            value={width}
+            aria-label={label}
+            title={label}
+            class="h-full min-h-14 flex-1 border-0 bg-card hover:bg-muted focus-visible:-outline-offset-6 focus-visible:outline-current"
           >
-            {value}
+            <Icon />
           </ToggleGroup.Item>
         {/each}
       </ToggleGroup.Root>
       <Button variant="outline" size="cell" href="/view/{name}" target="_blank">
-        Open full screen <ArrowUpRightIcon />
+        <span>Open full screen <span class="sr-only">{title}</span></span>
+        <ArrowUpRightIcon />
       </Button>
     </div>
-    <InstallCommand {name} />
   </div>
-  <div class="flex gap-0.75 lg:col-span-2">
+  <div class="flex gap-0.75">
     <iframe
       src="/view/{name}"
       title="{title} preview"
       loading="lazy"
       class="h-225 max-w-full bg-background"
-      style:width={widths[viewport]}
+      style:width
     ></iframe>
-    {#if viewport !== 'Desktop'}
-      <div class="flex-1 bg-background"></div>
+    {#if width !== '100%'}
+      <div class="flex-1 bg-tint"></div>
     {/if}
   </div>
+  <InstallCommand {name} />
   <Button
     variant="outline"
     size="cell"
-    class="lg:col-span-2"
     aria-expanded={expanded}
     onclick={() => (expanded = !expanded)}
   >
-    View code
+    <span>View code <span class="sr-only">of {title}</span></span>
     {#if expanded}<MinusIcon />{:else}<PlusIcon />{/if}
   </Button>
   {#if expanded}
     {#each files as path (path)}
       {#await loadSource(path) then { code, lines }}
-        <CodeBlock.Root class="border-0 lg:col-span-2">
+        <CodeBlock.Root class="border-0">
           <CodeBlock.Header>
             <CodeBlock.Title>{path.split('/').slice(-2).join('/')}</CodeBlock.Title>
             <CodeBlock.Actions><CodeBlock.CopyButton value={code} /></CodeBlock.Actions>
           </CodeBlock.Header>
-          <CodeBlock.Content class="max-h-120">
+          <CodeBlock.Content class="max-h-120 [tab-size:2]">
             {#each lines as line, i (i)}
               <CodeBlock.Line code={line} />
             {/each}

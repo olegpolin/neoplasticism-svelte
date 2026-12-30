@@ -1,5 +1,6 @@
 ---
 title: Carousel
+group: Content
 description: A carousel with motion and swipe built using Embla.
 doc: https://www.embla-carousel.com/docs/v8/get-started/svelte
 api: https://www.embla-carousel.com/docs/v8/api
@@ -9,26 +10,7 @@ api: https://www.embla-carousel.com/docs/v8/api
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import * as Carousel from '#lib/components/ui/carousel/index.js';
-
-  const tones = ['tone-primary', 'bg-card', 'tone-accent', 'bg-card', 'tone-destructive'];
-</script>
-
-<Carousel.Root class="w-full max-w-48 sm:max-w-xs">
-  <Carousel.Content>
-    {#each tones as tone, i (i)}
-      <Carousel.Item>
-        <div class="flex aspect-square items-end border-3 p-6 text-4xl font-medium {tone}">
-          {i + 1}
-        </div>
-      </Carousel.Item>
-    {/each}
-  </Carousel.Content>
-  <Carousel.Previous />
-  <Carousel.Next />
-</Carousel.Root>
+```svelte run src="./demo.svelte"
 ```
 
 ## About

@@ -1,5 +1,6 @@
 ---
 title: Skeleton
+group: Feedback
 description: Use to show a placeholder while content is loading.
 ---
 
@@ -7,18 +8,7 @@ description: Use to show a placeholder while content is loading.
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import { Skeleton } from '#lib/components/ui/skeleton/index.js';
-</script>
-
-<div class="flex items-center gap-4">
-  <Skeleton class="size-12" />
-  <div class="flex flex-col gap-2">
-    <Skeleton class="h-4 w-40 sm:w-60" />
-    <Skeleton class="h-4 w-32 sm:w-48" />
-  </div>
-</div>
+```svelte run src="./demo.svelte"
 ```
 
 ## Installation

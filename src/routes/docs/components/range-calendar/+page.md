@@ -1,5 +1,6 @@
 ---
 title: Range Calendar
+group: Forms
 description: A calendar component that allows users to select a range of dates.
 doc: https://bits-ui.com/docs/components/range-calendar
 api: https://bits-ui.com/docs/components/range-calendar#api-reference
@@ -9,21 +10,7 @@ api: https://bits-ui.com/docs/components/range-calendar#api-reference
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import { getLocalTimeZone, today } from '@internationalized/date';
-  import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js';
-
-  const start = today(getLocalTimeZone());
-  const end = start.add({ days: 7 });
-
-  let value = $state({
-    start,
-    end
-  });
-</script>
-
-<RangeCalendar bind:value class="border-3" />
+```svelte run src="./demo.svelte"
 ```
 
 ## Installation

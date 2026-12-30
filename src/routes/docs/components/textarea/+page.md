@@ -1,5 +1,6 @@
 ---
 title: Textarea
+group: Forms
 description: Displays a form textarea or a component that looks like a textarea.
 ---
 
@@ -7,12 +8,7 @@ description: Displays a form textarea or a component that looks like a textarea.
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import { Textarea } from '#lib/components/ui/textarea/index.js';
-</script>
-
-<Textarea placeholder="Type your message here." />
+```svelte run src="./demo.svelte"
 ```
 
 ## Installation

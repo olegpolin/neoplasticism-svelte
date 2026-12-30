@@ -1,41 +1,40 @@
 <script lang="ts" module>
-  const runners = { pnpm: 'pnpm dlx', npm: 'npx', yarn: 'yarn dlx', bun: 'bun x' };
+  const runners = { npm: 'npx', pnpm: 'pnpm dlx', yarn: 'yarn dlx', bun: 'bun x' };
 
   // Shared, so the choice is kept while navigating.
-  let packageManager = $state('npm');
+  let packageManager = $state<keyof typeof runners>('npm');
 </script>
 
 <script lang="ts">
-  import CopyButton from '#lib/components/copy-button.svelte';
   import { siteConfig } from '#lib/config.js';
+  import { CopyButton } from '#lib/components/ui/code-block/index.js';
   import * as Tabs from '#lib/components/ui/tabs/index.js';
 
   let { name }: { name: string } = $props();
 
+  const command = $derived(`${runners[packageManager]} shadcn-svelte@latest add`);
   const url = $derived(`${siteConfig.url}/r/${name}.json`);
 </script>
 
-<Tabs.Root
-  bind:value={packageManager}
-  data-slot="install-command"
-  class="cell flex flex-col gap-0.75 bg-border"
->
-  <Tabs.List class="grid grid-cols-4 gap-0.75 self-stretch border-0 bg-border *:h-14">
-    {#each Object.keys(runners) as manager (manager)}
-      <Tabs.Trigger value={manager}>
-        {manager}
-      </Tabs.Trigger>
-    {/each}
-  </Tabs.List>
-  {#each Object.entries(runners) as [manager, runner] (manager)}
-    {const command = $derived(`${runner} shadcn-svelte@latest add`)}
-    <Tabs.Content value={manager} class="flex gap-0.75">
+<div class="cell flex bg-card">
+  <Tabs.Root bind:value={packageManager} class="min-w-0 flex-1 gap-0">
+    <Tabs.List variant="line" aria-label="Package manager" class="px-6 pt-1.5">
+      {#each Object.keys(runners) as manager (manager)}
+        <Tabs.Trigger value={manager}>{manager}</Tabs.Trigger>
+      {/each}
+    </Tabs.List>
+    <Tabs.Content value={packageManager}>
       <!-- The URL moves to its own line before it breaks. -->
-      <pre
-        class="min-w-0 flex-1 bg-card px-6 py-4 font-mono text-xs/6 wrap-anywhere whitespace-pre-wrap">{command} <span
+      <pre class="px-6 py-4 font-mono text-xs/6 wrap-anywhere whitespace-pre-wrap">{command} <span
           class="inline-block">{url}</span
         ></pre>
-      <CopyButton text="{command} {url}" />
     </Tabs.Content>
-  {/each}
-</Tabs.Root>
+  </Tabs.Root>
+  <CopyButton
+    value="{command} {url}"
+    aria-label="Copy command"
+    variant="default"
+    size="cell"
+    class="w-12 flex-none justify-center border-s-3 border-border px-0 sm:w-14"
+  />
+</div>

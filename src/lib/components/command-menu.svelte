@@ -32,8 +32,8 @@
 
 <Command.Dialog bind:open title="Search docs" description="Find a page and open it.">
   <Command.Input placeholder="Search docs" />
+  <div role="status"><Command.Empty>No results found.</Command.Empty></div>
   <Command.List>
-    <Command.Empty>No results found.</Command.Empty>
     {#each docsNav as group (group.title)}
       <Command.Group heading={group.title}>
         {#each group.items as { title, href } (href)}

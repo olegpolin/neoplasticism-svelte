@@ -2,8 +2,8 @@
   import type { Component, Snippet } from 'svelte';
   import MinusIcon from '@lucide/svelte/icons/minus';
   import PlusIcon from '@lucide/svelte/icons/plus';
-  import CopyButton from '#lib/components/copy-button.svelte';
   import { Button } from '#lib/components/ui/button/index.js';
+  import { CopyButton } from '#lib/components/ui/code-block/index.js';
 
   // Replaces every markdown code block. A block marked `run` also passes itself as `module`.
   let {
@@ -18,35 +18,35 @@
   let expanded = $state(false);
 </script>
 
+{#snippet source()}
+  <div class="flex">
+    <div class="min-w-0 flex-1">
+      {#if title}
+        <p class="px-6 pt-4 font-mono text-xs text-muted-foreground">{title}</p>
+      {/if}
+      {@render children()}
+    </div>
+    <CopyButton value={code} class="m-3" />
+  </div>
+{/snippet}
+
 {#if Demo}
-  <div data-slot="component-preview" class="cell">
-    <div class="flex min-h-72 items-center justify-center bg-background p-6 sm:p-10">
+  <div data-slot="component-preview" class="cell flex flex-col gap-0.75 bg-border">
+    <div class="flex min-h-72 items-center justify-center bg-background p-4 sm:p-10">
       <Demo />
     </div>
-    <div class="flex flex-col gap-0.75 border-t-3 bg-border">
-      <div class="flex gap-0.75">
-        <Button
-          variant="outline"
-          size="cell"
-          aria-expanded={expanded}
-          onclick={() => (expanded = !expanded)}
-        >
-          View code
-          {#if expanded}<MinusIcon />{:else}<PlusIcon />{/if}
-        </Button>
-        <CopyButton text={code} />
-      </div>
-      {#if expanded}{@render children()}{/if}
-    </div>
+    <Button
+      variant="outline"
+      size="cell"
+      class="flex-none"
+      aria-expanded={expanded}
+      onclick={() => (expanded = !expanded)}
+    >
+      View code
+      {#if expanded}<MinusIcon />{:else}<PlusIcon />{/if}
+    </Button>
+    {#if expanded}<div class="bg-card">{@render source()}</div>{/if}
   </div>
 {:else}
-  <figure data-slot="code-block" class="cell">
-    {#if title}
-      <figcaption class="border-b-3 px-6 py-3 font-mono text-xs">{title}</figcaption>
-    {/if}
-    <div class="flex gap-0.75 bg-border">
-      {@render children()}
-      <CopyButton text={code} />
-    </div>
-  </figure>
+  <div data-slot="code-block" class="cell bg-tint">{@render source()}</div>
 {/if}

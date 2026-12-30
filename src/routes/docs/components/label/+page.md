@@ -1,5 +1,6 @@
 ---
 title: Label
+group: Forms
 description: Renders an accessible label associated with controls.
 doc: https://bits-ui.com/docs/components/label
 api: https://bits-ui.com/docs/components/label#api-reference
@@ -9,16 +10,7 @@ api: https://bits-ui.com/docs/components/label#api-reference
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import { Checkbox } from '#lib/components/ui/checkbox/index.js';
-  import { Label } from '#lib/components/ui/label/index.js';
-</script>
-
-<div class="flex items-center gap-3">
-  <Checkbox id="terms" />
-  <Label for="terms">Accept terms and conditions</Label>
-</div>
+```svelte run src="./demo.svelte"
 ```
 
 > For form fields, use the [Field](/docs/components/field) component which includes built-in label, description, and error handling.

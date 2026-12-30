@@ -1,4 +1,5 @@
 <script lang="ts">
+  import favicon from '#lib/assets/favicon.svg';
   import CommandMenu from '#lib/components/command-menu.svelte';
   import MobileNav from '#lib/components/mobile-nav.svelte';
   import ModeSwitcher from '#lib/components/mode-switcher.svelte';
@@ -11,12 +12,18 @@
 </script>
 
 <header
-  class="sticky top-0 z-40 flex gap-0.75 border-x-3 border-b-3 bg-border lg:grid lg:grid-cols-3 xl:grid-cols-4"
+  class="sticky top-0 z-40 flex gap-0.75 border-b-3 bg-border lg:grid lg:grid-cols-[16rem_1fr_auto] xl:grid-cols-[16rem_1fr_17rem]"
 >
-  <Button variant="outline" size="cell" class="min-w-0 text-base max-[22rem]:px-3 max-[22rem]:leading-5 max-[22rem]:whitespace-normal sm:text-lg" href="/">
+  <Button
+    variant="outline"
+    size="cell"
+    class="min-w-0 justify-start gap-2.5 text-base max-[22rem]:px-4 max-[22rem]:leading-5 max-[22rem]:whitespace-normal"
+    href="/"
+  >
+    <img src={favicon} alt="" class="size-5 max-[24rem]:hidden" />
     {siteConfig.name}
   </Button>
-  <nav aria-label="Main" class="hidden bg-card lg:col-span-2 lg:col-start-2 lg:row-start-1 lg:flex">
+  <nav aria-label="Main" class="hidden bg-card lg:flex">
     {#each mainNav as item (item.href)}
       <!-- The lines beside the current page belong to it and to the link before it. -->
       <Button
@@ -30,9 +37,7 @@
       </Button>
     {/each}
   </nav>
-  <div
-    class="flex gap-0.75 bg-border lg:row-start-1 lg:max-xl:col-start-3 lg:max-xl:justify-self-end lg:max-xl:border-l-3 xl:col-start-4"
-  >
+  <div class="flex gap-0.75">
     <CommandMenu />
     <Button
       variant="outline"

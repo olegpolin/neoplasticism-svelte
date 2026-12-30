@@ -1,5 +1,6 @@
 ---
 title: Input OTP
+group: Forms
 description: Accessible one-time password component with copy-paste functionality.
 doc: https://bits-ui.com/docs/components/pin-input
 api: https://bits-ui.com/docs/components/pin-input#api-reference
@@ -9,22 +10,7 @@ api: https://bits-ui.com/docs/components/pin-input#api-reference
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import * as InputOTP from '#lib/components/ui/input-otp/index.js';
-
-  let value = $state('123456');
-</script>
-
-<InputOTP.Root aria-label="One-time password" maxlength={6} bind:value>
-  {#snippet children({ cells })}
-    <InputOTP.Group>
-      {#each cells as cell (cell)}
-        <InputOTP.Slot {cell} />
-      {/each}
-    </InputOTP.Group>
-  {/snippet}
-</InputOTP.Root>
+```svelte run src="./demo.svelte"
 ```
 
 ## About

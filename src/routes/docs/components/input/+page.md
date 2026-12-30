@@ -1,5 +1,6 @@
 ---
 title: Input
+group: Forms
 description: A text input component for forms and user data entry with built-in styling and accessibility features.
 ---
 
@@ -7,17 +8,7 @@ description: A text input component for forms and user data entry with built-in 
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import * as Field from '#lib/components/ui/field/index.js';
-  import { Input } from '#lib/components/ui/input/index.js';
-</script>
-
-<Field.Field>
-  <Field.Label for="input-demo-api-key">API key</Field.Label>
-  <Input id="input-demo-api-key" type="password" placeholder="sk-..." />
-  <Field.Description>Your API key is encrypted and stored securely.</Field.Description>
-</Field.Field>
+```svelte run src="./demo.svelte"
 ```
 
 ## Installation

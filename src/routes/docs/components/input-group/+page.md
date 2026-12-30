@@ -1,5 +1,6 @@
 ---
 title: Input Group
+group: Forms
 description: Add addons, buttons, and helper content to inputs.
 ---
 
@@ -7,19 +8,7 @@ description: Add addons, buttons, and helper content to inputs.
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import SearchIcon from '@lucide/svelte/icons/search';
-  import * as InputGroup from '#lib/components/ui/input-group/index.js';
-</script>
-
-<InputGroup.Root class="max-w-xs">
-  <InputGroup.Input placeholder="Search..." />
-  <InputGroup.Addon>
-    <SearchIcon />
-  </InputGroup.Addon>
-  <InputGroup.Addon align="inline-end">12 results</InputGroup.Addon>
-</InputGroup.Root>
+```svelte run src="./demo.svelte"
 ```
 
 ## Installation

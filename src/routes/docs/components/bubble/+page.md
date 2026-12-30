@@ -1,5 +1,6 @@
 ---
 title: Bubble
+group: Chat
 description: Displays conversational content in a message bubble. Supports variants, alignment, grouping, reactions, and collapsible content.
 ---
 
@@ -10,43 +11,7 @@ description: Displays conversational content in a message bubble. Supports varia
 
 <Toaster />
 
-```svelte run
-<script lang="ts">
-  import * as Bubble from '#lib/components/ui/bubble/index.js';
-</script>
-
-<div class="flex w-full max-w-sm flex-col gap-8">
-  <Bubble.Root align="end">
-    <Bubble.Content>Hey there! What's up?</Bubble.Content>
-  </Bubble.Root>
-  <Bubble.Group>
-    <Bubble.Root variant="outline">
-      <Bubble.Content>Hey! Want to see chat bubbles?</Bubble.Content>
-    </Bubble.Root>
-    <Bubble.Root variant="outline">
-      <Bubble.Content>
-        I can group messages, switch sides, and keep the whole thread easy to scan.
-      </Bubble.Content>
-      <Bubble.Reactions role="img" aria-label="Reaction: thumbs up">
-        <span>👍</span>
-      </Bubble.Reactions>
-    </Bubble.Root>
-  </Bubble.Group>
-  <Bubble.Root align="end">
-    <Bubble.Content>Sure. Hit me with your best demo.</Bubble.Content>
-  </Bubble.Root>
-  <Bubble.Root variant="outline">
-    <Bubble.Content>
-      Yes. You are reading a demo that is demoing itself. Very meta. Very on-brand.
-    </Bubble.Content>
-    <Bubble.Reactions role="img" aria-label="Reactions: thumbs up, fire, eyes, and 2 more">
-      <span>👍</span>
-      <span>🔥</span>
-      <span>👀</span>
-      <span>+2</span>
-    </Bubble.Reactions>
-  </Bubble.Root>
-</div>
+```svelte run src="./demo.svelte"
 ```
 
 The `Bubble` component displays framed conversational content. Use it for chat text, short structured output, quoted replies, suggestions, and reactions.

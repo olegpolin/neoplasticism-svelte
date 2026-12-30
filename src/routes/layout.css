@@ -133,6 +133,11 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* A second white with a little blue, for the planes of this site. */
+@theme inline {
+  --color-tint: color-mix(in srgb, var(--primary) 6%, var(--muted));
+}
+
 /* A cell of pure color. Muted text and focus rings inside it take the color of its text. */
 @utility tone-primary {
   background-color: var(--primary);
@@ -180,7 +185,7 @@
 
 /* Code in the markdown pages. Everything not listed keeps the color of the text. */
 .twinkleplop {
-  @apply min-w-0 flex-1 overflow-x-auto bg-card px-6 py-4 font-mono text-xs/6 focus-visible:outline-2 focus-visible:-outline-offset-6;
+  @apply overflow-x-auto px-6 py-4 font-mono text-xs/6 focus-visible:outline-2 focus-visible:-outline-offset-6;
   tab-size: 2;
 
   :is(.string, .template, .number, .boolean, .null, .regex, .unit) {
@@ -191,5 +196,18 @@
   }
   :is(.comment, .punctuation) {
     color: var(--muted-foreground);
+  }
+}
+
+/* Forced colors drop backgrounds: the lines and the current item keep one. */
+@media (forced-colors: active) {
+  .bg-border {
+    background-color: CanvasText;
+  }
+  [aria-current],
+  [data-state='on'] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
   }
 }

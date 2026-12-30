@@ -1,5 +1,6 @@
 ---
 title: Sonner
+group: Feedback
 description: An opinionated toast component for Svelte.
 doc: https://svelte-sonner.vercel.app/
 ---
@@ -11,25 +12,7 @@ doc: https://svelte-sonner.vercel.app/
 
 <Toaster />
 
-```svelte run
-<script lang="ts">
-  import { toast } from 'svelte-sonner';
-  import { Button } from '#lib/components/ui/button/index.js';
-</script>
-
-<Button
-  variant="outline"
-  onclick={() =>
-    toast('Event has been created', {
-      description: 'Sunday, December 3 at 9:00 AM',
-      action: {
-        label: 'Undo',
-        onClick: () => console.info('Undo')
-      }
-    })}
->
-  Show toast
-</Button>
+```svelte run src="./demo.svelte"
 ```
 
 ## About

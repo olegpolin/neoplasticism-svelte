@@ -31,7 +31,7 @@
     sideOffset={-3}
     preventScroll
     aria-label="Menu"
-    class="block h-(--bits-popover-content-available-height) w-(--bits-popover-anchor-width) overflow-y-auto border-3 border-border bg-card p-0 pb-6 lg:hidden"
+    class="block h-(--bits-popover-content-available-height) w-(--bits-popover-anchor-width) overflow-y-auto border-0 border-t-3 border-border bg-card p-0 pb-6 lg:hidden"
     onclick={(e) => {
       if ((e.target as Element).closest('a')) open = false;
     }}

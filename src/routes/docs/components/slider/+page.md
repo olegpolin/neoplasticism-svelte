@@ -1,5 +1,6 @@
 ---
 title: Slider
+group: Forms
 description: An input where the user selects a value from within a given range.
 doc: https://bits-ui.com/docs/components/slider
 api: https://bits-ui.com/docs/components/slider#api-reference
@@ -9,14 +10,7 @@ api: https://bits-ui.com/docs/components/slider#api-reference
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import { Slider } from '#lib/components/ui/slider/index.js';
-
-  let value = $state(75);
-</script>
-
-<Slider type="single" bind:value max={100} step={1} aria-label="Volume" class="w-full max-w-xs" />
+```svelte run src="./demo.svelte"
 ```
 
 ## Installation

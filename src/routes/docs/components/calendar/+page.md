@@ -1,5 +1,6 @@
 ---
 title: Calendar
+group: Forms
 description: A calendar component that allows users to select a date or a range of dates.
 doc: https://bits-ui.com/docs/components/calendar
 api: https://bits-ui.com/docs/components/calendar#api-reference
@@ -9,15 +10,7 @@ api: https://bits-ui.com/docs/components/calendar#api-reference
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date';
-  import { Calendar } from '#lib/components/ui/calendar/index.js';
-
-  let value = $state<CalendarDate | undefined>(today(getLocalTimeZone()));
-</script>
-
-<Calendar type="single" bind:value class="border-3" />
+```svelte run src="./demo.svelte"
 ```
 
 ## Installation

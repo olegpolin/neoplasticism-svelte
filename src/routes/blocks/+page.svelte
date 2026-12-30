@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ArrowDownIcon from '@lucide/svelte/icons/arrow-down';
+  import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
   import Seo from '#lib/components/seo.svelte';
   import { Button } from '#lib/components/ui/button/index.js';
   import type { PageProps } from './$types';
@@ -7,32 +7,45 @@
 
   let { data }: PageProps = $props();
 
-  const description = 'Whole pages composed of cells. Add one to your project and change it.';
+  const description = 'Whole pages to start from. Add one to your project and change it.';
 </script>
 
 <Seo title="Blocks" {description} />
 
-<div class="grid flex-1 gap-0.75 border-x-3 border-b-3 bg-border">
-  <div class="grid grid-cols-[4rem_1fr] gap-0.75 lg:grid-cols-4 lg:grid-rows-[1fr_auto]">
-    <h1
-      class="col-span-2 bg-card p-6 text-6xl/none font-medium tracking-tighter sm:text-8xl/none xl:text-[7.25rem]/none"
-    >
-      Blocks
-    </h1>
-    <div class="tone-primary max-lg:hidden"></div>
-    <nav
-      aria-label="Blocks"
-      class="col-span-2 grid grid-cols-2 gap-0.75 max-lg:order-last lg:col-span-1 lg:row-span-2 lg:grid-cols-1"
-    >
-      {#each data.blocks as { name, title } (name)}
-        <Button variant="outline" size="cell" href="#{name}">{title} <ArrowDownIcon /></Button>
-      {/each}
-    </nav>
-    <div class="tone-destructive"></div>
-    <p class="bg-card p-6 text-lg/7 text-balance lg:col-span-2">{description}</p>
-  </div>
+<div
+  class="grid gap-0.75 bg-border lg:grid-cols-[minmax(0,1fr)_27%_11.5%] lg:grid-rows-[15rem_auto]"
+>
+  <h1
+    class="flex items-end bg-card p-6 pt-20 text-[4rem]/none font-medium tracking-tighter sm:text-8xl/none lg:p-8 xl:text-9xl/[0.9]"
+  >
+    Blocks
+  </h1>
+  <p class="flex items-end tone-primary p-6 text-xl/8 text-pretty lg:col-span-2 lg:p-8">
+    {description}
+  </p>
+  <nav aria-label="Blocks" class="flex flex-wrap items-center gap-x-6 bg-tint px-6 py-2 lg:px-8">
+    {#each data.blocks as { name, title } (name)}
+      <a
+        href="#{name}"
+        class="flex min-h-10 items-center underline-offset-4 hover:underline hover:decoration-2"
+      >
+        {title}
+      </a>
+    {/each}
+  </nav>
+  <div class="bg-card max-lg:hidden"></div>
+  <!-- The shortest line is the heaviest. -->
+  <Button
+    size="cell"
+    class="border-l-6 border-border bg-accent px-4 text-lg text-accent-foreground max-lg:hidden"
+    href="/charts"
+  >
+    Charts <ArrowRightIcon class="size-5" />
+  </Button>
+</div>
+
+<div class="flex flex-col gap-16 py-12 lg:py-16">
   {#each data.blocks as block (block.name)}
-    <div class="h-16 bg-background"></div>
     <Block {...block} />
   {/each}
 </div>

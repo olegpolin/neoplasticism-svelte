@@ -1,5 +1,6 @@
 ---
 title: Badge
+group: Content
 description: Displays a badge or a component that looks like a badge.
 ---
 
@@ -7,18 +8,7 @@ description: Displays a badge or a component that looks like a badge.
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import { Badge } from '#lib/components/ui/badge/index.js';
-</script>
-
-<div class="flex w-full flex-wrap justify-center gap-2">
-  <Badge>Badge</Badge>
-  <Badge variant="secondary">Secondary</Badge>
-  <Badge variant="accent">Accent</Badge>
-  <Badge variant="destructive">Destructive</Badge>
-  <Badge variant="outline">Outline</Badge>
-</div>
+```svelte run src="./demo.svelte"
 ```
 
 ## Installation

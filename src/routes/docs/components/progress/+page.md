@@ -1,5 +1,6 @@
 ---
 title: Progress
+group: Feedback
 description: Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
 doc: https://bits-ui.com/docs/components/progress
 api: https://bits-ui.com/docs/components/progress#api-reference
@@ -9,20 +10,7 @@ api: https://bits-ui.com/docs/components/progress#api-reference
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-```svelte run
-<script lang="ts">
-  import { onMount } from 'svelte';
-  import { Progress } from '#lib/components/ui/progress/index.js';
-
-  let value = $state(13);
-
-  onMount(() => {
-    const timer = setTimeout(() => (value = 66), 500);
-    return () => clearTimeout(timer);
-  });
-</script>
-
-<Progress {value} max={100} aria-label="Loading" class="max-w-sm" />
+```svelte run src="./demo.svelte"
 ```
 
 ## Installation

@@ -1,89 +1,111 @@
 <script lang="ts">
-  import ArrowDownIcon from '@lucide/svelte/icons/arrow-down';
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
   import { components } from '#lib/navigation.js';
-  import { Button } from '#lib/components/ui/button/index.js';
-  import Alerts from '#lib/components/home/alerts.svelte';
-  import Buttons from '#lib/components/home/buttons.svelte';
-  import Contributions from '#lib/components/home/contributions.svelte';
   import Dates from '#lib/components/home/dates.svelte';
   import Invoices from '#lib/components/home/invoices.svelte';
-  import Notifications from '#lib/components/home/notifications.svelte';
   import Payout from '#lib/components/home/payout.svelte';
-  import Project from '#lib/components/home/project.svelte';
   import Questions from '#lib/components/home/questions.svelte';
   import Releases from '#lib/components/home/releases.svelte';
-  import SignIn from '#lib/components/home/sign-in.svelte';
-  import Team from '#lib/components/home/team.svelte';
-  import Upload from '#lib/components/home/upload.svelte';
   import Workspace from '#lib/components/home/workspace.svelte';
   import Seo from '#lib/components/seo.svelte';
+  import { Button } from '#lib/components/ui/button/index.js';
 </script>
 
 <Seo
-  title="Components in pure relation"
-  description="Accessible Svelte components drawn from De Stijl."
+  title="De Stijl for Svelte"
+  description="Accessible Svelte components with straight lines and primary colors."
 />
 
-<!-- The lines are the background showing through the gaps, so cells next to each other always share one. -->
-<div class="grid grid-cols-1 gap-0.75 border-x-3 border-b-3 bg-border">
-  <section
-    class="grid grid-cols-[2.5rem_1fr_2.5rem] gap-0.75 md:grid-cols-12 xl:grid-rows-[25rem_6rem_4.5rem_4.5rem]"
+<!-- One plane rules. The lines are the background showing through the gaps, and the shortest is the heaviest. -->
+<section
+  class="grid gap-0.75 bg-border lg:h-[max(40rem,calc(100svh-10.5rem))] lg:grid-cols-[34%_24%_1fr_11.5%] lg:grid-rows-[1fr_10rem]"
+>
+  <h1
+    class="content-end bg-card p-6 pt-20 text-6xl/none font-medium tracking-tighter min-[23rem]:text-[5rem]/none sm:text-[8rem]/none lg:col-span-2 lg:p-8 lg:text-[8rem]/[0.95] xl:text-[10.5rem]/[0.95] min-[88rem]:text-[12rem]/[0.95]"
   >
-    <h1
-      class="col-span-full flex items-end bg-card p-6 text-5xl/none font-medium tracking-tighter min-[22rem]:text-6xl/none sm:text-8xl/none md:row-span-2 xl:col-span-6 xl:pb-10 xl:text-[7.25rem]/none"
-    >
-      Components in pure relation
-    </h1>
-    <div class="col-span-full h-36 tone-destructive md:h-64 xl:col-span-5 xl:h-auto"></div>
-    <div class="bg-card max-xl:hidden"></div>
-    <div class="row-span-3 bg-card max-xl:hidden"></div>
-    <a
-      href="/docs/components"
-      class="group row-span-3 flex flex-col justify-between bg-card p-6 hover:bg-muted focus-visible:-outline-offset-6 max-xl:hidden xl:col-span-4"
-    >
-      <span class="flex items-center justify-between text-lg/6 font-medium">
-        Components <ArrowRightIcon class="size-4" />
-      </span>
-      <span class="text-7xl font-medium tracking-tighter tabular-nums">{components.length}</span>
-    </a>
-    <div class="row-span-3 tone-accent max-xl:hidden"></div>
-    <div class="row-span-2 tone-primary md:col-span-2 xl:col-span-1"></div>
-    <p
-      class="col-span-2 row-span-2 flex items-center bg-card px-6 py-4 text-base/6 md:col-span-5 xl:col-span-2"
-    >
-      Accessible Svelte components drawn from De Stijl. Copy the code, change it, make it yours.
-    </p>
-    <Button size="cell" href="/docs" class="col-span-full h-18 text-lg md:col-span-5 xl:col-span-3">
-      Get Started <ArrowRightIcon />
-    </Button>
+    De Stijl<br />for Svelte
+  </h1>
+  <p class="flex items-end bg-tint p-6 text-lg/7 text-pretty lg:px-8">
+    Accessible components with straight lines and primary colors. Copy the code and make it yours.
+  </p>
+  <Button size="cell" class="items-start p-6 text-2xl lg:px-8" href="/docs">
+    Get started <ArrowRightIcon class="mt-1.5 size-5" />
+  </Button>
+  <Button
+    variant="destructive"
+    size="cell"
+    class="min-h-72 flex-col items-stretch p-6 text-2xl lg:col-span-2 lg:col-start-3 lg:row-start-1 lg:p-8"
+    href="/docs/components"
+  >
+    <span class="flex items-center justify-between">
+      Components <ArrowRightIcon class="size-5" />
+    </span>
+    <span class="text-8xl/[0.8] tracking-tighter tabular-nums xl:text-[9rem]/[0.8]">
+      {components.length}
+    </span>
+  </Button>
+  <Button
+    variant="outline"
+    size="cell"
+    class="flex-col items-stretch bg-muted p-6 text-lg whitespace-normal lg:px-8"
+    href="/blocks"
+  >
+    <span class="flex items-center justify-between">
+      Blocks <ArrowRightIcon class="size-5" />
+    </span>
+    <span class="text-base/6 font-normal">Whole pages to start from</span>
+  </Button>
+  <div class="flex flex-col">
+    <div class="flex-1 bg-card max-lg:hidden"></div>
     <Button
       size="cell"
-      variant="outline"
-      href="#components"
-      class="col-span-full h-18 text-lg md:col-span-5 xl:col-span-3"
+      class="flex-none border-border bg-accent text-lg text-accent-foreground lg:h-18 lg:border-t-9 lg:px-4"
+      href="/charts"
     >
-      View Components <ArrowDownIcon />
+      Charts <ArrowRightIcon class="size-5" />
     </Button>
-  </section>
+  </div>
+</section>
 
-  <h2 id="components" class="sr-only">Components</h2>
+{#snippet madeOf(names: string[])}
+  <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
+    {#each names as name (name)}
+      <li>
+        <a
+          href="/docs/components/{name.toLowerCase().replaceAll(' ', '-')}"
+          class="underline underline-offset-4 hover:text-foreground"
+        >
+          {name}
+        </a>
+      </li>
+    {/each}
+  </ul>
+{/snippet}
+
+<section aria-labelledby="examples" class="py-16 lg:py-24">
+  <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+    <h2 id="examples" class="text-4xl font-medium tracking-tight">Examples</h2>
+    <a
+      href="/docs/components"
+      class="flex items-center gap-2 font-medium underline-offset-4 hover:underline hover:decoration-2"
+    >
+      All components <ArrowRightIcon class="size-4" />
+    </a>
+  </div>
   <div
-    class="grid grid-cols-1 gap-0.75 *:flex *:min-w-0 *:flex-col *:gap-0.75 *:*:border-0 *:*:last:grow md:grid-cols-2 xl:grid-cols-4"
+    class="grid grid-cols-1 gap-x-8 gap-y-14 *:flex *:min-w-0 *:flex-col *:gap-14 md:grid-cols-2 xl:grid-cols-3"
   >
-    <div><Workspace /><Notifications /></div>
-    <div><Buttons /><Dates /><SignIn /><Releases /></div>
-    <div><Payout /><Alerts /><Upload /></div>
     <div>
-      <Contributions />
-      <Project />
-      <Alerts failed />
-      <Questions />
-      <div class="bg-card max-xl:hidden"></div>
+      <div><Workspace />{@render madeOf(['Field', 'Input', 'Select', 'Checkbox'])}</div>
+    </div>
+    <div>
+      <div><Dates />{@render madeOf(['Range Calendar', 'Card'])}</div>
+      <div><Releases />{@render madeOf(['Tabs', 'Badge'])}</div>
+    </div>
+    <div class="md:max-xl:hidden">
+      <div><Payout />{@render madeOf(['Slider', 'Textarea', 'Button'])}</div>
+      <div><Questions />{@render madeOf(['Accordion'])}</div>
     </div>
   </div>
-  <div class="grid grid-cols-1 gap-0.75 *:border-0 xl:grid-cols-4">
-    <div class="flex flex-col *:grow *:border-0 xl:col-span-3"><Invoices /></div>
-    <Team />
-  </div>
-</div>
+  <div class="mt-14"><Invoices />{@render madeOf(['Table', 'Badge'])}</div>
+</section>
