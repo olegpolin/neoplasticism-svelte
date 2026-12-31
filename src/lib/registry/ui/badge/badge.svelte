@@ -13,7 +13,7 @@
         destructive: 'bg-destructive text-destructive-foreground [a]:hover:brightness-90',
         outline: 'border-input bg-card text-foreground [a]:hover:bg-muted',
         ghost: '[a]:hover:bg-current/10',
-        link: 'text-primary-ink underline decoration-2 underline-offset-4 [a]:hover:text-foreground',
+        link: 'text-primary-ink underline decoration-2 underline-offset-4 [a]:hover:decoration-4',
       },
     },
     defaultVariants: {

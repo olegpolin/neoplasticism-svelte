@@ -17,7 +17,7 @@
   bind:ref
   data-slot="checkbox"
   class={cn(
-    'peer relative flex size-5 shrink-0 items-center justify-center border-2 border-input bg-card transition-colors duration-150 group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:outline-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive-ink aria-invalid:text-card aria-invalid:not-data-unchecked:bg-destructive-ink data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground',
+    'peer relative flex size-5 shrink-0 items-center justify-center border-2 border-input bg-card transition-colors duration-150 group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:outline-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive-ink aria-invalid:text-card aria-invalid:not-data-unchecked:bg-destructive-ink not-data-unchecked:border-primary-ink not-data-unchecked:bg-primary not-data-unchecked:text-primary-foreground',
     className,
   )}
   bind:checked

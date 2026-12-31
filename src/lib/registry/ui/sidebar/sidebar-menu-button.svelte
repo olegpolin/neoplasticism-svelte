@@ -2,7 +2,7 @@
   import { tv, type VariantProps } from 'tailwind-variants';
 
   export const sidebarMenuButtonVariants = tv({
-    base: 'peer/menu-button group/menu-button flex w-full items-center gap-3 overflow-hidden px-5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current group-has-data-[sidebar=menu-action]/menu-item:pe-12 hover:bg-muted active:bg-secondary disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:bg-muted [&_svg]:size-4 [&_svg]:shrink-0 [&>span]:truncate',
+    base: 'peer/menu-button group/menu-button flex w-full items-center gap-3 overflow-hidden px-5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current group-has-data-[sidebar=menu-action]/menu-item:pe-12 hover:bg-muted active:bg-secondary disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground not-data-[active=true]:data-[state=open]:bg-muted [&_svg]:size-4 [&_svg]:shrink-0 [&>span]:truncate',
     variants: {
       variant: {
         default: '',
@@ -79,18 +79,13 @@
 {#if !tooltipContent}
   {@render Button({})}
 {:else}
-  <Tooltip.Root>
+  <Tooltip.Root disabled={sidebar.state !== 'collapsed' || sidebar.isMobile}>
     <Tooltip.Trigger>
       {#snippet child({ props })}
         {@render Button({ props })}
       {/snippet}
     </Tooltip.Trigger>
-    <Tooltip.Content
-      side="right"
-      align="center"
-      hidden={sidebar.state !== 'collapsed' || sidebar.isMobile}
-      {...tooltipContentProps}
-    >
+    <Tooltip.Content side="right" align="center" {...tooltipContentProps}>
       {#if typeof tooltipContent === 'string'}
         {tooltipContent}
       {:else if tooltipContent}

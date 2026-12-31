@@ -2,10 +2,10 @@
   import { tv, type VariantProps } from 'tailwind-variants';
 
   export const markerVariants = tv({
-    base: "group/marker relative flex min-h-4 w-full items-center gap-2 text-start text-sm text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 [a,button]:w-fit [a,button]:transition-colors [a,button]:duration-150 [a,button]:hover:text-foreground [a]:underline [a]:underline-offset-4 [&_svg:not([class*='size-'])]:size-4",
+    base: "group/marker relative flex min-h-4 w-full items-center gap-2 text-start text-sm text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 [a,button]:transition-colors [a,button]:duration-150 [a,button]:hover:text-foreground [a]:underline [a]:underline-offset-4 [&_svg:not([class*='size-'])]:size-4",
     variants: {
       variant: {
-        default: '',
+        default: '[a,button]:w-fit',
         separator:
           'before:me-1 before:h-0.5 before:min-w-0 before:flex-1 before:bg-input after:ms-1 after:h-0.5 after:min-w-0 after:flex-1 after:bg-input',
         border: 'border-b border-foreground/15 pb-3',

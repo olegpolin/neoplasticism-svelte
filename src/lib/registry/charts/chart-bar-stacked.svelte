@@ -50,7 +50,7 @@
         padding={{ left: 32, right: 12, bottom: 64 }}
         props={{
           bars: { radius: 0, strokeWidth: 0 },
-          xAxis: { tickLength: 12, tickOcclusion: true },
+          xAxis: { tickLength: 12, tickSpacing: 32 },
         }}
       >
         {#snippet tooltip()}

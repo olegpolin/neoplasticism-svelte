@@ -16,7 +16,7 @@
         ghost: 'hover:bg-current/10 active:bg-current/20 aria-expanded:bg-current/10',
         destructive:
           'bg-destructive text-destructive-foreground hover:brightness-90 active:brightness-80',
-        link: 'text-primary-ink underline decoration-2 underline-offset-4 hover:text-foreground in-[[class*=tone-]]:text-inherit!',
+        link: 'text-primary-ink underline decoration-2 underline-offset-4 hover:decoration-4',
       },
       size: {
         default:

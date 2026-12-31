@@ -7,7 +7,8 @@
       variant: {
         default: '[a]:hover:bg-current/10 [a]:active:bg-current/20',
         outline: 'border-3 bg-card text-card-foreground [a]:hover:bg-muted [a]:active:bg-secondary',
-        muted: 'bg-secondary text-secondary-foreground',
+        muted:
+          'bg-secondary text-secondary-foreground [a]:hover:brightness-95 dark:[a]:hover:brightness-120',
       },
       size: {
         default: 'gap-4 px-6 py-4',

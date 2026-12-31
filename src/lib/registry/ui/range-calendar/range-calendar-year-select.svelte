@@ -19,7 +19,7 @@
 >
   <RangeCalendarPrimitive.YearSelect
     bind:ref
-    class="absolute inset-0 bg-popover text-popover-foreground opacity-0"
+    class="absolute inset-0 bg-popover text-base text-popover-foreground opacity-0"
     {...restProps}
   >
     {#snippet child({ props, yearItems, selectedYearItem })}

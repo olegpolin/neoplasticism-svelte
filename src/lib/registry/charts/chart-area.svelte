@@ -12,7 +12,6 @@
     { month: new Date(2026, 5), video: 57, images: 41, documents: 20 },
     { month: new Date(2026, 6), video: 69, images: 44, documents: 20 },
     { month: new Date(2026, 7), video: 74, images: 43, documents: 24 },
-    { month: new Date(2026, 8), video: 88, images: 49, documents: 25 },
   ];
 
   const chartConfig = {
@@ -27,7 +26,7 @@
 <Card.Root>
   <Card.Header>
     <Card.Title>Storage</Card.Title>
-    <Card.Description>Gigabytes in use, January to September</Card.Description>
+    <Card.Description>Gigabytes in use, January to August</Card.Description>
   </Card.Header>
   <Card.Content>
     <Chart.Container
@@ -46,6 +45,7 @@
         props={{
           area: { fillOpacity: 1, line: false, stroke: 'var(--border)', strokeWidth: 3 },
           xAxis: {
+            ticks: chartData.length,
             tickLength: 12,
             format: (date: Date) => date.toLocaleDateString('en', { month: 'short' }),
           },

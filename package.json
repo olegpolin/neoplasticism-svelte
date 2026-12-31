@@ -6,7 +6,8 @@
   "imports": {
     "#lib": "./src/lib/index.js",
     "#lib/*": "./src/lib/*",
-    "#lib/components/ui/*": "./src/lib/registry/ui/*"
+    "#lib/components/ui/*": "./src/lib/registry/ui/*",
+    "#lib/hooks/*": "./src/lib/registry/hooks/*"
   },
   "scripts": {
     "dev": "vite dev",

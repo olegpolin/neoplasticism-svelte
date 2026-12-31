@@ -8,7 +8,7 @@
     "components": "#lib/registry/components",
     "utils": "#lib/utils",
     "ui": "#lib/components/ui",
-    "hooks": "#lib/registry/hooks",
+    "hooks": "#lib/hooks",
     "lib": "#lib/registry/lib"
   },
   "typescript": true,

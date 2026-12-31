@@ -138,11 +138,12 @@
   --color-tint: color-mix(in srgb, var(--primary) 6%, var(--muted));
 }
 
-/* A cell of pure color. Muted text and focus rings inside it take the color of its text. */
+/* A cell of pure color. Muted text, links and focus rings inside it take the color of its text. */
 @utility tone-primary {
   background-color: var(--primary);
   color: var(--primary-foreground);
   --muted-foreground: currentColor;
+  --primary-ink: currentColor;
   --ring: var(--primary-foreground);
 }
 
@@ -150,6 +151,7 @@
   background-color: var(--accent);
   color: var(--accent-foreground);
   --muted-foreground: currentColor;
+  --primary-ink: currentColor;
   --ring: var(--accent-foreground);
 }
 
@@ -157,6 +159,7 @@
   background-color: var(--destructive);
   color: var(--destructive-foreground);
   --muted-foreground: currentColor;
+  --primary-ink: currentColor;
   --ring: var(--destructive-foreground);
 }
 
@@ -185,27 +188,37 @@
 
 /* Code in the markdown pages. Everything not listed keeps the color of the text. */
 .twinkleplop {
-  @apply overflow-x-auto px-6 py-4 font-mono text-xs/6 focus-visible:outline-2 focus-visible:-outline-offset-6;
+  @apply w-max px-6 py-4 font-mono text-xs/6;
   tab-size: 2;
 
   :is(.string, .template, .number, .boolean, .null, .regex, .unit) {
     color: var(--primary-ink);
   }
   :is(.keyword, .svelte_block, .svelte_directive) {
-    color: var(--destructive-ink);
+    font-weight: 700;
   }
   :is(.comment, .punctuation) {
     color: var(--muted-foreground);
   }
 }
 
-/* Forced colors drop backgrounds: the lines and the current item keep one. */
+/* Forced colors drop backgrounds: lines, parts of controls and the current item keep one. */
 @media (forced-colors: active) {
-  .bg-border {
+  .bg-border,
+  [data-slot='slider-track'],
+  [data-slot='slider-range'],
+  [data-slot='slider-thumb'],
+  [data-slot='progress']::before,
+  [data-slot='progress-indicator'],
+  [data-slot='radio-group-indicator'],
+  [data-slot='switch-thumb'] {
     background-color: CanvasText;
   }
   [aria-current],
-  [data-state='on'] {
+  [data-highlighted],
+  [data-selected],
+  [data-state='on'],
+  [data-slot='tabs-trigger'][data-state='active'] {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;

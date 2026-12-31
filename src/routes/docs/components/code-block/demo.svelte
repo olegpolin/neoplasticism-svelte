@@ -3,7 +3,7 @@
   import FileCodeIcon from '@lucide/svelte/icons/file-code';
   import WrapTextIcon from '@lucide/svelte/icons/text-wrap';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
   import { Button } from '#lib/components/ui/button/index.js';
 
   const code = `import { json } from "@sveltejs/kit"

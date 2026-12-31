@@ -34,7 +34,7 @@
             <InputOTP.Slot
               {cell}
               class={[
-                'ml-0 aspect-square h-auto max-h-60 w-auto flex-1 border-0 text-4xl data-[active=true]:outline-2 data-[active=true]:-outline-offset-6 data-[active=true]:outline-current sm:text-7xl',
+                'ms-0 aspect-square h-auto max-h-60 w-auto flex-1 border-0 text-4xl data-[active=true]:outline-2 data-[active=true]:-outline-offset-6 data-[active=true]:outline-current sm:text-7xl',
                 i === code.length && 'bg-accent text-accent-foreground',
               ]}
             />

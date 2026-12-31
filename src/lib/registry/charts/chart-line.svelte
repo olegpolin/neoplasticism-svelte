@@ -46,6 +46,7 @@
         props={{
           spline: { strokeWidth: 3 },
           xAxis: {
+            ticks: chartData.length,
             tickLength: 12,
             format: (date: Date) => date.toLocaleDateString('en', { month: 'short' }),
           },

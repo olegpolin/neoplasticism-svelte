@@ -23,7 +23,7 @@
     {sideOffset}
     {side}
     class={cn(
-      'z-50 inline-flex w-fit max-w-xs items-center gap-2 bg-foreground px-2 py-1 text-xs font-medium text-background duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 has-data-[slot=kbd]:pr-1',
+      'z-50 inline-flex w-fit max-w-xs items-center gap-2 bg-foreground px-2 py-1 text-xs font-medium text-background duration-150 not-data-closed:animate-in not-data-closed:fade-in-0 data-closed:animate-out data-closed:fade-out-0 has-data-[slot=kbd]:pr-1',
       className,
     )}
     {...restProps}

@@ -7,7 +7,7 @@
     "ui": "#lib/components/ui",
     "components": "#lib/registry/components",
     "utils": "#lib/utils",
-    "hooks": "#lib/registry/hooks"
+    "hooks": "#lib/hooks"
   },
   "items": [
     {
@@ -112,18 +112,21 @@
           "background-color": "var(--primary)",
           "color": "var(--primary-foreground)",
           "--muted-foreground": "currentColor",
+          "--primary-ink": "currentColor",
           "--ring": "var(--primary-foreground)"
         },
         "@utility tone-accent": {
           "background-color": "var(--accent)",
           "color": "var(--accent-foreground)",
           "--muted-foreground": "currentColor",
+          "--primary-ink": "currentColor",
           "--ring": "var(--accent-foreground)"
         },
         "@utility tone-destructive": {
           "background-color": "var(--destructive)",
           "color": "var(--destructive-foreground)",
           "--muted-foreground": "currentColor",
+          "--primary-ink": "currentColor",
           "--ring": "var(--destructive-foreground)"
         },
         "@layer base": {
@@ -146,6 +149,16 @@
           ".lucide rect": {
             "rx": "0",
             "ry": "0"
+          }
+        },
+        "@media (forced-colors: active)": {
+          ".bg-border, [data-slot='slider-track'], [data-slot='slider-range'], [data-slot='slider-thumb'], [data-slot='progress']::before, [data-slot='progress-indicator'], [data-slot='radio-group-indicator'], [data-slot='switch-thumb']": {
+            "background-color": "CanvasText"
+          },
+          "[aria-current], [data-highlighted], [data-selected], [data-state='on'], [data-slot='tabs-trigger'][data-state='active']": {
+            "forced-color-adjust": "none",
+            "background-color": "Highlight",
+            "color": "HighlightText"
           }
         }
       }
