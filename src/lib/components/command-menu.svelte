@@ -3,11 +3,12 @@
   import { docsNav, examples } from '#lib/navigation.js';
   import { Button } from '#lib/components/ui/button/index.js';
   import * as Command from '#lib/components/ui/command/index.js';
+  import { isShortcut } from '#lib/shortcut.js';
 
   let open = $state(false);
 
   function onkeydown(e: KeyboardEvent) {
-    if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && isShortcut(e))) {
       e.preventDefault();
       open = !open;
     }
@@ -20,10 +21,10 @@
   variant="outline"
   size="cell"
   class="w-12 flex-none justify-center px-0 font-normal text-muted-foreground focus-visible:outline-ring sm:w-14 xl:flex-1 xl:justify-start xl:px-6"
-  title="Search (Ctrl K)"
+  title="Search (Ctrl K or /)"
   aria-label="Search docs"
   aria-haspopup="dialog"
-  aria-keyshortcuts="Control+K Meta+K"
+  aria-keyshortcuts="Control+K Meta+K /"
   onclick={() => (open = true)}
 >
   <SearchIcon />
