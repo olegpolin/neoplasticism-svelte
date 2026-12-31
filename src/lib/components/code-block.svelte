@@ -1,86 +1,58 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte';
-  import { onDestroy } from 'svelte';
-  import { page } from '$app/state';
-  import { Button } from '#lib/registry/ui/button/index.js';
-  import CopyIcon from '@lucide/svelte/icons/copy';
-  import CheckIcon from '@lucide/svelte/icons/check';
+  import type { Component, Snippet } from 'svelte';
+  import MinusIcon from '@lucide/svelte/icons/minus';
+  import PlusIcon from '@lucide/svelte/icons/plus';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { CopyButton } from '#lib/components/ui/code-block/index.js';
 
+  // Replaces every markdown code block. A block marked `run` also passes itself as `module`.
   let {
-    source,
-    name,
-    class: className,
-    children
-  }: {
-    source?: string;
-    name?: string;
-    class?: string;
-    children?: Snippet;
-  } = $props();
+    code,
+    title,
+    module,
+    children,
+  }: { code: string; title?: string; module?: { default: Component }; children: Snippet } =
+    $props();
 
-  const registryExampleSources = $derived(
-    page.data.exampleSources as Record<string, string> | undefined
-  );
-  let resolvedSource = $derived(source ?? (name ? registryExampleSources?.[name] : undefined));
-  let displaySource = $derived(
-    resolvedSource?.replaceAll('#lib/registry/ui', '#lib/components/ui')
-  );
-  let copySource = $derived(displaySource?.replace(/^\n+/, ''));
-  let showCommandTopLine = $derived(
-    copySource?.trimStart().startsWith('npx shadcn-svelte') ?? false
-  );
-  let renderedSource = $derived(showCommandTopLine && copySource ? `\n${copySource}` : copySource);
-
-  let copied = $state(false);
-  let copyResetTimer: ReturnType<typeof setTimeout> | undefined;
-
-  const copyToClipboard = async (text: string) => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) {
-      return;
-    }
-
-    await navigator.clipboard.writeText(text);
-    copied = true;
-
-    if (copyResetTimer) {
-      clearTimeout(copyResetTimer);
-    }
-
-    copyResetTimer = setTimeout(() => {
-      copied = false;
-    }, 2000);
-  };
-
-  onDestroy(() => {
-    if (copyResetTimer) {
-      clearTimeout(copyResetTimer);
-    }
-  });
+  const Demo = $derived(module?.default);
+  let expanded = $state(false);
 </script>
 
-<div data-slot="code" class={['relative overflow-hidden rounded-lg [&_pre]:max-h-100', className]}>
-  {#if children}
-    {@render children()}
-  {:else if displaySource}
-    <Button
-      data-slot="copy-button"
-      size="icon"
-      variant="ghost"
-      class="absolute inset-e-2 top-3 z-10 size-7 bg-primary-foreground text-muted-foreground hover:opacity-100 focus-visible:opacity-100"
-      onclick={() => copySource && copyToClipboard(copySource)}
-    >
-      <span class="sr-only">Copy</span>
-      {#if copied}
-        <CheckIcon />
-      {:else}
-        <CopyIcon />
+{#snippet source()}
+  <div class="flex">
+    <div class="min-w-0 flex-1">
+      {#if title}
+        <p class="px-6 pt-4 font-mono text-xs text-muted-foreground">{title}</p>
       {/if}
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <div
+        tabindex="0"
+        class="overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-6"
+      >
+        {@render children()}
+      </div>
+    </div>
+    <CopyButton value={code} class="m-3" />
+  </div>
+{/snippet}
+
+{#if Demo}
+  <div data-slot="component-preview" class="cell flex flex-col gap-0.75 bg-border">
+    <div class="flex min-h-72 items-center justify-center bg-background p-4 sm:p-10">
+      <Demo />
+    </div>
+    <Button
+      variant="outline"
+      size="cell"
+      class="flex-none"
+      aria-expanded={expanded}
+      onclick={() => (expanded = !expanded)}
+    >
+      View code
+      {#if expanded}<MinusIcon />{:else}<PlusIcon />{/if}
     </Button>
-    <figure>
-      <pre
-        class="overflow-x-auto bg-neutral-50 dark:bg-neutral-900 p-4 text-sm leading-relaxed text-neutral-900 dark:text-neutral-200"><code
-          >{renderedSource}</code
-        ></pre>
-    </figure>
-  {/if}
-</div>
+    {#if expanded}<div class="bg-card">{@render source()}</div>{/if}
+  </div>
+{:else}
+  <div data-slot="code-block" class="cell bg-tint">{@render source()}</div>
+{/if}
