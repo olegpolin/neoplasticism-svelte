@@ -13,18 +13,14 @@ npm install mode-watcher
 
 ## Add it to your layout
 
-`ModeWatcher` follows the system setting until someone picks a mode, and remembers that choice.
+`ModeWatcher` follows the system setting until someone picks a mode, and remembers that choice. Add these lines and keep what your layout already has.
 
 ```svelte title="src/routes/+layout.svelte"
 <script lang="ts">
-  import './layout.css';
   import { ModeWatcher } from 'mode-watcher';
-
-  let { children } = $props();
 </script>
 
 <ModeWatcher />
-{@render children()}
 ```
 
 ## Add a toggle

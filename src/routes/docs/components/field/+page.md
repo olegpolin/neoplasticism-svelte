@@ -21,6 +21,8 @@ description: Combine labels, controls, and help text to compose accessible form 
 ```svelte
 <script lang="ts">
   import * as Field from '#lib/components/ui/field/index.js';
+  import { Input } from '#lib/components/ui/input/index.js';
+  import { Switch } from '#lib/components/ui/switch/index.js';
 </script>
 
 <Field.Set>
@@ -34,8 +36,8 @@ description: Combine labels, controls, and help text to compose accessible form 
     </Field.Field>
     <Field.Field data-invalid>
       <Field.Label for="username">Username</Field.Label>
-      <Input id="username" autocomplete="off" aria-invalid />
-      <Field.Error>Choose another username.</Field.Error>
+      <Input id="username" autocomplete="off" aria-invalid aria-describedby="username-error" />
+      <Field.Error id="username-error">Choose another username.</Field.Error>
     </Field.Field>
     <Field.Field orientation="horizontal">
       <Switch id="newsletter" />
@@ -225,7 +227,7 @@ The `Field` family is designed for composing accessible forms. A typical field i
 <Field.Set class="w-full max-w-xs">
   <Field.Legend variant="label">Subscription plan</Field.Legend>
   <Field.Description>Yearly and lifetime plans offer significant savings.</Field.Description>
-  <RadioGroup.Root bind:value={plan}>
+  <RadioGroup.Root bind:value={plan} aria-label="Subscription plan">
     <Field.Field orientation="horizontal">
       <RadioGroup.Item value="monthly" id="plan-monthly" />
       <Field.Label for="plan-monthly" class="font-normal">Monthly ($9.99/month)</Field.Label>
@@ -272,7 +274,7 @@ Wrap `Field.Field` components inside `Field.Label` to create selectable field gr
   <Field.Set>
     <Field.Legend variant="label">Compute environment</Field.Legend>
     <Field.Description>Select the compute environment for your cluster.</Field.Description>
-    <RadioGroup.Root bind:value={computeEnvironment}>
+    <RadioGroup.Root bind:value={computeEnvironment} aria-label="Compute environment">
       <Field.Label for="kubernetes-r2h">
         <Field.Field orientation="horizontal" role="presentation">
           <Field.Content>
@@ -344,7 +346,7 @@ Stack `Field` components with `Field.Group`. Add `Field.Separator` to divide the
 
 - **Vertical fields:** Default orientation stacks label, control, and helper text—ideal for mobile-first layouts.
 - **Horizontal fields:** Set `orientation="horizontal"` on `Field` to align the label and control side-by-side. Pair with `Field.Content` to keep descriptions aligned.
-- **Responsive fields:** Set `orientation="responsive"` for automatic column layouts inside container-aware parents. Apply `@container/field-group` classes on `Field.Group` to switch orientations at specific breakpoints.
+- **Responsive fields:** Set `orientation="responsive"` for automatic column layouts inside container-aware parents. Place the field inside `Field.Group`, which is that container.
 
 ```svelte run
 <script lang="ts">
@@ -380,13 +382,14 @@ Stack `Field` components with `Field.Group`. Add `Field.Separator` to divide the
 
 - Add `data-invalid` to `Field.Field` to switch the entire block into an error state.
 - Add `aria-invalid` on the input itself for assistive technologies.
+- Give `Field.Error` an `id` and point the `aria-describedby` of the input at it, so that a screen reader reads the message with the field.
 - Render `Field.Error` immediately after the control or inside `Field.Content` to keep error messages aligned with the field.
 
 ```svelte
 <Field.Field data-invalid>
   <Field.Label for="email">Email</Field.Label>
-  <Input id="email" type="email" aria-invalid />
-  <Field.Error>Enter a valid email address.</Field.Error>
+  <Input id="email" type="email" aria-invalid aria-describedby="email-error" />
+  <Field.Error id="email-error">Enter a valid email address.</Field.Error>
 </Field.Field>
 ```
 

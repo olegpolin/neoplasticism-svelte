@@ -46,9 +46,9 @@ You can replace the default spinner with any icon by editing the `Spinner` compo
 <script lang="ts">
   import LoaderIcon from '@lucide/svelte/icons/loader';
   import { cn } from '#lib/utils.js';
-  import type { SVGAttributes } from 'svelte/elements';
+  import type { ComponentProps } from 'svelte';
 
-  let { class: className, ...restProps }: SVGAttributes<SVGSVGElement> = $props();
+  let { class: className, ...restProps }: ComponentProps<typeof LoaderIcon> = $props();
 </script>
 
 <LoaderIcon
@@ -104,7 +104,7 @@ Add a spinner to a button to indicate a loading state. Place the `<Spinner />` b
 
 ## Badge
 
-Add a spinner to a badge to indicate a loading state. Place the `<Spinner />` before the label with `data-icon="inline-start"` for a start position, or after the label with `data-icon="inline-end"` for an end position.
+Add a spinner to a badge to indicate a loading state. Place the `<Spinner />` before or after the label.
 
 ```svelte run
 <script lang="ts">
@@ -114,15 +114,15 @@ Add a spinner to a badge to indicate a loading state. Place the `<Spinner />` be
 
 <div class="flex items-center gap-4">
   <Badge>
-    <Spinner data-icon="inline-start" />
+    <Spinner />
     Syncing
   </Badge>
   <Badge variant="secondary">
-    <Spinner data-icon="inline-start" />
+    <Spinner />
     Updating
   </Badge>
   <Badge variant="outline">
-    <Spinner data-icon="inline-start" />
+    <Spinner />
     Processing
   </Badge>
 </div>

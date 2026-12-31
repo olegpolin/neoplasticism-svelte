@@ -174,7 +174,7 @@ We provide a `<Breadcrumb.Ellipsis />` component to show a collapsed state when 
 </Breadcrumb.Root>
 ```
 
-## Link component
+## Link Component
 
 To use a link just add the `href` prop to `<Breadcrumb.Link />`.
 

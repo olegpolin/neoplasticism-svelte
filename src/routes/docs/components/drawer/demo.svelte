@@ -1,9 +1,9 @@
 <script lang="ts">
+  import { MediaQuery } from 'svelte/reactivity';
   import { toast } from 'svelte-sonner';
   import * as Drawer from '#lib/components/ui/drawer/index.js';
   import * as Field from '#lib/components/ui/field/index.js';
   import * as RadioGroup from '#lib/components/ui/radio-group/index.js';
-  import { IsMobile } from '#lib/registry/hooks/is-mobile.svelte.js';
   import { Badge } from '#lib/components/ui/badge/index.js';
   import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
 
@@ -43,7 +43,7 @@
 
   let open = $state(false);
   let deliveryTime = $state('asap');
-  const isMobile = new IsMobile();
+  const isMobile = new MediaQuery('max-width: 767px');
 
   function handleConfirm() {
     const selected = deliveryTimes.find((time) => time.value === deliveryTime);
@@ -67,7 +67,7 @@
       <Drawer.Description>Choose when your order should arrive.</Drawer.Description>
     </Drawer.Header>
     <div class="flex-1 overflow-y-auto p-6">
-      <RadioGroup.Root bind:value={deliveryTime}>
+      <RadioGroup.Root bind:value={deliveryTime} aria-label="Delivery time">
         {#each deliveryTimes as time (time.value)}
           <Field.Label for={time.id}>
             <Field.Field orientation="horizontal" role="presentation">

@@ -202,6 +202,7 @@ You can listen to events using the api instance from `setApi`.
 
 ```svelte
 <script lang="ts">
+  import * as Carousel from '#lib/components/ui/carousel/index.js';
   import type { CarouselAPI } from '#lib/components/ui/carousel/context.js';
 
   function setApi(api: CarouselAPI | undefined) {

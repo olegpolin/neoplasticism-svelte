@@ -71,8 +71,13 @@ Use the `aria-invalid` prop to mark the textarea as invalid. To style the invali
 
 <Field.Field data-invalid>
   <Field.Label for="textarea-invalid">Message</Field.Label>
-  <Textarea id="textarea-invalid" placeholder="Type your message here." aria-invalid />
-  <Field.Error>Please enter a message.</Field.Error>
+  <Textarea
+    id="textarea-invalid"
+    placeholder="Type your message here."
+    aria-invalid
+    aria-describedby="textarea-error"
+  />
+  <Field.Error id="textarea-error">Please enter a message.</Field.Error>
 </Field.Field>
 ```
 

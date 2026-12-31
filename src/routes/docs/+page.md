@@ -29,13 +29,13 @@ This is a component registry for Svelte and Tailwind CSS. It takes the component
 
 ## De Stijl
 
-De Stijl was a Dutch art movement, founded in 1917 by Theo van Doesburg with Piet Mondrian and others. It reduced paintings, furniture and buildings to straight lines, right angles and flat primary colors next to black, white and gray.
+De Stijl was a Dutch art movement, founded in 1917 by Theo van Doesburg with Piet Mondrian and others. It reduced paintings, furniture and buildings to straight lines, right angles and flat primary colors next to black, white and gray. Mondrian called his version neoplasticism, and this project takes its name from it.
 
 The components follow the same rules:
 
 - A surface is a set of cells. Cells that touch share one line.
 - Corners are square and colors are flat. There are no shadows and no gradients.
-- Color has a meaning. Blue is an action, yellow is the current item, red is a warning.
+- Color has a meaning on controls. Blue is an action, yellow is the current item, red is a warning. Large cells can have any of the three.
 
 ## Use it
 

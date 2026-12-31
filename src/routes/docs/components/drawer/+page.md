@@ -1,7 +1,7 @@
 ---
 title: Drawer
 group: Overlays
-description: A drawer component for Svelte.
+description: A panel that slides in from an edge of the screen and can be dragged away.
 doc: https://github.com/huntabyte/vaul-svelte
 ---
 
@@ -9,8 +9,6 @@ doc: https://github.com/huntabyte/vaul-svelte
   import InstallCommand from '#lib/components/install-command.svelte';
   import { Toaster } from '#lib/components/ui/sonner/index.js';
 </script>
-
-<Toaster />
 
 ```svelte run src="./demo.svelte"
 
@@ -83,11 +81,11 @@ Open drawers from inside another drawer using `<Drawer.NestedRoot />`. Parent dr
 
 ```svelte run
 <script lang="ts">
+  import { MediaQuery } from 'svelte/reactivity';
   import * as Drawer from '#lib/components/ui/drawer/index.js';
-  import { IsMobile } from '#lib/registry/hooks/is-mobile.svelte.js';
   import { buttonVariants } from '#lib/components/ui/button/index.js';
 
-  const isMobile = new IsMobile();
+  const isMobile = new MediaQuery('max-width: 767px');
   const direction = $derived(isMobile.current ? 'bottom' : 'right');
 </script>
 
@@ -306,3 +304,5 @@ You can combine the `Dialog` and `Drawer` components to create a responsive dial
   </Drawer.Root>
 {/if}
 ```
+
+<Toaster />

@@ -49,7 +49,7 @@ Render the visible message surface inside it with
 
 Use the following composition to build a message:
 
-```text
+```
 Message.Root
 ├── Message.Avatar
 └── Message.Content
@@ -60,7 +60,7 @@ Message.Root
 
 Use `Message.Group` to stack consecutive messages from the same sender:
 
-```text
+```
 Message.Group
 ├── Message.Root
 └── Message.Root
@@ -410,7 +410,7 @@ Wraps the header, message surface, and footer.
 
 ### Message.Header
 
-Displays content above the message, such as a sender name. Stays aligned to the start regardless of `align`.
+Displays content above the message, such as a sender name.
 
 <div class="overflow-x-auto">
 

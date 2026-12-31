@@ -43,6 +43,8 @@ It reads the label from the matching `Select.Item`, which only exists in the DOM
 
 ```svelte
 <script lang="ts">
+  import * as Select from '#lib/components/ui/select/index.js';
+
   const themes = [
     { value: 'light', label: 'Light' },
     { value: 'dark', label: 'Dark' },
@@ -232,9 +234,10 @@ Add the `data-invalid` attribute to the `Field.Field` component and the `aria-in
 ```svelte
 <Field.Field data-invalid>
   <Field.Label>Fruit</Field.Label>
-  <Select.Trigger aria-invalid>
+  <Select.Trigger aria-invalid aria-describedby="fruit-error">
     <Select.Value />
   </Select.Trigger>
+  <Field.Error id="fruit-error">Please select a fruit.</Field.Error>
 </Field.Field>
 ```
 
@@ -255,7 +258,7 @@ Add the `data-invalid` attribute to the `Field.Field` component and the `aria-in
 <Field.Field data-invalid class="w-full max-w-48">
   <Field.Label for="select-invalid">Fruit</Field.Label>
   <Select.Root type="single" items={fruits} bind:value>
-    <Select.Trigger id="select-invalid" aria-invalid>
+    <Select.Trigger id="select-invalid" aria-invalid aria-describedby="select-error">
       <Select.Value placeholder="Select a fruit" />
     </Select.Trigger>
     <Select.Content>
@@ -266,6 +269,6 @@ Add the `data-invalid` attribute to the `Field.Field` component and the `aria-in
       </Select.Group>
     </Select.Content>
   </Select.Root>
-  <Field.Error>Please select a fruit.</Field.Error>
+  <Field.Error id="select-error">Please select a fruit.</Field.Error>
 </Field.Field>
 ```

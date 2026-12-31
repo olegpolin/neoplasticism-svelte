@@ -161,6 +161,8 @@ The `useSidebar` function is used to control the sidebar. It returns a reactive 
 </script>
 ```
 
+On a phone the sidebar stays open when someone follows a link in it. Call `setOpenMobile(false)` in the `onclick` of your links to close it.
+
 <div class="overflow-x-auto">
 
 | Property        | Type                      | Description                                   |

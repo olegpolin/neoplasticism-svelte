@@ -1,7 +1,8 @@
 ---
 title: Sonner
 group: Feedback
-description: An opinionated toast component for Svelte.
+keywords: [toast, notification]
+description: Short messages that appear in a corner and go away.
 doc: https://svelte-sonner.vercel.app/
 ---
 
@@ -9,8 +10,6 @@ doc: https://svelte-sonner.vercel.app/
   import InstallCommand from '#lib/components/install-command.svelte';
   import { Toaster } from '#lib/components/ui/sonner/index.js';
 </script>
-
-<Toaster />
 
 ```svelte run src="./demo.svelte"
 
@@ -28,17 +27,14 @@ The component uses [mode-watcher](https://github.com/svecosystem/mode-watcher) t
 
 ## Usage
 
-Add `Toaster` once, in your root layout:
+Add `Toaster` once, in your root layout. Keep what the layout already has.
 
 ```svelte title="src/routes/+layout.svelte"
 <script lang="ts">
   import { Toaster } from '#lib/components/ui/sonner/index.js';
-
-  let { children } = $props();
 </script>
 
 <Toaster />
-{@render children()}
 ```
 
 Then call `toast` from anywhere in your app:
@@ -168,3 +164,5 @@ Use the `position` prop to change the position of the toast.
   {/each}
 </div>
 ```
+
+<Toaster />

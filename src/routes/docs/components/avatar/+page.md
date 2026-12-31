@@ -68,14 +68,7 @@ Use the `Avatar.Badge` component to add a badge to the avatar. The badge is posi
 </Avatar.Root>
 ```
 
-Use the `class` prop to change the color or size of the badge:
-
-```svelte
-<Avatar.Root>
-  <Avatar.Fallback>AB</Avatar.Fallback>
-  <Avatar.Badge class="bg-accent" />
-</Avatar.Root>
-```
+Use the `class` prop to change the color or size of the badge.
 
 ## Badge with Icon
 

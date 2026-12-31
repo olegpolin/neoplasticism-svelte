@@ -100,8 +100,8 @@ Use the `aria-invalid` prop to mark the input as invalid. To style the invalid s
 
 <Field.Field data-invalid>
   <Field.Label for="input-invalid">Invalid input</Field.Label>
-  <Input id="input-invalid" placeholder="Error" aria-invalid />
-  <Field.Error>This field contains validation errors.</Field.Error>
+  <Input id="input-invalid" placeholder="Error" aria-invalid aria-describedby="input-error" />
+  <Field.Error id="input-error">This field contains validation errors.</Field.Error>
 </Field.Field>
 ```
 
@@ -205,7 +205,7 @@ A full form example with multiple inputs, a select, and a button.
   let country = $state('us');
 </script>
 
-<form class="w-full max-w-sm">
+<form class="w-full max-w-sm" onsubmit={(e) => e.preventDefault()}>
   <Card.Root>
     <Card.Header>
       <Card.Title>Contact details</Card.Title>

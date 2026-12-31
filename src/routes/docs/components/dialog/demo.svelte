@@ -4,14 +4,21 @@
   import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
   import { Input } from '#lib/components/ui/input/index.js';
   import { Label } from '#lib/components/ui/label/index.js';
+
+  let open = $state(false);
+
+  function onsubmit(e: SubmitEvent) {
+    e.preventDefault();
+    open = false;
+  }
 </script>
 
-<Dialog.Root>
-  <form>
-    <Dialog.Trigger type="button" class={buttonVariants({ variant: 'outline' })}>
-      Open dialog
-    </Dialog.Trigger>
-    <Dialog.Content class="sm:max-w-sm">
+<Dialog.Root bind:open>
+  <Dialog.Trigger type="button" class={buttonVariants({ variant: 'outline' })}>
+    Open dialog
+  </Dialog.Trigger>
+  <Dialog.Content class="sm:max-w-sm">
+    <form class="contents" {onsubmit}>
       <Dialog.Header>
         <Dialog.Title>Edit profile</Dialog.Title>
         <Dialog.Description>
@@ -32,6 +39,6 @@
         <Dialog.Close class={buttonVariants({ variant: 'outline' })}>Cancel</Dialog.Close>
         <Button type="submit">Save changes</Button>
       </Dialog.Footer>
-    </Dialog.Content>
-  </form>
+    </form>
+  </Dialog.Content>
 </Dialog.Root>

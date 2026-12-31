@@ -26,7 +26,7 @@ api: https://bits-ui.com/docs/components/radio-group#api-reference
   import * as RadioGroup from '#lib/components/ui/radio-group/index.js';
 </script>
 
-<RadioGroup.Root value="option-one">
+<RadioGroup.Root value="option-one" aria-label="Option">
   <div class="flex items-center gap-3">
     <RadioGroup.Item value="option-one" id="option-one" />
     <Label for="option-one">Option One</Label>
@@ -48,7 +48,7 @@ Radio group items with a description using the `Field` component.
   import * as RadioGroup from '#lib/components/ui/radio-group/index.js';
 </script>
 
-<RadioGroup.Root value="comfortable" class="w-fit">
+<RadioGroup.Root value="comfortable" class="w-fit" aria-label="Density">
   <Field.Field orientation="horizontal">
     <RadioGroup.Item value="default" id="desc-r1" />
     <Field.Content>
@@ -83,7 +83,7 @@ Use `Field.Label` to wrap the entire `Field.Field` for a clickable card-style se
   import * as RadioGroup from '#lib/components/ui/radio-group/index.js';
 </script>
 
-<RadioGroup.Root value="plus" class="max-w-sm">
+<RadioGroup.Root value="plus" class="max-w-sm" aria-label="Plan">
   <Field.Label for="plus-plan">
     <Field.Field orientation="horizontal" role="presentation">
       <Field.Content>
@@ -127,7 +127,7 @@ Use `Field.Set` and `Field.Legend` to group radio items with a label and descrip
 <Field.Set class="w-full max-w-xs">
   <Field.Legend variant="label">Subscription plan</Field.Legend>
   <Field.Description>Yearly and lifetime plans offer significant savings.</Field.Description>
-  <RadioGroup.Root value="monthly">
+  <RadioGroup.Root value="monthly" aria-label="Subscription plan">
     <Field.Field orientation="horizontal">
       <RadioGroup.Item value="monthly" id="plan-monthly" />
       <Field.Label for="plan-monthly" class="font-normal">Monthly ($9.99/month)</Field.Label>
@@ -154,7 +154,7 @@ Use the `disabled` prop on `RadioGroup.Item` to disable individual items.
   import * as RadioGroup from '#lib/components/ui/radio-group/index.js';
 </script>
 
-<RadioGroup.Root value="option2" class="w-fit">
+<RadioGroup.Root value="option2" class="w-fit" aria-label="Option">
   <Field.Field orientation="horizontal" data-disabled>
     <RadioGroup.Item value="option1" id="disabled-1" disabled />
     <Field.Label for="disabled-1" class="font-normal">Disabled</Field.Label>
@@ -183,7 +183,7 @@ Use `aria-invalid` on `RadioGroup.Item` and `data-invalid` on `Field.Field` to s
 <Field.Set class="w-full max-w-xs">
   <Field.Legend variant="label">Notification preferences</Field.Legend>
   <Field.Description>Choose how you want to receive notifications.</Field.Description>
-  <RadioGroup.Root value="email">
+  <RadioGroup.Root value="email" aria-label="Notification preferences">
     <Field.Field orientation="horizontal" data-invalid>
       <RadioGroup.Item value="email" id="invalid-email" aria-invalid />
       <Field.Label for="invalid-email" class="font-normal">Email only</Field.Label>

@@ -32,6 +32,8 @@ It only handles scrolling. Your code still owns the messages, the state of the r
 <script lang="ts">
   import * as Message from '#lib/components/ui/message/index.js';
   import * as MessageScroller from '#lib/components/ui/message-scroller/index.js';
+
+  let messages = $state([{ id: '1', role: 'user' }]);
 </script>
 
 <MessageScroller.Provider>
@@ -281,6 +283,8 @@ Send a message to stream a reply. Scroll up while it streams and the view stays 
 
   let messages = $state([
     { id: 'stream-0', role: 'support', text: 'Hi! Ask me something about scrolling.' },
+    { id: 'stream-1', role: 'user', text: turns[0].question },
+    { id: 'stream-2', role: 'support', text: turns[0].answer },
   ]);
   let streaming = $state(false);
   let timer: ReturnType<typeof setInterval> | undefined;
@@ -384,6 +388,8 @@ viewport. Give the viewport an `id`, scroll it to the bottom, and remove
 
 ```svelte
 <script>
+  import * as MessageScroller from '#lib/components/ui/message-scroller/index.js';
+
   const scrollToEndScript = `(function () {
     var viewport = document.getElementById("messages")
     if (!viewport) {

@@ -54,7 +54,7 @@ A blue that is good as a fill is too dark for text in dark mode. Use the ink col
 
 ## Tones
 
-`tone-primary`, `tone-accent` and `tone-destructive` turn any element into a colored cell. They set the background and the text. Muted text and focus outlines inside adapt too, so you can put normal content in them.
+`tone-primary`, `tone-accent` and `tone-destructive` turn any element into a colored cell. They set the background and the text. Muted text, links and focus outlines inside adapt too, so you can put normal content in them.
 
 ```svelte run
 <div class="grid w-full gap-0.75 border-3 bg-border sm:grid-cols-3">

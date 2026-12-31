@@ -22,6 +22,8 @@ The `Attachment` component displays a file or image attachment, its media, name,
 
 ```svelte
 <script lang="ts">
+  import FileTextIcon from '@lucide/svelte/icons/file-text';
+  import XIcon from '@lucide/svelte/icons/x';
   import * as Attachment from '#lib/components/ui/attachment/index.js';
 </script>
 
@@ -45,7 +47,7 @@ The `Attachment` component displays a file or image attachment, its media, name,
 
 Use the following composition to build an attachment:
 
-```text
+```
 Attachment.Root
 ├── Attachment.Media
 ├── Attachment.Content
@@ -58,7 +60,7 @@ Attachment.Root
 
 Use `Attachment.Group` to lay out multiple attachments in a scrollable row:
 
-```text
+```
 Attachment.Group
 ├── Attachment.Root
 └── Attachment.Root
@@ -425,7 +427,7 @@ The trigger sits behind the actions in the stacking order, so an `Attachment.Act
 
 An `Attachment.Group` scrolls horizontally. When its attachments are interactive (a trigger or actions), keyboard users reach off-screen items by tabbing to them. For a row of presentational attachments, make the group itself focusable and scrollable by adding `tabindex={0}`, `role="group"`, and an `aria-label`.
 
-### Meaning beyond color
+### Meaning Beyond Color
 
 The `error` state uses a red cell. Keep the failure reason in `Attachment.Description` so the state is not conveyed by color alone.
 

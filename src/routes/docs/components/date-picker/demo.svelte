@@ -26,7 +26,7 @@
       </Button>
     {/snippet}
   </Popover.Trigger>
-  <Popover.Content class="w-auto border-3 p-0" align="start">
+  <Popover.Content aria-label="Choose a date" class="w-auto border-3 p-0" align="start">
     <Calendar type="single" bind:value />
   </Popover.Content>
 </Popover.Root>

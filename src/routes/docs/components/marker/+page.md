@@ -9,8 +9,6 @@ description: Displays an inline status, system note, bordered row, or labeled se
   import { Toaster } from '#lib/components/ui/sonner/index.js';
 </script>
 
-<Toaster />
-
 ```svelte run src="./demo.svelte"
 
 ```
@@ -25,6 +23,7 @@ The `Marker` component displays inline conversation markers such as status updat
 
 ```svelte
 <script lang="ts">
+  import CheckIcon from '@lucide/svelte/icons/check';
   import * as Marker from '#lib/components/ui/marker/index.js';
 </script>
 
@@ -40,7 +39,7 @@ The `Marker` component displays inline conversation markers such as status updat
 
 Use the following composition to build a marker:
 
-```text
+```
 Marker.Root
 ├── Marker.Icon
 └── Marker.Content
@@ -343,3 +342,5 @@ The marker text content.
 | `class` | `string` | -       | Additional classes to apply to the content slot. |
 
 </div>
+
+<Toaster />

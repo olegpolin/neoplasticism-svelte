@@ -112,9 +112,11 @@ Add the `aria-invalid` prop to the `Switch` component to indicate an invalid sta
 <Field.Field orientation="horizontal" class="max-w-sm" data-invalid>
   <Field.Content>
     <Field.Label for="switch-terms">Accept terms and conditions</Field.Label>
-    <Field.Description>You must accept the terms and conditions to continue.</Field.Description>
+    <Field.Description id="switch-error">
+      You must accept the terms and conditions to continue.
+    </Field.Description>
   </Field.Content>
-  <Switch id="switch-terms" aria-invalid />
+  <Switch id="switch-terms" aria-invalid aria-describedby="switch-error" />
 </Field.Field>
 ```
 

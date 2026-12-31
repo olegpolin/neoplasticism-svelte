@@ -64,7 +64,7 @@ Wrap the line in a `Trace.Collapsible` to show more detail when it expands:
 
 Use the following composition to build a trace line:
 
-```text
+```
 Trace.Root
 └── Trace.Line
     ├── Trace.Icon
@@ -75,7 +75,7 @@ Trace.Root
 
 Wrap the line in a `Trace.Collapsible` to show more detail when it expands:
 
-```text
+```
 Trace.Root
 └── Trace.Collapsible
     ├── Trace.CollapsibleTrigger
@@ -268,6 +268,9 @@ To open a row while it streams and let the reader's click win, pass `open ?? run
 
 ```svelte
 <script lang="ts">
+  import * as Trace from '#lib/components/ui/trace/index.js';
+
+  let { running, text }: { running: boolean; text: string } = $props();
   let open = $state<boolean>();
 </script>
 

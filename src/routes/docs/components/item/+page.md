@@ -1,7 +1,7 @@
 ---
 title: Item
 group: Content
-description: A versatile component for displaying content with media, title, description, and actions.
+description: A row of content with media, a title, a description and actions.
 ---
 
 <script>

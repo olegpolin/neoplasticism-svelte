@@ -1,7 +1,7 @@
 ---
 title: Date Picker
 group: Forms
-description: A date picker component with range and presets.
+description: A button that opens a calendar to pick a date or a range.
 ---
 
 ```svelte run src="./demo.svelte"
@@ -45,7 +45,7 @@ See the installation instructions for the [Popover](/docs/components/popover#ins
       </Button>
     {/snippet}
   </Popover.Trigger>
-  <Popover.Content class="w-auto border-3 p-0">
+  <Popover.Content aria-label="Choose a date" class="w-auto border-3 p-0">
     <Calendar bind:value type="single" initialFocus captionLayout="dropdown" />
   </Popover.Content>
 </Popover.Root>
@@ -55,7 +55,7 @@ See the installation instructions for the [Popover](/docs/components/popover#ins
 
 A date picker is built from `Popover` and `Calendar` (there is no `DatePicker` root component):
 
-```text
+```
 Popover.Root
 ├── Popover.Trigger
 └── Popover.Content
@@ -108,7 +108,7 @@ A date picker component for selecting a range of dates.
         </Button>
       {/snippet}
     </Popover.Trigger>
-    <Popover.Content class="w-auto border-3 p-0" align="start">
+    <Popover.Content aria-label="Choose a date" class="w-auto border-3 p-0" align="start">
       <RangeCalendar bind:value numberOfMonths={2} />
     </Popover.Content>
   </Popover.Root>
@@ -146,7 +146,7 @@ A date picker component for selecting a date of birth. This component includes a
         </Button>
       {/snippet}
     </Popover.Trigger>
-    <Popover.Content class="w-auto border-3 p-0" align="start">
+    <Popover.Content aria-label="Choose a date" class="w-auto border-3 p-0" align="start">
       <Calendar
         type="single"
         bind:value
@@ -229,7 +229,7 @@ A date picker component with an input field for selecting a date.
             </InputGroup.Button>
           {/snippet}
         </Popover.Trigger>
-        <Popover.Content class="w-auto border-3 p-0" align="end">
+        <Popover.Content aria-label="Choose a date" class="w-auto border-3 p-0" align="end">
           <Calendar
             type="single"
             bind:value
@@ -285,7 +285,7 @@ A date picker component with a time input field for selecting a time.
           </Button>
         {/snippet}
       </Popover.Trigger>
-      <Popover.Content class="w-auto border-3 p-0" align="start">
+      <Popover.Content aria-label="Choose a date" class="w-auto border-3 p-0" align="start">
         <Calendar
           type="single"
           bind:value

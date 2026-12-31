@@ -46,7 +46,7 @@ To highlight, number or mark lines one by one, render a `CodeBlock.Line` for eac
 
 ```svelte
 <script lang="ts">
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
 
   let { code }: { code: string } = $props();
@@ -68,7 +68,7 @@ To highlight, number or mark lines one by one, render a `CodeBlock.Line` for eac
 
 ## Composition
 
-```text
+```
 CodeBlock.Root
 ├── CodeBlock.Header
 │   ├── CodeBlock.Title
@@ -332,7 +332,7 @@ For a Show More button, cap the content only while it is collapsed and put a [Bu
   import MinusIcon from '@lucide/svelte/icons/minus';
   import PlusIcon from '@lucide/svelte/icons/plus';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
   import { Button } from '#lib/components/ui/button/index.js';
 
   const code = `import { readFile, writeFile } from "node:fs/promises"
@@ -449,7 +449,7 @@ Show several files with [Tabs](/docs/components/tabs), one `CodeBlock.Root` in e
 <script lang="ts">
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
   import * as Tabs from '#lib/components/ui/tabs/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const files = [
     {
@@ -523,7 +523,7 @@ export async function load() {
 ```svelte run
 <script lang="ts">
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const code = `{
   "location": "Amsterdam",
@@ -564,7 +564,7 @@ Pass `"ansi"` as the language to render the colors in terminal output. Without i
 <script lang="ts">
   import TerminalIcon from '@lucide/svelte/icons/terminal';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
 
   const output = `$ npm test
 \x1b[32m✓\x1b[39m src/format.test.ts \x1b[90m(4 tests)\x1b[39m
@@ -649,7 +649,7 @@ While the code streams, the hook tokenizes only the new lines, starting where th
   import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
   import { onDestroy } from 'svelte';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
   import { Button } from '#lib/components/ui/button/index.js';
 
   const code = `export function debounce<T extends unknown[]>(
@@ -716,7 +716,7 @@ The `code` component gets `incomplete`, which is `true` until the closing fence 
 
 ```svelte title="markdown-code-block.svelte"
 <script lang="ts">
-  import { useHighlightedCode } from '#lib/registry/hooks/use-highlighted-code.svelte.js';
+  import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.js';
   import * as CodeBlock from '#lib/components/ui/code-block/index.js';
 
   let { token, incomplete }: { token: { text: string; lang?: string }; incomplete: boolean } =

@@ -9,8 +9,6 @@ description: A multi-step questionnaire with single-choice, multiple-choice, fre
   import { Toaster } from '#lib/components/ui/sonner/index.js';
 </script>
 
-<Toaster />
-
 ```svelte run src="./demo.svelte"
 
 ```
@@ -102,7 +100,7 @@ description: A multi-step questionnaire with single-choice, multiple-choice, fre
 
 ## Composition
 
-```text
+```
 Questionnaire.Root
 ├── Questionnaire.Progress
 ├── Questionnaire.Item
@@ -197,6 +195,7 @@ Add `Questionnaire.Skip` to the actions to let people pass on an optional item. 
 
 ```svelte
 <script lang="ts">
+  import * as Questionnaire from '#lib/components/ui/questionnaire/index.js';
   import type { QuestionnaireItemStatus } from '@shadcn-svelte/primitives/questionnaire';
 
   let status = $state<QuestionnaireItemStatus>('unanswered');
@@ -846,3 +845,5 @@ The props, data attributes, and render states for every part live on the unstyle
 `Questionnaire` primitives in `@shadcn-svelte/primitives/questionnaire`. The styled components
 inherit the corresponding unstyled props. Navigation components also accept Button
 `size` and `variant` props and default to `size="cell"`. `Questionnaire.Actions` is a styled-only layout helper.
+
+<Toaster />

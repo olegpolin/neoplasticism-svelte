@@ -9,8 +9,6 @@ description: Displays conversational content in a message bubble. Supports varia
   import { Toaster } from '#lib/components/ui/sonner/index.js';
 </script>
 
-<Toaster />
-
 ```svelte run src="./demo.svelte"
 
 ```
@@ -42,7 +40,7 @@ For full-featured chat interfaces, use the [`Message`](/docs/components/message)
 
 Use the following composition to build a bubble:
 
-```text
+```
 Bubble.Root
 ├── Bubble.Content
 └── Bubble.Reactions
@@ -50,7 +48,7 @@ Bubble.Root
 
 Use `Bubble.Group` to group consecutive bubbles from the same sender:
 
-```text
+```
 Bubble.Group
 ├── Bubble.Root
 │   └── Bubble.Content
@@ -154,7 +152,7 @@ Use `Bubble.Group` to group consecutive bubbles from the same sender. Note the `
     </Bubble.Root>
     <Bubble.Root align="end">
       <Bubble.Content>Find the bug and fix it.</Bubble.Content>
-      <Bubble.Reactions aria-label="Reactions: eyes" align="start">
+      <Bubble.Reactions role="img" aria-label="Reactions: eyes" align="start">
         <span>👀</span>
       </Bubble.Reactions>
     </Bubble.Root>
@@ -503,3 +501,5 @@ Groups consecutive bubbles from the same sender.
 | `class` | `string` | -       | Additional classes to apply to the group root. |
 
 </div>
+
+<Toaster />

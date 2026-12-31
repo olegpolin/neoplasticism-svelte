@@ -291,7 +291,7 @@ Use `ContextMenu.RadioItem` for exclusive choices.
 <script lang="ts">
   import * as ContextMenu from '#lib/components/ui/context-menu/index.js';
 
-  let user = $state('pedro');
+  let user = $state('truus');
   let theme = $state('light');
 </script>
 
@@ -306,7 +306,7 @@ Use `ContextMenu.RadioItem` for exclusive choices.
     <ContextMenu.Group>
       <ContextMenu.Label>People</ContextMenu.Label>
       <ContextMenu.RadioGroup bind:value={user}>
-        <ContextMenu.RadioItem value="pedro">Truus Hofman</ContextMenu.RadioItem>
+        <ContextMenu.RadioItem value="truus">Truus Hofman</ContextMenu.RadioItem>
         <ContextMenu.RadioItem value="colm">Colm Tuite</ContextMenu.RadioItem>
       </ContextMenu.RadioGroup>
     </ContextMenu.Group>
@@ -366,7 +366,7 @@ Use `variant="destructive"` to style the menu item as destructive.
 
 ## Sides
 
-Control submenu placement with `side` and `align` props.
+Control the placement of the menu with the `side` prop.
 
 ```svelte run
 <script lang="ts">

@@ -3,7 +3,7 @@
 
   let showBookmarks = $state(true);
   let showFullURLs = $state(false);
-  let value = $state('pedro');
+  let value = $state('truus');
 </script>
 
 <ContextMenu.Root>
@@ -59,7 +59,7 @@
     <ContextMenu.Group>
       <ContextMenu.RadioGroup bind:value>
         <ContextMenu.Label>People</ContextMenu.Label>
-        <ContextMenu.RadioItem value="pedro">Truus Hofman</ContextMenu.RadioItem>
+        <ContextMenu.RadioItem value="truus">Truus Hofman</ContextMenu.RadioItem>
         <ContextMenu.RadioItem value="colm">Colm Tuite</ContextMenu.RadioItem>
       </ContextMenu.RadioGroup>
     </ContextMenu.Group>

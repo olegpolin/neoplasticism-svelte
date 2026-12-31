@@ -7,7 +7,7 @@
 
 <Popover.Root>
   <Popover.Trigger class={buttonVariants({ variant: 'outline' })}>Open popover</Popover.Trigger>
-  <Popover.Content class="w-80">
+  <Popover.Content class="w-80" aria-label="Dimensions">
     <Popover.Header>
       <Popover.Title>Dimensions</Popover.Title>
       <Popover.Description>Set the dimensions for the layer.</Popover.Description>

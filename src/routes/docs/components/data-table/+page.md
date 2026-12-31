@@ -1,7 +1,7 @@
 ---
 title: Data Table
 group: Content
-description: Powerful table and datagrids built using TanStack Table.
+description: A table with sorting, filtering, pagination and row selection, built with TanStack Table.
 doc: https://tanstack.com/table/latest/docs/framework/svelte/quick-start
 ---
 
@@ -66,7 +66,7 @@ export const data: Payment[] = [
 
 Start by creating a route where your data table will live (we'll call ours payments), along with the following files:
 
-```txt
+```
 routes
 └── payments
     ├── columns.ts
@@ -75,6 +75,7 @@ routes
     ├── data-table-actions.svelte
     ├── data-table-checkbox.svelte
     ├── data-table-email-button.svelte
+    ├── +page.server.ts
     └── +page.svelte
 ```
 

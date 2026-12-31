@@ -1,7 +1,7 @@
 ---
 title: Chart
 group: Content
-description: Beautiful charts. Built using LayerChart. Copy and paste into your apps.
+description: Charts built with LayerChart, in the colors of your theme.
 ---
 
 <script>
@@ -283,6 +283,8 @@ Then use them in your `chartConfig`:
 
 ```svelte
 <script lang="ts">
+  import * as Chart from '#lib/components/ui/chart/index.js';
+
   const chartConfig = {
     desktop: {
       label: 'Desktop',
@@ -302,6 +304,8 @@ You can also define your colors directly in the chart config. Use the color form
 
 ```svelte
 <script lang="ts">
+  import * as Chart from '#lib/components/ui/chart/index.js';
+
   const chartConfig = {
     desktop: {
       label: 'Desktop',
@@ -414,6 +418,8 @@ Colors come from the chart config. To use a custom key for tooltip label and nam
 
 ```svelte
 <script lang="ts">
+  import * as Chart from '#lib/components/ui/chart/index.js';
+
   const chartData = [
     { browser: 'chrome', visitors: 187, color: 'var(--color-chrome)' },
     { browser: 'safari', visitors: 200, color: 'var(--color-safari)' },
@@ -437,4 +443,4 @@ Colors come from the chart config. To use a custom key for tooltip label and nam
 <Chart.Tooltip labelKey="visitors" nameKey="browser" />
 ```
 
-This will use `Total Visitors` for label and `Chrome` and `Safari` for the tooltip names.
+This will use `Total visitors` for label and `Chrome` and `Safari` for the tooltip names.

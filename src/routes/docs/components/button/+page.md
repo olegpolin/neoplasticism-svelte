@@ -144,7 +144,7 @@ Use `size="cell"` in the footer of a card, dialog or sheet. The buttons fill the
 
 ## On Color
 
-Outline and secondary buttons keep their own fill, so they also work in a colored cell.
+Default and outline buttons keep their own fill, and ghost buttons take the color of the text around them. All three work in a colored cell.
 
 ```svelte run
 <script lang="ts">

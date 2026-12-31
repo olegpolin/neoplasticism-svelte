@@ -7,7 +7,7 @@ description: Add components and get updates with the shadcn-svelte CLI.
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-There is nothing to install. Run the commands in the folder of your project.
+The commands download the CLI when they run, so you do not need to install it. Run them in the folder of your project.
 
 ## init
 
@@ -19,7 +19,7 @@ npx shadcn-svelte@latest init --preset b0
 
 ## add
 
-Adds a component, or the theme, from its URL. The files go into your `ui` folder.
+Adds a component, or the theme, from its URL. Add the theme first. The files go into your `ui` folder.
 
 <InstallCommand name="button" />
 

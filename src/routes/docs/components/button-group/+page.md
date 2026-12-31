@@ -21,6 +21,7 @@ description: A container that groups related buttons together with consistent st
 ```svelte
 <script lang="ts">
   import * as ButtonGroup from '#lib/components/ui/button-group/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
 </script>
 
 <ButtonGroup.Root>
