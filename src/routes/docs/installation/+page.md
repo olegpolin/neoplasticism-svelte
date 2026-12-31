@@ -53,6 +53,4 @@ The packages and other components it needs are installed too. The CLI asks befor
 <Button>Save changes</Button>
 ```
 
-`#lib` is the import alias of a new SvelteKit project. If yours uses `$lib`, the CLI changes the imports in the components. Change them in the examples that you copy.
-
 The examples on a component page often use other components too. Add each of those from its own page.
