@@ -3,16 +3,10 @@
   import SunIcon from '@lucide/svelte/icons/sun';
   import { toggleMode } from 'mode-watcher';
   import { Button } from '#lib/components/ui/button/index.js';
-
-  // Places where letters are typed, or used to jump to an item.
-  const typing =
-    'input, textarea, select, [contenteditable], [role="menu"], [aria-haspopup="listbox"]';
+  import { isShortcut } from '#lib/shortcut.js';
 
   function onkeydown(e: KeyboardEvent) {
-    if (e.key !== 'd' && e.key !== 'D') return;
-    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
-    if (e.target instanceof Element && e.target.closest(typing)) return;
-    toggleMode();
+    if ((e.key === 'd' || e.key === 'D') && isShortcut(e)) toggleMode();
   }
 </script>
 
