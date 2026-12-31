@@ -7,7 +7,7 @@ description: Add components and get updates with the shadcn-svelte CLI.
   import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
-The commands download the CLI when they run, so you do not need to install it. Run them in the folder of your project.
+Run the commands in the folder of your project.
 
 ## init
 

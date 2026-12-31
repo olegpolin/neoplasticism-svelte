@@ -23,7 +23,7 @@ cd my-app
 
 ## Set up shadcn-svelte
 
-Run `init` in your project and accept the defaults. `b0` is the default preset.
+Run `init` in your project and accept the defaults.
 
 ```
 npx shadcn-svelte@latest init --preset b0

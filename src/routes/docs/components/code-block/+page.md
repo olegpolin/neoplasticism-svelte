@@ -575,7 +575,6 @@ Pass `"ansi"` as the language to render the colors in terminal output. Without i
 
 Tests  \x1b[31m1 failed\x1b[39m | \x1b[32m13 passed\x1b[39m (14)`;
 
-  // eslint-disable-next-line no-control-regex
   const plain = output.replace(/\x1b\[[\d;]*m/g, '');
 
   const lines = useHighlightedCode(

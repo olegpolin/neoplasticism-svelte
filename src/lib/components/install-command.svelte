@@ -28,17 +28,6 @@
       <pre class="px-6 py-4 font-mono text-xs/6 wrap-anywhere whitespace-pre-wrap">{command} <span
           class="inline-block">{siteConfig.url}/r/<wbr />{name}.json</span
         ></pre>
-      {#if name !== 'neoplasticism'}
-        <p class="px-6 pb-4 text-sm text-muted-foreground">
-          Needs
-          <a
-            href="/docs/installation#add-the-theme"
-            class="underline underline-offset-4 hover:text-foreground"
-          >
-            the theme
-          </a>.
-        </p>
-      {/if}
     </Tabs.Content>
   </Tabs.Root>
   <CopyButton
