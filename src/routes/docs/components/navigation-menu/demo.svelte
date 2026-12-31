@@ -104,19 +104,19 @@
       <NavigationMenu.Content>
         <ul class="grid gap-0.5 bg-input md:w-125 md:grid-cols-3">
           <li class="bg-popover">
-            <NavigationMenu.Link href="#top" class="p-4">
+            <NavigationMenu.Link href="#/" class="p-4">
               <CircleAlertIcon />
               Backlog
             </NavigationMenu.Link>
           </li>
           <li class="bg-popover">
-            <NavigationMenu.Link href="#top" class="p-4">
+            <NavigationMenu.Link href="#/" class="p-4">
               <CircleDashedIcon />
               To do
             </NavigationMenu.Link>
           </li>
           <li class="bg-popover">
-            <NavigationMenu.Link href="#top" class="p-4">
+            <NavigationMenu.Link href="#/" class="p-4">
               <CircleCheckIcon />
               Done
             </NavigationMenu.Link>

@@ -157,7 +157,7 @@ You can add an `InputGroup` component to the `Empty.Content` component.
         <Kbd.Root>/</Kbd.Root>
       </InputGroup.Addon>
     </InputGroup.Root>
-    <Empty.Description>Need help? <a href="#top">Contact support</a></Empty.Description>
+    <Empty.Description>Need help? <a href="#/">Contact support</a></Empty.Description>
   </Empty.Content>
 </Empty.Root>
 ```

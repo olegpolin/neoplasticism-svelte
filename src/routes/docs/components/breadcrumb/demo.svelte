@@ -7,7 +7,7 @@
 <Breadcrumb.Root>
   <Breadcrumb.List>
     <Breadcrumb.Item>
-      <Breadcrumb.Link href="#top">Home</Breadcrumb.Link>
+      <Breadcrumb.Link href="#/">Home</Breadcrumb.Link>
     </Breadcrumb.Item>
     <Breadcrumb.Separator />
     <Breadcrumb.Item>
@@ -31,7 +31,7 @@
     </Breadcrumb.Item>
     <Breadcrumb.Separator />
     <Breadcrumb.Item>
-      <Breadcrumb.Link href="#top">Components</Breadcrumb.Link>
+      <Breadcrumb.Link href="#/">Components</Breadcrumb.Link>
     </Breadcrumb.Item>
     <Breadcrumb.Separator />
     <Breadcrumb.Item>

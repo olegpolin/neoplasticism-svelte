@@ -326,7 +326,7 @@ Stack `Field` components with `Field.Group`. Add `Field.Separator` to divide the
     <Field.Legend variant="label">Tasks</Field.Legend>
     <Field.Description>
       Get notified when tasks you've created have updates.
-      <a href="#top">Manage tasks</a>
+      <a href="#/">Manage tasks</a>
     </Field.Description>
     <Field.Group data-slot="checkbox-group">
       <Field.Field orientation="horizontal">

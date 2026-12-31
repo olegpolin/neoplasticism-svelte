@@ -178,19 +178,19 @@ Use `InputGroup.Text` for a prefix, a suffix or a short note.
 
 <div class="grid w-full max-w-sm gap-6">
   <InputGroup.Root>
+    <InputGroup.Input placeholder="0.00" />
     <InputGroup.Addon>
       <InputGroup.Text>$</InputGroup.Text>
     </InputGroup.Addon>
-    <InputGroup.Input placeholder="0.00" />
     <InputGroup.Addon align="inline-end">
       <InputGroup.Text>USD</InputGroup.Text>
     </InputGroup.Addon>
   </InputGroup.Root>
   <InputGroup.Root>
+    <InputGroup.Input placeholder="example" class="ps-0.5!" />
     <InputGroup.Addon>
       <InputGroup.Text>https://</InputGroup.Text>
     </InputGroup.Addon>
-    <InputGroup.Input placeholder="example" class="ps-0.5!" />
     <InputGroup.Addon align="inline-end">
       <InputGroup.Text>.com</InputGroup.Text>
     </InputGroup.Addon>

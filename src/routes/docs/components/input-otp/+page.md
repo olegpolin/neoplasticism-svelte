@@ -269,7 +269,7 @@ A verification form with a resend button and a help link.
         {/snippet}
       </InputOTP.Root>
       <Field.Description>
-        <a href="#top">I no longer have access to this email address.</a>
+        <a href="#/">I no longer have access to this email address.</a>
       </Field.Description>
     </Field.Field>
   </Card.Content>

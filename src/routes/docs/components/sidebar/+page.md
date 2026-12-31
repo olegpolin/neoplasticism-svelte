@@ -303,7 +303,7 @@ Use the `isActive` prop to mark a menu item as active.
 ```svelte
 <Sidebar.MenuButton isActive>
   {#snippet child({ props })}
-    <a href="#top" {...props}>Home</a>
+    <a href="#/" {...props}>Home</a>
   {/snippet}
 </Sidebar.MenuButton>
 ```
@@ -316,7 +316,7 @@ The `Sidebar.MenuAction` component is used to render a menu action within a `Sid
 <Sidebar.MenuItem>
   <Sidebar.MenuButton>
     {#snippet child({ props })}
-      <a href="#top" {...props}>
+      <a href="#/" {...props}>
         <House />
         <span>Home</span>
       </a>

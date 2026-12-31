@@ -247,7 +247,7 @@ Use `Item.Media` with `variant="image"` to display an image.
   {#each music as song (song.title)}
     <Item.Root variant="outline">
       {#snippet child({ props })}
-        <a href="#top" {...props}>
+        <a href="#/" {...props}>
           <Item.Media variant="image">
             <img src={song.cover} alt="" />
           </Item.Media>
@@ -349,7 +349,7 @@ Use the `child` snippet to render the item as a link. The hover and focus states
 <div class="flex w-full max-w-md flex-col gap-4">
   <Item.Root>
     {#snippet child({ props })}
-      <a href="#top" {...props}>
+      <a href="#/" {...props}>
         <Item.Content>
           <Item.Title>Visit our documentation</Item.Title>
           <Item.Description>Install the components and pick a theme.</Item.Description>
@@ -362,7 +362,7 @@ Use the `child` snippet to render the item as a link. The hover and focus states
   </Item.Root>
   <Item.Root variant="outline">
     {#snippet child({ props })}
-      <a href="#top" target="_blank" rel="noopener noreferrer" {...props}>
+      <a href="#/" target="_blank" rel="noopener noreferrer" {...props}>
         <Item.Content>
           <Item.Title>Source code</Item.Title>
           <Item.Description>Opens in a new tab.</Item.Description>

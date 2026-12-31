@@ -157,7 +157,7 @@ Use `variant="destructive"` on `AlertDialog.Action` and give the media cell the 
       </AlertDialog.Media>
       <AlertDialog.Title>Delete chat?</AlertDialog.Title>
       <AlertDialog.Description>
-        You can't undo this. Files you shared stay in your <a href="#top">library</a>.
+        You can't undo this. Files you shared stay in your <a href="#/">library</a>.
       </AlertDialog.Description>
     </AlertDialog.Header>
     <AlertDialog.Footer>
