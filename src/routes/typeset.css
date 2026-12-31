@@ -33,11 +33,10 @@
   .typeset > .cell + p {
     margin-top: 1.25rem;
   }
-  /* A Toaster at the top leaves an empty section before the preview. */
-  .typeset:has(> [data-slot='component-preview']:is(:first-child, section:first-child + *)) {
+  .typeset:has(> [data-slot='component-preview']:first-child) {
     padding-top: 0;
   }
-  .typeset > [data-slot='component-preview']:is(:first-child, section:first-child + *) {
+  .typeset > [data-slot='component-preview']:first-child {
     margin: 0;
     border-width: 0 0 3px;
 
@@ -53,7 +52,7 @@
     }
   }
 
-  /* Styles the text only: nothing inside a cell, nor the section a Toaster leaves behind. */
+  /* Styles the text only: nothing inside a cell, nor the section of a Toaster. */
   @scope (.typeset) to (.cell, section) {
     :scope {
       font-size: 1.0625rem;
@@ -155,7 +154,7 @@
       font-size: 0.8125rem;
       font-weight: 500;
     }
-    :scope > :is(:first-child, section:first-child + *) {
+    :scope > :first-child {
       margin-top: 0;
     }
   }

@@ -1,6 +1,6 @@
 <script lang="ts">
   import SearchIcon from '@lucide/svelte/icons/search';
-  import { docsNav } from '#lib/navigation.js';
+  import { docsNav, examples } from '#lib/navigation.js';
   import { Button } from '#lib/components/ui/button/index.js';
   import * as Command from '#lib/components/ui/command/index.js';
 
@@ -19,7 +19,7 @@
 <Button
   variant="outline"
   size="cell"
-  class="w-12 flex-none justify-center px-0 font-normal text-muted-foreground sm:w-14 xl:flex-1 xl:justify-start xl:px-6"
+  class="w-12 flex-none justify-center px-0 font-normal text-muted-foreground focus-visible:outline-ring sm:w-14 xl:flex-1 xl:justify-start xl:px-6"
   title="Search (Ctrl K)"
   aria-label="Search docs"
   aria-haspopup="dialog"
@@ -34,10 +34,10 @@
   <Command.Input placeholder="Search docs" />
   <div role="status"><Command.Empty>No results found.</Command.Empty></div>
   <Command.List>
-    {#each docsNav as group (group.title)}
+    {#each [...docsNav, examples] as group (group.title)}
       <Command.Group heading={group.title}>
-        {#each group.items as { title, href } (href)}
-          <Command.LinkItem {href} value={title} onSelect={() => (open = false)}>
+        {#each group.items as { title, href, keywords } (href)}
+          <Command.LinkItem {href} value={title} {keywords} onSelect={() => (open = false)}>
             {title}
           </Command.LinkItem>
         {/each}

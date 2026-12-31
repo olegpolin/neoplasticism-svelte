@@ -58,6 +58,7 @@
       </Button>
     </div>
   </div>
+  <InstallCommand {name} />
   <div class="flex gap-0.75">
     <iframe
       src="/view/{name}"
@@ -70,7 +71,6 @@
       <div class="flex-1 bg-tint"></div>
     {/if}
   </div>
-  <InstallCommand {name} />
   <Button
     variant="outline"
     size="cell"

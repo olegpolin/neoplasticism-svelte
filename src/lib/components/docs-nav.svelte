@@ -14,7 +14,7 @@
 </script>
 
 {#each docsNav as group (group.title)}
-  <p class="mt-6 mb-2 px-6 text-lg/8 font-medium">{group.title}</p>
+  <p class="mt-8 px-6 text-lg/8 font-medium">{group.title}</p>
   <ul aria-label={group.title} class="text-sm max-lg:columns-2 md:max-lg:columns-3">
     {#each group.items as { title, href } (href)}
       {const current = $derived(href === page.url.pathname)}

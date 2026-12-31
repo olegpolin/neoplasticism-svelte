@@ -24,7 +24,13 @@
       {#if title}
         <p class="px-6 pt-4 font-mono text-xs text-muted-foreground">{title}</p>
       {/if}
-      {@render children()}
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <div
+        tabindex="0"
+        class="overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-6"
+      >
+        {@render children()}
+      </div>
     </div>
     <CopyButton value={code} class="m-3" />
   </div>

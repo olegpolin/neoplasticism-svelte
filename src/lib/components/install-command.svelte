@@ -24,10 +24,21 @@
       {/each}
     </Tabs.List>
     <Tabs.Content value={packageManager}>
-      <!-- The URL moves to its own line before it breaks. -->
+      <!-- The URL moves to its own line before it breaks, and then breaks before the name. -->
       <pre class="px-6 py-4 font-mono text-xs/6 wrap-anywhere whitespace-pre-wrap">{command} <span
-          class="inline-block">{url}</span
+          class="inline-block">{siteConfig.url}/r/<wbr />{name}.json</span
         ></pre>
+      {#if name !== 'neoplasticism'}
+        <p class="px-6 pb-4 text-sm text-muted-foreground">
+          Needs
+          <a
+            href="/docs/installation#add-the-theme"
+            class="underline underline-offset-4 hover:text-foreground"
+          >
+            the theme
+          </a>.
+        </p>
+      {/if}
     </Tabs.Content>
   </Tabs.Root>
   <CopyButton

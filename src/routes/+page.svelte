@@ -13,7 +13,7 @@
 
 <Seo
   title="De Stijl for Svelte"
-  description="Accessible Svelte components with straight lines and primary colors."
+  description="The shadcn-svelte components with straight lines and primary colors."
 />
 
 <!-- One plane rules. The lines are the background showing through the gaps, and the shortest is the heaviest. -->
@@ -26,9 +26,10 @@
     De Stijl<br />for Svelte
   </h1>
   <p class="flex items-end bg-tint p-6 text-lg/7 text-pretty lg:px-8">
-    Accessible components with straight lines and primary colors. Copy the code and make it yours.
+    The shadcn-svelte components with straight lines and primary colors. Copy the code and make it
+    yours.
   </p>
-  <Button size="cell" class="items-start p-6 text-2xl lg:px-8" href="/docs">
+  <Button size="cell" class="items-start p-6 text-2xl lg:px-8" href="/docs/installation">
     Get started <ArrowRightIcon class="mt-1.5 size-5" />
   </Button>
   <Button
@@ -47,7 +48,7 @@
   <Button
     variant="outline"
     size="cell"
-    class="flex-col items-stretch bg-muted p-6 text-lg whitespace-normal lg:px-8"
+    class="flex-col items-stretch bg-muted p-6 text-lg whitespace-normal hover:bg-secondary lg:px-8"
     href="/blocks"
   >
     <span class="flex items-center justify-between">Blocks <ArrowRightIcon class="size-5" /></span>

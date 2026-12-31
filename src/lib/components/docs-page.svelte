@@ -69,6 +69,7 @@
 {/snippet}
 
 <header
+  id="page"
   class={[
     'flex flex-col justify-end px-6 pt-14 pb-8 lg:col-start-2 lg:row-start-1 lg:min-h-72 lg:px-10',
     isGuide ? 'tone-primary' : 'tone-destructive',

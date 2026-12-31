@@ -8,6 +8,9 @@
   import type { LayoutProps } from './$types';
 
   let { children }: LayoutProps = $props();
+
+  // The pages of the docs start with a long list of links. It is skipped too.
+  const start = $derived(/^\/docs(?!\/components$)/.test(page.route.id ?? '') ? 'page' : 'content');
 </script>
 
 <svelte:head>
@@ -21,7 +24,7 @@
   {@render children()}
 {:else}
   <a
-    href="#content"
+    href="#{start}"
     class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:tone-primary focus:p-4 focus:text-sm"
   >
     Skip to content

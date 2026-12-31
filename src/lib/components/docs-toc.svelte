@@ -5,15 +5,16 @@
 
   let scrollY = $state(0);
 
-  // The last heading above or in the top fifth of the window, or the last one at the end of the page.
+  // The last heading above or in the top fifth of the window, or the last one at the end of the
+  // page. The first one until then.
   const active = $derived(
-    scrollY > 0
-      ? headings.findLast(
-          ({ id }) =>
-            document.getElementById(id)!.getBoundingClientRect().top < innerHeight / 5 ||
-            scrollY + innerHeight >= document.documentElement.scrollHeight - 1,
-        )
-      : headings[0],
+    (scrollY > 0 &&
+      headings.findLast(
+        ({ id }) =>
+          document.getElementById(id)!.getBoundingClientRect().top < innerHeight / 5 ||
+          scrollY + innerHeight >= document.documentElement.scrollHeight - 1,
+      )) ||
+      headings[0],
   );
 
   // Keeps the active link in view. Unlike `scrollIntoView`, it never moves the window.

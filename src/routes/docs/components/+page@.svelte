@@ -5,7 +5,7 @@
   import { goto } from '$app/navigation';
   import Seo from '#lib/components/seo.svelte';
   import { componentGroups, components } from '#lib/navigation.js';
-  import type { PageProps } from './$types';
+  import type { PageProps, Snapshot } from './$types';
 
   type Item = (typeof components)[number];
 
@@ -30,6 +30,14 @@
   const found = $derived(
     components.filter((item) => position(item) >= 0).sort((a, b) => position(a) - position(b)),
   );
+
+  function search(value: string) {
+    query = value;
+    if (needle && found.length) show(found[0]);
+  }
+
+  // Keeps the search when going back to this page.
+  export const snapshot: Snapshot<string> = { capture: () => query, restore: search };
 
   let pointed = $state.raw<{ item: Item; Demo: Component }>();
   const shown = $derived(
@@ -74,13 +82,7 @@
       <SearchIcon class="size-5 shrink-0" />
       <span class="sr-only">Find a component</span>
       <input
-        bind:value={
-          () => query,
-          (value) => {
-            query = value;
-            if (needle && found.length) show(found[0]);
-          }
-        }
+        bind:value={() => query, search}
         placeholder="Find a component"
         autocomplete="off"
         class="h-full min-w-0 flex-1 outline-none placeholder:text-muted-foreground"
