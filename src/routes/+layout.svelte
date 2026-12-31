@@ -17,7 +17,7 @@
   <link rel="icon" href={favicon} />
 </svelte:head>
 
-<ModeWatcher />
+<ModeWatcher defaultMode="light" />
 
 {#if page.route.id?.startsWith('/view')}
   <!-- A block on its own, with its own landmarks. -->
